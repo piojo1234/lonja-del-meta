@@ -15,3 +15,6 @@
   SetEnvIfNoCase Host "hostingersite\.com$" IS_STAGING_DOMAIN
   Header set X-Robots-Tag "noindex, nofollow, noarchive" env=IS_STAGING_DOMAIN
 </IfModule>
+
+# Redirección 301 de página antigua de lotes al servicio rural con visor 360°
+RedirectMatch 301 ^/avaluos/lotes/?$ /avaluo-fincas-meta-llanos-orientales.html

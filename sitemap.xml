@@ -89,10 +89,4 @@
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
-  <url>
-    <loc>https://lonjadeavaluosdelmeta.com/avaluos/lotes/</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.80</priority>
-  </url>
 </urlset>

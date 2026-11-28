@@ -107,11 +107,11 @@
         </div>
 
         <div class="shrink-0 w-full md:w-auto">
-          <a href="/avaluos/lotes/" 
-             class="inline-flex items-center justify-center gap-2.5 w-full md:w-auto px-6 py-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-lg shadow-emerald-900/40 transition-all text-decoration-none">
+          <button type="button" id="open-360-modal-btn" 
+                  class="inline-flex items-center justify-center gap-2.5 w-full md:w-auto px-6 py-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white font-bold text-sm shadow-lg shadow-emerald-900/40 transition-all cursor-pointer">
             <i data-lucide="compass" class="w-5 h-5 text-emerald-200"></i>
-            <span>Explorar Visor Aéreo 360° →</span>
-          </a>
+            <span>Abrir Visor Aéreo 360° (Interactivo) →</span>
+          </button>
         </div>
       </div>
     </section>
@@ -121,7 +121,7 @@
       <h3 class="font-bold text-base text-blue-950">Servicios Relacionados</h3>
       <p class="text-xs text-slate-700">¿Vas a comprar o necesitas avaluar predios urbanos o campestres?</p>
       <div class="flex flex-wrap gap-4 text-xs font-bold text-blue-700">
-        <a href="/avaluos/lotes/" class="hover:underline flex items-center gap-1.5"><span class="px-1.5 py-0.5 rounded bg-emerald-700 text-white text-[10px] uppercase font-mono font-bold">360°</span><span>Visor de Lotes y Parcelaciones</span></a>
+        <button type="button" id="open-360-pill-btn" class="hover:underline flex items-center gap-1.5 text-blue-700 font-bold text-xs cursor-pointer"><span class="px-1.5 py-0.5 rounded bg-emerald-700 text-white text-[10px] uppercase font-mono font-bold">360°</span><span>Ver Visor Aéreo con Dron</span></button>
         <a href="/estudio-de-titulos-compra-segura.html" class="hover:underline">→ Estudio de Títulos / Finca Segura</a>
         <a href="/avaluos-comerciales-villavicencio.html" class="hover:underline">→ Avalúos Comerciales en Villavicencio</a>
       </div>
@@ -132,5 +132,208 @@
     <p>LONJA DE AVALÚOS DEL META S.A.S. · Sede principal: <a href="https://share.google/MZWWXMZopA46gTYRl" target="_blank" rel="noopener noreferrer" class="underline hover:text-emerald-300">Ed. Pasadena Plaza, Cra 33 #36-25 Ofi 208, Villavicencio, Meta</a> · WhatsApp: +57 312 366 1758</p>
   </footer>
   <script>if (window.lucide) window.lucide.createIcons();</script>
+
+  <!-- ======================================================================
+       MODAL / POPUP: VISOR INTERACTIVO 360° CON DRON
+       ====================================================================== -->
+  <div id="modal-360" class="fixed inset-0 z-50 hidden flex items-center justify-center p-3 sm:p-6 bg-slate-950/85 backdrop-blur-md transition-opacity duration-300" role="dialog" aria-modal="true" aria-labelledby="modal-360-title">
+    <div class="relative w-full max-w-5xl bg-slate-900 border border-slate-700 rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+      
+      <!-- Cabecera del Modal -->
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-800 bg-slate-950/90 text-white">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          <div>
+            <h3 id="modal-360-title" class="text-sm sm:text-base font-bold text-white leading-tight">
+              Visor Aéreo Interactivo 360° · Dron en Lotes &amp; Parcelaciones
+            </h3>
+            <p id="modal-360-subtitle" class="text-[11px] text-slate-400 font-mono">
+              DJI Aerofotogramétrico · Proyecto Campestre en el Meta
+            </p>
+          </div>
+        </div>
+
+        <button type="button" id="close-360-modal-btn" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition focus:outline-none cursor-pointer" aria-label="Cerrar visor 360">
+          <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+      </div>
+
+      <!-- Barra de Control de Panorámicas -->
+      <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-2.5 bg-slate-950/60 border-b border-slate-800 text-xs">
+        <div class="flex items-center gap-2">
+          <span class="text-slate-400 text-[11px] font-mono uppercase hidden sm:inline">Panorámicas:</span>
+          <button type="button" id="btn-pano-1" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold text-xs transition cursor-pointer">
+            1. Vista General Campestre
+          </button>
+          <button type="button" id="btn-pano-2" class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 font-medium text-xs transition cursor-pointer">
+            2. Topografía &amp; Linderos
+          </button>
+        </div>
+
+        <div class="text-[11px] text-slate-400 flex items-center gap-1.5 font-mono">
+          <i data-lucide="hand" class="w-3.5 h-3.5 text-emerald-400"></i>
+          <span>Arrastra para girar 360° · Rueda/pellizca para zoom</span>
+        </div>
+      </div>
+
+      <!-- Contenedor del Visor Pannellum -->
+      <div class="relative w-full h-[55vh] sm:h-[62vh] bg-black">
+        <div id="modal-panorama-viewer" class="w-full h-full"></div>
+
+        <!-- Spinner de carga -->
+        <div id="modal-360-loading" class="absolute inset-0 z-20 flex flex-col items-center justify-center bg-slate-950/90 text-white space-y-3">
+          <div class="w-10 h-10 border-3 border-emerald-500 border-t-transparent rounded-full animate-spin"></div>
+          <p class="text-xs font-mono text-emerald-400 animate-pulse">Cargando textura esférica 360°...</p>
+        </div>
+      </div>
+
+      <!-- Footer del Modal con CTA -->
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 px-5 py-3.5 border-t border-slate-800 bg-slate-950/90 text-xs">
+        <p class="text-slate-400 text-center sm:text-left">
+          Inspección pericial perimetral de alta resolución con código QR y certificación RAA.
+        </p>
+        <a href="https://wa.me/573123661758?text=Hola%2C%20vi%20el%20visor%20a%C3%A9reo%20360%20y%20quiero%20cotizar%20un%20levantamiento%20con%20dron%20para%20mi%20predio." 
+           target="_blank" rel="noopener noreferrer" 
+           class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold transition shrink-0">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span>Cotizar inspección con dron por WhatsApp</span>
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      let pannellumLoaded = false;
+      let viewerInstance = null;
+      let currentPano = 1;
+
+      const panoList = {
+        1: {
+          url: 'assets/img/360/pano_lotes_01.webp',
+          title: 'DJI Aerofotogramétrico · Proyecto Campestre en el Meta'
+        },
+        2: {
+          url: 'assets/img/360/pano_lotes_02.webp',
+          title: 'DJI Aerofotogramétrico · Topografía & Linderos de Parcelación'
+        }
+      };
+
+      const modal = document.getElementById('modal-360');
+      const openBtn = document.getElementById('open-360-modal-btn');
+      const openPill = document.getElementById('open-360-pill-btn');
+      const closeBtn = document.getElementById('close-360-modal-btn');
+      const btn1 = document.getElementById('btn-pano-1');
+      const btn2 = document.getElementById('btn-pano-2');
+      const subtitle = document.getElementById('modal-360-subtitle');
+      const loader = document.getElementById('modal-360-loading');
+
+      function loadPannellum(callback) {
+        if (pannellumLoaded) {
+          callback();
+          return;
+        }
+
+        const link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = 'assets/vendor/pannellum/pannellum.css';
+        document.head.appendChild(link);
+
+        const script = document.createElement('script');
+        script.src = 'assets/vendor/pannellum/pannellum.js';
+        script.onload = function () {
+          pannellumLoaded = true;
+          callback();
+        };
+        document.body.appendChild(script);
+      }
+
+      function initOrSwitchPano(panoId) {
+        currentPano = panoId;
+        loader.classList.remove('hidden');
+
+        if (panoId === 1) {
+          btn1.className = 'px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold text-xs transition cursor-pointer';
+          btn2.className = 'px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 font-medium text-xs transition cursor-pointer';
+        } else {
+          btn2.className = 'px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold text-xs transition cursor-pointer';
+          btn1.className = 'px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 font-medium text-xs transition cursor-pointer';
+        }
+        subtitle.textContent = panoList[panoId].title;
+
+        if (viewerInstance) {
+          try {
+            viewerInstance.destroy();
+          } catch (e) {}
+        }
+
+        viewerInstance = pannellum.viewer('modal-panorama-viewer', {
+          type: 'equirectangular',
+          panorama: panoList[panoId].url,
+          autoLoad: true,
+          autoRotate: -2,
+          compass: false,
+          showZoomCtrl: true,
+          showFullscreenCtrl: false,
+          mouseZoom: true,
+          hfov: 100,
+          minHfov: 50,
+          maxHfov: 120,
+          yaw: 0,
+          pitch: -10
+        });
+
+        viewerInstance.on('load', function () {
+          loader.classList.add('hidden');
+        });
+        viewerInstance.on('error', function () {
+          loader.classList.add('hidden');
+        });
+      }
+
+      function openModal() {
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        if (window.lucide) window.lucide.createIcons();
+        loadPannellum(function () {
+          initOrSwitchPano(currentPano);
+        });
+      }
+
+      function closeModal() {
+        modal.classList.add('hidden');
+        document.body.style.overflow = '';
+        if (viewerInstance) {
+          try {
+            viewerInstance.destroy();
+            viewerInstance = null;
+          } catch (e) {}
+        }
+      }
+
+      if (openBtn) openBtn.addEventListener('click', openModal);
+      if (openPill) openPill.addEventListener('click', openModal);
+      if (closeBtn) closeBtn.addEventListener('click', closeModal);
+
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeModal();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+          closeModal();
+        }
+      });
+
+      btn1.addEventListener('click', function () {
+        if (currentPano !== 1) initOrSwitchPano(1);
+      });
+      btn2.addEventListener('click', function () {
+        if (currentPano !== 2) initOrSwitchPano(2);
+      });
+    })();
+  </script>
+
 </body>
 </html>
