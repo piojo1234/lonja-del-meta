@@ -1123,35 +1123,59 @@
       <!-- Dos Columnas Claras -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
         
-        <!-- Columna 1: Sede Principal -->
-        <div class="p-8 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
+        <!-- Columna 1: Sede Principal con Mapa Ilustrado del Meta -->
+        <div class="p-6 sm:p-8 rounded-3xl bg-[#0B1528] border border-slate-800 text-white flex flex-col justify-between shadow-2xl relative overflow-hidden group">
+          
+          <!-- Resplandor sutil de fondo -->
+          <div class="absolute -right-20 -top-20 w-64 h-64 bg-emerald-600/10 rounded-full blur-3xl pointer-events-none"></div>
+
           <div>
-            <div class="inline-flex items-center gap-2 text-xs font-bold text-emerald-800 bg-emerald-100 px-3 py-1 rounded-full font-mono mb-4">
-              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-emerald-700"></i>
-              <span>SEDE PRINCIPAL DIRECTA</span>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="inline-flex items-center gap-2 text-xs font-bold text-emerald-300 bg-emerald-950/80 border border-emerald-800/60 px-3 py-1 rounded-full font-mono">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>SEDE PRINCIPAL DIRECTA</span>
+              </div>
+              <span class="text-[11px] font-mono text-slate-400">Sin intermediarios</span>
             </div>
-            <h3 class="text-xl font-bold text-slate-900 mb-3">
-              Villavicencio y Orinoquía
+
+            <h3 class="text-xl sm:text-2xl font-serif font-black text-white mb-2">
+              Villavicencio y Todo el Meta
             </h3>
-            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
-              Atención directa con nuestro equipo de peritos en Villavicencio, Restrepo, Acacías, Cumaral, Puerto López, Granada, San Martín y todo el departamento del Meta, además de desplazamientos a Casanare, Arauca y Guaviare.
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
+              Atención directa y desplazamientos con nuestro equipo propio de peritos avaluadores certificados RAA en todas las subregiones del Meta:
             </p>
-            <div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-slate-600">
-              <span class="px-2 py-1 bg-white rounded border border-slate-200">Villavicencio</span>
-              <span class="px-2 py-1 bg-white rounded border border-slate-200">Restrepo</span>
-              <span class="px-2 py-1 bg-white rounded border border-slate-200">Acacías</span>
-              <span class="px-2 py-1 bg-white rounded border border-slate-200">Cumaral</span>
-              <span class="px-2 py-1 bg-white rounded border border-slate-200">Granada</span>
-              <span class="px-2 py-1 bg-white rounded border border-slate-200">Puerto López</span>
-              <span class="px-2 py-1 bg-white rounded border border-slate-200">San Martín</span>
+
+            <!-- Mapa Ilustrado del Meta SVG -->
+            <div class="my-3 rounded-2xl bg-[#06101E] border border-slate-800/80 p-3 sm:p-4 shadow-inner overflow-hidden flex items-center justify-center relative">
+              <img src="assets/img/mapa_meta_cobertura.svg" 
+                   alt="Mapa ilustrado de cobertura pericial en el Departamento del Meta" 
+                   class="w-full h-auto max-h-[300px] object-contain drop-shadow-md" 
+                   loading="lazy">
+            </div>
+
+            <!-- Etiquetas de Municipios Clave -->
+            <div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-slate-300 pt-2">
+              <span class="px-2.5 py-1 bg-slate-800/90 rounded-lg border border-slate-700 text-emerald-300 font-bold">● Villavicencio</span>
+              <span class="px-2.5 py-1 bg-slate-800/90 rounded-lg border border-slate-700">Restrepo</span>
+              <span class="px-2.5 py-1 bg-slate-800/90 rounded-lg border border-slate-700">Acacías</span>
+              <span class="px-2.5 py-1 bg-slate-800/90 rounded-lg border border-slate-700">Cumaral</span>
+              <span class="px-2.5 py-1 bg-slate-800/90 rounded-lg border border-slate-700">Granada (Ariari)</span>
+              <span class="px-2.5 py-1 bg-slate-800/90 rounded-lg border border-slate-700">Puerto López</span>
+              <span class="px-2.5 py-1 bg-slate-800/90 rounded-lg border border-slate-700">Puerto Gaitán</span>
+              <span class="px-2.5 py-1 bg-slate-800/90 rounded-lg border border-slate-700">San Martín</span>
             </div>
           </div>
-          <div class="mt-6 pt-4 border-t border-slate-200">
-            <a href="/avaluos-comerciales-villavicencio.html" class="text-xs font-bold text-emerald-700 hover:text-emerald-800 inline-flex items-center gap-1.5">
-              <span>Ver cobertura Villavicencio &amp; Meta</span>
+
+          <div class="mt-6 pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3">
+            <a href="/avaluos-comerciales-villavicencio.html" class="text-xs font-bold text-emerald-400 hover:text-emerald-300 inline-flex items-center gap-1.5 transition">
+              <span>Ver cobertura urbana Villavicencio</span>
               <i data-lucide="arrow-right" class="w-4 h-4"></i>
             </a>
+            <a href="/avaluo-fincas-meta-llanos-orientales.html" class="text-xs font-bold text-slate-400 hover:text-white inline-flex items-center gap-1 transition">
+              <span>Predios rurales &amp; fincas →</span>
+            </a>
           </div>
+
         </div>
 
         <!-- Columna 2: Red Nacional Aliada -->
