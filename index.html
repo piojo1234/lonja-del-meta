@@ -438,30 +438,41 @@
 
 
   <!-- ======================================================================
-       2. HERO PRINCIPAL (ARRIBA DEL PLIEGUE // ABOVE THE FOLD)
+       2. HERO PRINCIPAL (ARRIBA DEL PLIEGUE // CON FONDO PANORÁMICO VILLAVICENCIO)
        ====================================================================== -->
-  <section class="relative pt-8 pb-16 md:pt-14 md:pb-20 bg-[#F8FAFC] border-b border-slate-200 overflow-hidden" id="cotizador">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <section class="relative pt-10 pb-16 md:pt-16 md:pb-20 bg-slate-950 border-b border-slate-800 overflow-hidden" id="cotizador">
+    
+    <!-- Imagen de fondo de Villavicencio optimizada en WebP con overlay institucional -->
+    <div class="absolute inset-0 z-0 pointer-events-none">
+      <img src="assets/img/villavicencio.webp" 
+           alt="Panorámica aérea de Villavicencio y los Llanos Orientales" 
+           class="w-full h-full object-cover object-center filter brightness-[0.70] contrast-[1.12]" 
+           loading="eager" 
+           fetchpriority="high">
+      <div class="absolute inset-0 bg-gradient-to-r from-[#071322]/95 via-[#0C2340]/90 to-[#071322]/85 md:backdrop-blur-[1.5px]"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
         
         <!-- Columna Izquierda: Propuesta de Valor -->
-        <div class="lg:col-span-7 space-y-6">
+        <div class="lg:col-span-7 space-y-6 text-white">
           
           <!-- Etiqueta superior de acreditación -->
-          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold tracking-wide">
-            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-950/80 border border-emerald-500/40 text-emerald-300 text-xs font-semibold tracking-wide backdrop-blur-sm">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
             <span>Peritos Certificados RAA · Validez en Bancos, Notarías y Juzgados</span>
           </div>
 
           <!-- Titular Principal (H1) -->
-          <h1 class="font-serif font-black text-3xl sm:text-5xl lg:text-[46px] text-slate-900 leading-[1.15] tracking-tight">
+          <h1 class="font-serif font-black text-3xl sm:text-5xl lg:text-[46px] text-white leading-[1.15] tracking-tight drop-shadow-sm">
             Avalúos comerciales certificados y estudio de títulos en Villavicencio, el Meta y toda Colombia.
           </h1>
 
           <!-- Subtítulo -->
-          <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl font-normal">
-            Conoce el valor real de tu propiedad y compra o vende con total seguridad legal. Realizamos visita presencial, verificación documental y entrega oficial en <strong class="text-slate-900 font-semibold">2 a 3 días hábiles en Villavicencio</strong>, con cobertura en los Llanos Orientales y principales ciudades del país.
+          <p class="text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl font-normal">
+            Conoce el valor real de tu propiedad y compra o vende con total seguridad legal. Realizamos visita presencial, verificación documental y entrega oficial en <strong class="text-white font-semibold underline decoration-emerald-500/60 decoration-2 underline-offset-4">2 a 3 días hábiles en Villavicencio</strong>, con cobertura en los Llanos Orientales y principales ciudades del país.
           </p>
 
           <!-- Botones de Acción Principales (CTAs) -->
@@ -469,31 +480,31 @@
             <a href="https://wa.me/573123661758?text=Hola%2C%20Lonja%20de%20Aval%C3%BAos%20del%20Meta.%20Quiero%20cotizar%20mi%20aval%C3%BAo%20comercial." 
                target="_blank" 
                rel="noopener noreferrer"
-               class="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-bold text-sm sm:text-base shadow-lg shadow-emerald-600/25 transition-all">
+               class="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white font-bold text-sm sm:text-base shadow-lg shadow-emerald-900/40 transition-all">
               <i data-lucide="message-circle" class="w-5 h-5"></i>
               <span>Cotizar mi avalúo por WhatsApp</span>
             </a>
 
             <a href="#tarifas" 
-               class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 font-bold text-sm sm:text-base shadow-sm transition">
+               class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-slate-600/80 text-white font-bold text-sm sm:text-base backdrop-blur-sm transition">
               <span>Ver tarifas y plazos</span>
-              <i data-lucide="arrow-down" class="w-4 h-4 text-slate-500"></i>
+              <i data-lucide="arrow-down" class="w-4 h-4 text-slate-400"></i>
             </a>
           </div>
 
           <!-- 3 Puntos Rápidos de Confianza -->
-          <div class="pt-4 border-t border-slate-200/80 space-y-2.5">
-            <div class="flex items-center gap-2 text-xs sm:text-sm text-slate-700">
-              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i>
-              <span><strong>Aceptado por todos los bancos:</strong> Bancolombia, Davivienda, Banco Agrario, Banco de Bogotá y más.</span>
+          <div class="pt-4 border-t border-slate-700/80 space-y-2.5 text-slate-200">
+            <div class="flex items-center gap-2 text-xs sm:text-sm">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+              <span><strong class="text-white">Aceptado por todos los bancos:</strong> Bancolombia, Davivienda, Banco Agrario, Bogotá y más.</span>
             </div>
-            <div class="flex items-center gap-2 text-xs sm:text-sm text-slate-700">
-              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i>
-              <span><strong>Peritos oficiales certificados</strong> bajo la Ley 1673 de 2013 y Res. IGAC 620 de 2008.</span>
+            <div class="flex items-center gap-2 text-xs sm:text-sm">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+              <span><strong class="text-white">Peritos oficiales certificados</strong> bajo la Ley 1673 de 2013 y Res. IGAC 620 de 2008.</span>
             </div>
-            <div class="flex items-center gap-2 text-xs sm:text-sm text-slate-700">
-              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i>
-              <span><strong>Cobertura en el Meta</strong> y red nacional de avaluadores aliados en toda Colombia.</span>
+            <div class="flex items-center gap-2 text-xs sm:text-sm">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+              <span><strong class="text-white">Cobertura en el Meta</strong> y red nacional de avaluadores aliados en toda Colombia.</span>
             </div>
           </div>
 
