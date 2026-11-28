@@ -15,7 +15,8 @@ const LONJA_DATA = {
     phone: "+57 312 366 1758",
     phoneClean: "573123661758",
     email: "contacto@lonjadeavaluosdelmeta.com",
-    address: "Calle 38 # 31-20, Edificio Barzal Empresarial, Villavicencio, Meta",
+    address: "Ed. Pasadena Plaza, Cra 33 #36-25 Ofi 208, Villavicencio, Meta",
+    googleMaps: "https://share.google/MZWWXMZopA46gTYRl",
     coordinates: "04°08'40\"N 73°37'50\"W",
     elevation: "467 m.s.n.m."
   },

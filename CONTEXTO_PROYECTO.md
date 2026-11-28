@@ -16,7 +16,7 @@
   - **Resolución IGAC 620 de 2008**: Metodologías periciales oficiales para avalúos comerciales y de servidumbres.
   - **Normas Internacionales**: NIIF / IFRS 13 (Medición del Valor Razonable) y estándares IVSC (*International Valuation Standards Council*).
   - **Código General del Proceso (CGP)**: Artículo 226 (Dictamen pericial y contradicción en juicio).
-- **Sede Principal**: Calle 38 # 31-20, Edificio Barzal Empresarial, Villavicencio, Meta, Colombia.
+- **Sede Principal**: Ed. Pasadena Plaza, Cra 33 #36-25 Ofi 208, Villavicencio, Meta, Colombia.
 - **Canales Oficiales**:
   - **WhatsApp Directo**: `+57 312 366 1758` (`573123661758`)
   - **Correo Electrónico**: `contacto@lonjadeavaluosdelmeta.com`
