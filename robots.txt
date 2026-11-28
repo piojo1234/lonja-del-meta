@@ -1,6 +1,6 @@
 # ==============================================================================
 # LONJA DE AVALÚOS DEL META S.A.S. - ROBOTS.TXT OFICIAL
-# Permite rastreo e indexación para buscadores y redes sociales
+# Permite rastreo e indexación para buscadores y motores de IA (GEO)
 # ==============================================================================
 
 User-agent: *
@@ -14,4 +14,10 @@ Allow: /
 User-agent: facebookexternalhit
 Allow: /
 
-Sitemap: https://lonjadelmeta.com/sitemap.xml
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://lonjadeavaluosdelmeta.com/sitemap.xml

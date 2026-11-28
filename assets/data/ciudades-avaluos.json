@@ -1,0 +1,208 @@
+[
+  {
+    "slug": "bogota",
+    "ciudad": "Bogotá D.C.",
+    "departamento": "Cundinamarca",
+    "esSedeDirecta": false,
+    "tarifaBase": "Cotización personalizada según localidad y área",
+    "tiempoEntrega": "3 a 5 días hábiles",
+    "barriosClave": [
+      "Usaquén",
+      "Chapinero",
+      "Suba",
+      "Engativá",
+      "Kennedy",
+      "Teusaquillo",
+      "Fontibón",
+      "Salitre"
+    ],
+    "municipiosCercanos": [
+      "Chía",
+      "Cajicá",
+      "Sopó",
+      "Cota",
+      "Mosquera",
+      "Funza",
+      "Madrid",
+      "Soacha"
+    ],
+    "enfoquePredios": [
+      "Apartamentos y casas en propiedad horizontal",
+      "Bodegas industriales y parques logísticos de la Sabana",
+      "Locales comerciales y oficinas corporativas",
+      "Lotes de expansión y predios campestres en Sabana Norte y Occidente"
+    ],
+    "textoMercadoLocal": "Coordinamos inspecciones técnicas en todas las localidades de Bogotá, desde proyectos residenciales de alta densidad en Usaquén, Chapinero, Suba y Salitre hasta zonas industriales y logísticas en Montevideo, Puente Aranda, Fontibón y la Calle 80. A través de nuestra red de peritos aliados certificados RAA también cubrimos municipios de la Sabana como Chía, Cajicá, Cota, Mosquera y Funza, aplicando matrices de mercado actualizadas según normas de edificabilidad del POT vigente y cierres reales verificados.",
+    "whatsappMensaje": "Hola, quiero cotizar un avalúo comercial certificado en Bogotá o la Sabana."
+  },
+  {
+    "slug": "medellin",
+    "ciudad": "Medellín",
+    "departamento": "Antioquia",
+    "esSedeDirecta": false,
+    "tarifaBase": "Cotización personalizada según comuna y área",
+    "tiempoEntrega": "3 a 5 días hábiles",
+    "barriosClave": [
+      "El Poblado",
+      "Laureles - Estadio",
+      "Belén",
+      "Envigado",
+      "Robledo",
+      "El Centro",
+      "Buenos Aires",
+      "Guayabal"
+    ],
+    "municipiosCercanos": [
+      "Envigado",
+      "Sabaneta",
+      "Itagüí",
+      "Bello",
+      "Rionegro",
+      "El Retiro",
+      "La Ceja",
+      "Copacabana"
+    ],
+    "enfoquePredios": [
+      "Apartamentos y vivienda urbana en el Valle de Aburrá",
+      "Parcelaciones campestres y fincas de recreo en el Oriente Antioqueño",
+      "Bodegas industriales en Itagüí, Sabaneta y Guarne",
+      "Locales comerciales y consultorios médicos"
+    ],
+    "textoMercadoLocal": "Realizamos avalúos comerciales certificados en todo el Valle de Aburrá, abarcando sectores residenciales y corporativos de El Poblado, Laureles, Belén, Envigado, Sabaneta, Itagüí y Bello. Asimismo, nuestra red de avaluadores aliados en Antioquia cubre el corredor de expansión del Oriente Antioqueño, incluyendo Rionegro, El Retiro, La Ceja y Llanogrande, evaluando tanto vivienda urbana en propiedad horizontal como parcelaciones campestres y bodegas industriales bajo estándares bancarios y NIIF.",
+    "whatsappMensaje": "Hola, quiero cotizar un avalúo comercial certificado en Medellín o Antioquia."
+  },
+  {
+    "slug": "cali",
+    "ciudad": "Cali",
+    "departamento": "Valle del Cauca",
+    "esSedeDirecta": false,
+    "tarifaBase": "Cotización personalizada según sector y área",
+    "tiempoEntrega": "3 a 5 días hábiles",
+    "barriosClave": [
+      "Ciudad Jardín",
+      "Pance",
+      "Granada",
+      "San Fernando",
+      "El Ingenio",
+      "Santa Teresita",
+      "Valle del Lili",
+      "Menga"
+    ],
+    "municipiosCercanos": [
+      "Jamundí",
+      "Palmira",
+      "Yumbo",
+      "Candelaria",
+      "Dagua",
+      "Buga"
+    ],
+    "enfoquePredios": [
+      "Casas campestres y condominios en Pance y Jamundí",
+      "Apartamentos urbanos en el Sur y Oeste de Cali",
+      "Bodegas e infraestructura industrial en Yumbo y Palmira",
+      "Fincas agroindustriales y terrenos en el Valle del Cauca"
+    ],
+    "textoMercadoLocal": "Atendemos solicitudes de valuación inmobiliaria en los principales corredores urbanos de Santiago de Cali, incluyendo Ciudad Jardín, Pance, Valle del Lili, El Ingenio, Granada y Santa Teresita. Cubrimos también el eje industrial de Yumbo y Acopi, la zona de expansión residencial de Jamundí y predios agropecuarios o comerciales en Palmira y Candelaria, garantizando dictámenes firmados por peritos RAA admitidos en comités de crédito hipotecario y notarías del Valle.",
+    "whatsappMensaje": "Hola, quiero cotizar un avalúo comercial certificado en Cali o el Valle del Cauca."
+  },
+  {
+    "slug": "barranquilla",
+    "ciudad": "Barranquilla",
+    "departamento": "Atlántico",
+    "esSedeDirecta": false,
+    "tarifaBase": "Cotización personalizada según sector y área",
+    "tiempoEntrega": "3 a 5 días hábiles",
+    "barriosClave": [
+      "Alto Prado",
+      "Riomar",
+      "Villa Country",
+      "Buenavista",
+      "El Prado",
+      "Miramar",
+      "Alameda del Río",
+      "Vía 40"
+    ],
+    "municipiosCercanos": [
+      "Puerto Colombia",
+      "Soledad",
+      "Malambo",
+      "Galapa",
+      "Sabanalarga"
+    ],
+    "enfoquePredios": [
+      "Apartamentos y torres residenciales en el Norte y Riomar",
+      "Bodegas portuarias, logísticas e industriales sobre Vía 40 y Circunvalar",
+      "Lotes de desarrollo turístico y residencial en Puerto Colombia",
+      "Locales comerciales y oficinas corporativas"
+    ],
+    "textoMercadoLocal": "Ejecutamos avalúos comerciales certificados en Barranquilla y su área metropolitana, cubriendo sectores residenciales como Alto Prado, Riomar, Villa Country, Miramar y Alameda del Río, así como los corredores empresariales e industriales de la Vía 40, la Avenida Circunvalar, Soledad y Malambo. También atendemos predios costeros y proyectos campestres en Puerto Colombia y Galapa, aplicando análisis comparativos de mercado ajustados a la dinámica inmobiliaria del Caribe colombiano.",
+    "whatsappMensaje": "Hola, quiero cotizar un avalúo comercial certificado en Barranquilla."
+  },
+  {
+    "slug": "bucaramanga",
+    "ciudad": "Bucaramanga",
+    "departamento": "Santander",
+    "esSedeDirecta": false,
+    "tarifaBase": "Cotización personalizada según sector y área",
+    "tiempoEntrega": "3 a 5 días hábiles",
+    "barriosClave": [
+      "Cabecera del Llano",
+      "Sotomayor",
+      "El Prado",
+      "Cañaveral",
+      "Ruitoque",
+      "Provenza",
+      "Real de Minas",
+      "San Alonso"
+    ],
+    "municipiosCercanos": [
+      "Floridablanca",
+      "Piedecuesta",
+      "Girón",
+      "Lebrija",
+      "Mesa de los Santos"
+    ],
+    "enfoquePredios": [
+      "Apartamentos y vivienda urbana en Cabecera y Cañaveral",
+      "Condominios campestres en Ruitoque y Mesa de los Santos",
+      "Bodegas y parques empresariales en Girón y Anillo Vial",
+      "Locales comerciales y consultorios"
+    ],
+    "textoMercadoLocal": "Cubrimos toda el área metropolitana de Bucaramanga, incluyendo Cabecera del Llano, Sotomayor, Real de Minas y Provenza, junto con los sectores de expansión residencial de Floridablanca (Cañaveral y Ruitoque), Piedecuesta y la zona industrial de Girón y el Anillo Vial. Nuestra red de peritos aliados en Santander también realiza avalúos rurales y de parcelas campestres en la Mesa de los Santos y Lebrija con plena validez bancaria.",
+    "whatsappMensaje": "Hola, quiero cotizar un avalúo comercial certificado en Bucaramanga."
+  },
+  {
+    "slug": "yopal",
+    "ciudad": "Yopal",
+    "departamento": "Casanare",
+    "esSedeDirecta": false,
+    "tarifaBase": "Cotización personalizada según ubicación y extensión",
+    "tiempoEntrega": "3 a 5 días hábiles",
+    "barriosClave": [
+      "Centro",
+      "El Nogal",
+      "La Campiña",
+      "Los Helechos",
+      "Provivienda",
+      "Llano Lindo",
+      "Vía Morichal",
+      "Vía Aguazul"
+    ],
+    "municipiosCercanos": [
+      "Aguazul",
+      "Villanueva",
+      "Tauramena",
+      "Monterrey",
+      "Paz de Ariporo",
+      "Maní"
+    ],
+    "enfoquePredios": [
+      "Fincas ganaderas, arroceras y palmeras en el piedemonte y sabana",
+      "Casas, apartamentos y lotes urbanos en Yopal",
+      "Bodegas, patios operativos y bases logísticas del sector energético",
+      "Estudios de títulos y saneamiento predial rural en Casanare"
+    ],
+    "textoMercadoLocal": "Gracias a nuestra experiencia directa en los Llanos Orientales, atendemos avalúos urbanos y rurales en Yopal y todo el departamento de Casanare. Valoramos viviendas y locales en el casco urbano de Yopal, patios industriales en los corredores hacia Aguazul y Morichal, y grandes extensiones agropecuarias (ganadería, arroz y palma) en Villanueva, Tauramena, Monterrey y Paz de Ariporo, integrando verificación cartográfica y análisis agronómico.",
+    "whatsappMensaje": "Hola, quiero cotizar un avalúo comercial certificado en Yopal o Casanare."
+  }
+]
