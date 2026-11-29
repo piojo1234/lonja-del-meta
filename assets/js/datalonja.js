@@ -1165,7 +1165,6 @@ window.comprarProductoPorId = function(productId) {
 function initDataLonjaCatalog() {
   const container = document.getElementById('datalonja-products-grid');
   const filtersContainer = document.getElementById('datalonja-filters-container');
-  const muniContainer = document.getElementById('datalonja-muni-container');
   const countBadge = document.getElementById('datalonja-count-badge');
   const searchInput = document.getElementById('datalonja-search-input');
 
@@ -1188,44 +1187,15 @@ function initDataLonjaCatalog() {
 
   let currentCategory = 'todos';
   let searchQuery = '';
-  let selectedMuni = 'todos';
-
-  const muniConfigs = [
-    { id: 'todos', label: 'Todos los Ámbitos' },
-    { id: 'granada', label: '📍 Granada (5)' },
-    { id: 'villavicencio', label: '📍 Villavicencio (5)' },
-    { id: 'nacional', label: '📐 Herramientas Nacionales (10)' }
-  ];
 
   const filterConfigs = [
-    { id: 'todos', label: 'Todas las Especialidades' },
-    { id: 'ofertas-mercado', label: 'Bancos de Ofertas & KMZ' },
-    { id: 'plantillas-avaluos', label: 'Plantillas Word & Excel' },
-    { id: 'calculadoras-matrices', label: 'Matrices Econométricas' },
-    { id: 'kits-sig', label: 'Modelos SIG & Kits' }
+    { id: 'todos', label: 'Todos los Recursos (20)' },
+    { id: 'granada', label: '📍 Granada (5)' },
+    { id: 'villavicencio', label: '📍 Villavicencio (5)' },
+    { id: 'plantillas-avaluos', label: '📄 Plantillas RAA (4)' },
+    { id: 'calculadoras-matrices', label: '🧮 Matrices Excel (3)' },
+    { id: 'kits-sig', label: '🗺️ Modelos SIG & Kits (3)' }
   ];
-
-  function renderMuniButtons() {
-    if (!muniContainer) return;
-    muniContainer.innerHTML = '';
-
-    muniConfigs.forEach(m => {
-      const btn = document.createElement('button');
-      const isActive = m.id === selectedMuni;
-      btn.className = isActive
-        ? 'px-3 py-1.5 bg-[#0C2F5A] text-white font-bold rounded-lg shadow-sm text-xs font-mono-tech transition-all border border-[#0C2F5A]'
-        : 'px-3 py-1.5 bg-slate-50 text-slate-700 font-semibold hover:bg-slate-100 rounded-lg text-xs font-mono-tech transition-all border border-slate-200';
-      btn.textContent = m.label;
-
-      btn.addEventListener('click', () => {
-        selectedMuni = m.id;
-        renderMuniButtons();
-        renderProducts();
-      });
-
-      muniContainer.appendChild(btn);
-    });
-  }
 
   function renderFilterButtons() {
     if (!filtersContainer) return;
@@ -1235,8 +1205,8 @@ function initDataLonjaCatalog() {
       const btn = document.createElement('button');
       const isActive = f.id === currentCategory;
       btn.className = isActive
-        ? 'px-3.5 py-1.5 border border-emerald-600 bg-emerald-700 text-white font-bold rounded-xl shadow-md text-xs font-mono-tech transition-all'
-        : 'px-3.5 py-1.5 border border-slate-200 bg-white text-slate-700 font-semibold hover:bg-slate-50 rounded-xl shadow-sm text-xs font-mono-tech transition-all';
+        ? 'px-3.5 py-2 border border-emerald-600 bg-emerald-700 text-white font-bold rounded-xl shadow-md text-xs font-mono-tech transition-all flex items-center gap-1.5'
+        : 'px-3.5 py-2 border border-slate-200 bg-white text-slate-700 font-semibold hover:bg-slate-50 hover:border-slate-300 rounded-xl shadow-sm text-xs font-mono-tech transition-all flex items-center gap-1.5';
       btn.textContent = f.label;
 
       btn.addEventListener('click', () => {
@@ -1254,30 +1224,20 @@ function initDataLonjaCatalog() {
 
     let filtered = products;
 
-    if (currentCategory !== 'todos') {
+    if (currentCategory === 'granada') {
+      filtered = filtered.filter(p => 
+        p.id.includes('granada') || p.id.includes('50313') ||
+        (p.name && p.name.toLowerCase().includes('granada')) || 
+        (p.summary && p.summary.toLowerCase().includes('granada'))
+      );
+    } else if (currentCategory === 'villavicencio') {
+      filtered = filtered.filter(p => 
+        p.id.includes('villavicencio') || p.id.includes('50001') ||
+        (p.name && p.name.toLowerCase().includes('villavicencio')) || 
+        (p.summary && p.summary.toLowerCase().includes('villavicencio'))
+      );
+    } else if (currentCategory !== 'todos') {
       filtered = filtered.filter(p => p.category === currentCategory);
-    }
-
-    if (selectedMuni !== 'todos') {
-      if (selectedMuni === 'granada') {
-        filtered = filtered.filter(p => 
-          p.id.includes('granada') || p.id.includes('50313') ||
-          (p.name && p.name.toLowerCase().includes('granada')) || 
-          (p.summary && p.summary.toLowerCase().includes('granada'))
-        );
-      } else if (selectedMuni === 'villavicencio') {
-        filtered = filtered.filter(p => 
-          p.id.includes('villavicencio') || p.id.includes('50001') ||
-          (p.name && p.name.toLowerCase().includes('villavicencio')) || 
-          (p.summary && p.summary.toLowerCase().includes('villavicencio'))
-        );
-      } else if (selectedMuni === 'nacional') {
-        filtered = filtered.filter(p => 
-          !p.id.includes('granada') && !p.id.includes('villavicencio') && 
-          !p.id.includes('50313') && !p.id.includes('50001') &&
-          !(p.name && (p.name.toLowerCase().includes('granada') || p.name.toLowerCase().includes('villavicencio')))
-        );
-      }
     }
 
     if (searchQuery) {
@@ -1391,7 +1351,6 @@ function initDataLonjaCatalog() {
     });
   }
 
-  renderMuniButtons();
   renderFilterButtons();
   renderProducts();
 }

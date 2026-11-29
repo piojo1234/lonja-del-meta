@@ -675,32 +675,18 @@
           </div>
         </div>
 
-        <!-- Toolbar de Búsqueda y Filtros Periciales (Cero Reguero) -->
+        <!-- Toolbar de Búsqueda y Filtros Periciales (1 Clic) -->
         <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 mb-8 shadow-sm">
           <!-- Buscador en tiempo real por palabra clave -->
           <div class="relative mb-4">
             <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5"></i>
-            <input type="text" id="datalonja-search-input" placeholder="Buscar herramienta o dato (ej: Granada, Villavicencio, Finca, Excel, QGIS, KMZ)..." class="w-full text-xs font-mono-tech py-3 pl-10 pr-4 bg-slate-50 text-slate-900 border border-slate-200 rounded-xl focus:outline-none focus:border-emerald-500 focus:bg-white transition-all shadow-inner" />
+            <input type="text" id="datalonja-search-input" placeholder="Buscar por palabra clave o código (ej: Granada, Villavicencio, 50313, 50001, Finca, Excel, QGIS)..." class="w-full text-xs font-mono-tech py-3 pl-10 pr-4 bg-slate-50 text-slate-900 border border-slate-200 rounded-xl focus:outline-none focus:border-emerald-500 focus:bg-white transition-all shadow-inner" />
           </div>
 
-          <!-- Filtro por Ámbito Territorial -->
-          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 pb-3 mb-3 border-b border-slate-100">
-            <div class="flex items-center gap-1.5 text-[11px] font-mono-tech text-slate-500 uppercase font-bold shrink-0">
-              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-emerald-600"></i>
-              <span>Filtrar por Territorio:</span>
-            </div>
-            <div id="datalonja-muni-container" class="flex flex-wrap items-center gap-1.5 font-mono-tech text-xs">
-              <!-- Injected dynamically by datalonja.js -->
-            </div>
-          </div>
-
-          <!-- Filtro por Especialidad / Categoría -->
-          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5">
-            <div class="flex items-center gap-1.5 text-[11px] font-mono-tech text-slate-500 uppercase font-bold shrink-0">
-              <i data-lucide="layers" class="w-3.5 h-3.5 text-emerald-600"></i>
-              <span>Filtrar por Especialidad:</span>
-            </div>
-            <div id="datalonja-filters-container" class="flex flex-wrap items-center gap-1.5 font-mono-tech text-xs">
+          <!-- Filtros de Acceso Rápido por Territorio y Especialidad -->
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <span class="text-[11px] font-mono-tech text-slate-400 uppercase font-bold shrink-0">Filtrar Catálogo:</span>
+            <div id="datalonja-filters-container" class="flex flex-wrap items-center gap-2 font-mono-tech text-xs">
               <!-- Injected dynamically by datalonja.js -->
             </div>
           </div>
@@ -961,7 +947,7 @@
   </footer>
 
   <!-- Scripts -->
-  <script src="assets/js/data.js?v=20261119_v6"></script>
-  <script src="assets/js/datalonja.js?v=20261119_v6"></script>
+  <script src="assets/js/data.js?v=20261128_v10"></script>
+  <script src="assets/js/datalonja.js?v=20261128_v10"></script>
 </body>
 </html>
