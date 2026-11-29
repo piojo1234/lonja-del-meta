@@ -368,7 +368,7 @@
           <div class="flex flex-wrap items-center gap-2">
             <div id="geovisor-count-pill" class="flex items-center gap-1.5 font-mono-tech text-xs text-emerald-300 bg-emerald-950/60 border border-emerald-500/40 px-3 py-1.5 rounded-lg shadow-sm">
               <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              <span>479 Ofertas y Avalúos Visibles</span>
+              <span>471 Ofertas y Avalúos en Villavicencio (50001)</span>
             </div>
             <a href="https://geoportal.igac.gov.co/contenido/consulta-catastral" target="_blank" rel="noopener noreferrer" title="Abrir Geoportal Oficial de Consulta Catastral del IGAC" class="flex items-center gap-1.5 font-mono-tech text-xs text-blue-300 hover:text-white bg-blue-950/70 hover:bg-blue-900 border border-blue-500/50 px-3 py-1.5 rounded-lg transition-colors shadow-sm">
               <span class="w-2 h-2 rounded-full bg-blue-400"></span>
@@ -389,13 +389,13 @@
             
             <!-- Segmented Control de Municipios -->
             <div class="grid grid-cols-3 sm:flex items-center gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800 shadow-inner">
-              <button type="button" id="btn-muni-villavo" onclick="window.seleccionarMunicipio('villavicencio')" class="px-3.5 py-2 rounded-lg text-xs font-mono-tech font-bold transition-all flex items-center justify-center gap-1.5 bg-slate-900 text-slate-400 hover:text-white hover:bg-slate-800 border border-slate-800 min-h-[42px] sm:min-h-0">
+              <button type="button" id="btn-muni-villavo" onclick="window.seleccionarMunicipio('villavicencio')" class="px-3.5 py-2 rounded-lg text-xs font-mono-tech font-bold transition-all flex items-center justify-center gap-1.5 bg-emerald-600 text-white shadow-lg border border-emerald-400 ring-2 ring-emerald-500/50 min-h-[42px] sm:min-h-0">
                 <span>📍 Villavicencio</span>
-                <span class="text-[10px] text-emerald-400 font-normal hidden lg:inline">(50001)</span>
+                <span class="text-[10px] text-emerald-200 font-normal hidden lg:inline">(50001)</span>
               </button>
-              <button type="button" id="btn-muni-granada" onclick="window.seleccionarMunicipio('granada')" class="px-3.5 py-2 rounded-lg text-xs font-mono-tech font-bold transition-all flex items-center justify-center gap-1.5 bg-emerald-600 text-white shadow-lg border border-emerald-400 ring-2 ring-emerald-500/50 min-h-[42px] sm:min-h-0">
+              <button type="button" id="btn-muni-granada" onclick="window.seleccionarMunicipio('granada')" class="px-3.5 py-2 rounded-lg text-xs font-mono-tech font-bold transition-all flex items-center justify-center gap-1.5 bg-slate-900 text-slate-400 hover:text-white hover:bg-slate-800 border border-slate-800 min-h-[42px] sm:min-h-0">
                 <span>📍 Granada</span>
-                <span class="text-[10px] text-emerald-200 font-normal hidden lg:inline">(50313)</span>
+                <span class="text-[10px] text-emerald-400 font-normal hidden lg:inline">(50313)</span>
               </button>
               <button type="button" id="btn-muni-todos" onclick="window.seleccionarMunicipio('todos')" class="px-3 py-2 rounded-lg text-xs font-mono-tech font-bold transition-all flex items-center justify-center gap-1.5 bg-slate-900 text-slate-400 hover:text-white hover:bg-slate-800 border border-slate-800 min-h-[42px] sm:min-h-0">
                 <span>🗺️ Vista Dptal. Meta</span>
@@ -425,17 +425,21 @@
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-4 p-3.5 bg-slate-900 border border-slate-800 rounded-2xl shadow-sm font-mono-tech text-xs">
             <!-- Ofertas Filter -->
             <div class="flex flex-wrap items-center gap-2">
-              <span class="text-slate-400 text-[11px] font-bold uppercase">Filtrar Ofertas:</span>
+              <span class="text-slate-400 text-[11px] font-bold uppercase">Filtrar Puntos:</span>
               <button onclick="window.filtrarGeovisorOfertas('all')" id="filter-btn-all" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-white rounded-xl font-bold border border-slate-600 transition-all flex items-center gap-1 shadow-sm">
-                <span id="filter-label-all">📍 Todas (11)</span>
+                <span id="filter-label-all">📍 Todas (471)</span>
               </button>
               <button onclick="window.filtrarGeovisorOfertas('urbano')" id="filter-btn-urb" class="px-3 py-1.5 bg-blue-950/80 hover:bg-blue-900 text-blue-200 rounded-xl font-bold border border-blue-500/50 transition-all flex items-center gap-1.5 shadow-sm">
                 <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
-                <span id="filter-label-urb">🔵 Urbanas (9)</span>
+                <span id="filter-label-urb">🔵 Urbanas (320)</span>
               </button>
               <button onclick="window.filtrarGeovisorOfertas('rural')" id="filter-btn-rur" class="px-3 py-1.5 bg-emerald-950/80 hover:bg-emerald-900 text-emerald-200 rounded-xl font-bold border border-emerald-500/50 transition-all flex items-center gap-1.5 shadow-sm">
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-                <span id="filter-label-rur">🟢 Rurales (2)</span>
+                <span id="filter-label-rur">🟢 Rurales (6)</span>
+              </button>
+              <button onclick="window.filtrarGeovisorOfertas('avaluo')" id="filter-btn-av" class="px-3 py-1.5 bg-purple-950/80 hover:bg-purple-900 text-purple-200 rounded-xl font-bold border border-purple-500/50 transition-all flex items-center gap-1.5 shadow-sm">
+                <span class="w-2.5 h-2.5 rounded-full bg-purple-500"></span>
+                <span id="filter-label-av">🟣 Avalúos (145)</span>
               </button>
             </div>
 
@@ -519,8 +523,8 @@
             <span><strong>Nota de rendimiento:</strong> Activa solo el sector que estés peritando para mantener una navegación fluida.</span>
           </div>
 
-        <!-- The Map Container -->
-        <div class="relative rounded-2xl overflow-hidden border-2 border-slate-800 shadow-2xl bg-slate-950 mb-5">
+        <!-- The Map Container (Limpio y 100% interactivo, sin cajas flotantes que tapen predios) -->
+        <div class="relative rounded-2xl overflow-hidden border-2 border-slate-800 shadow-2xl bg-slate-950 mb-4">
           <!-- Notification Floating Banner -->
           <div id="geovisor-status-banner" class="hidden absolute top-4 left-1/2 -translate-x-1/2 z-30 bg-slate-900/95 border border-emerald-500/80 text-emerald-300 px-4 py-2 rounded-xl text-xs font-mono-tech shadow-2xl flex items-center gap-2 pointer-events-none"></div>
 
@@ -531,27 +535,56 @@
           </div>
 
           <div id="geovisor-map" style="height: 520px; width: 100%;" class="z-10"></div>
-          
-          <!-- Floating Legend / Controls Overlay -->
-          <div class="absolute bottom-4 left-4 z-20 bg-slate-950/90 backdrop-blur-md p-3.5 rounded-xl border border-slate-700 font-mono-tech text-xs text-white max-w-sm shadow-xl hidden sm:block">
-            <span class="text-[10px] text-slate-400 uppercase font-bold block mb-1.5">Convenciones del Mapa de Ofertas:</span>
-            <div class="space-y-1.5 text-[11px]" id="geovisor-legend-items">
-              <div class="flex items-center gap-2">
-                <span class="w-3 h-3 rounded-full bg-blue-600 border border-white"></span>
-                <span>🔵 <strong>Marcador Azul:</strong> Ofertas urbanas (casas, aptos, lotes, locales)</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <span class="w-3 h-3 rounded-full bg-emerald-500 border border-white"></span>
-                <span>🟢 <strong>Marcador Verde:</strong> Ofertas rurales (fincas y parcelas)</span>
-              </div>
-              <div class="text-[10px] text-slate-300 pt-1 border-t border-slate-800 space-y-0.5">
-                <p><span class="text-emerald-400">✓ Datos visibles gratis:</span> Sector, uso, área, frente/fondo, servicios, $/m² est.</p>
-                <p><span class="text-amber-300">🔒 Datos protegidos ($7.000 COP):</span> Foto fachada sin censura, tel. directo oferente, KMZ y PDF firmado.</p>
-              </div>
-              <div class="flex items-center gap-2 text-slate-400 text-[10px] pt-1 border-t border-slate-800">
-                <span>Capa: Esri Satélite HD + Catastro Oficial IGAC</span>
+        </div>
+
+        <!-- Bloque de Convenciones y Leyenda Pericial (Ubicado DEBAJO del Mapa para PC y Celulares) -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 mb-5 shadow-lg font-mono-tech text-xs text-white">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 mb-3 border-b border-slate-800">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span class="text-xs uppercase font-bold text-slate-200 tracking-wider">Convenciones del Mapa de Mercado &amp; Cartografía:</span>
+            </div>
+            <span class="text-[11px] text-slate-400">Capa Base: Esri Satélite HD + Catastro Oficial IGAC</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3">
+            <!-- Azul -->
+            <div class="flex items-start gap-2.5 p-3 rounded-xl bg-blue-950/50 border border-blue-500/30">
+              <span class="w-3.5 h-3.5 rounded-full bg-blue-600 border-2 border-white shrink-0 mt-0.5 shadow-sm"></span>
+              <div>
+                <strong class="text-blue-300 block text-[11px]">🔵 Ofertas de Mercado Urbanas</strong>
+                <span class="text-[10px] text-slate-300 leading-tight block mt-0.5">Casas, apartamentos, lotes urbanos y locales comerciales investigados.</span>
               </div>
             </div>
+
+            <!-- Verde -->
+            <div class="flex items-start gap-2.5 p-3 rounded-xl bg-emerald-950/50 border border-emerald-500/30">
+              <span class="w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-white shrink-0 mt-0.5 shadow-sm"></span>
+              <div>
+                <strong class="text-emerald-300 block text-[11px]">🟢 Ofertas de Mercado Rurales</strong>
+                <span class="text-[10px] text-slate-300 leading-tight block mt-0.5">Fincas agropecuarias, parcelaciones campestres y suelo de expansión.</span>
+              </div>
+            </div>
+
+            <!-- Púrpura -->
+            <div class="flex items-start gap-2.5 p-3 rounded-xl bg-purple-950/50 border border-purple-500/40">
+              <span class="w-3.5 h-3.5 rounded-full bg-purple-600 border-2 border-white shrink-0 mt-0.5 shadow-sm"></span>
+              <div>
+                <strong class="text-purple-300 block text-[11px]">🟣 Avalúos Comerciales Oficiales</strong>
+                <span class="text-[10px] text-slate-300 leading-tight block mt-0.5">Dictámenes periciales y avalúos ejecutados (145 en Villavicencio).</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2.5 border-t border-slate-800/80 text-[11px] text-slate-400">
+            <span class="flex items-center gap-1.5">
+              <span class="text-emerald-400 font-bold">✓ Datos visibles gratis:</span>
+              <span>Sector, uso, área, frente/fondo, servicios públicos y valor $/m² referencial.</span>
+            </span>
+            <span class="flex items-center gap-1.5">
+              <span class="text-amber-300 font-bold">🔒 Datos protegidos ($7.000 COP):</span>
+              <span>Foto fachada sin censura, teléfono oferente, KMZ y PDF firmado.</span>
+            </span>
           </div>
         </div>
 
@@ -947,8 +980,8 @@
   </footer>
 
   <!-- Scripts -->
-  <script src="assets/js/data.js?v=20261128_v10"></script>
-  <script src="assets/js/ofertas_villavicencio_data.js?v=20261128_v12"></script>
-  <script src="assets/js/datalonja.js?v=20261128_v12"></script>
+  <script src="assets/js/data.js?v=20261129_v14"></script>
+  <script src="assets/js/ofertas_villavicencio_data.js?v=20261129_v14"></script>
+  <script src="assets/js/datalonja.js?v=20261129_v14"></script>
 </body>
 </html>

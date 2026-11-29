@@ -1482,9 +1482,9 @@ function initGeovisorPericial() {
   const mapElement = document.getElementById('geovisor-map');
   if (!mapElement || typeof L === 'undefined') return;
 
-  // Centro urbano de Granada, Meta
-  const defaultCenter = [3.5402, -73.7098];
-  const defaultZoom = 15;
+  // Centro urbano de Villavicencio, Meta (arsenal pericial de 471 ofertas y avalúos oficiales)
+  const defaultCenter = [4.145, -73.625];
+  const defaultZoom = 13;
 
   const map = L.map('geovisor-map', {
     center: defaultCenter,
@@ -1906,7 +1906,7 @@ function initGeovisorPericial() {
   });
 
   // 2. Control de Estado Activo y Filtros
-  let currentMuni = 'granada';
+  let currentMuni = 'villavicencio';
   let currentZoneFilter = 'all';
 
   function updateVisibleMarkers() {
@@ -1916,16 +1916,18 @@ function initGeovisorPericial() {
         (currentMuni === 'villavicencio' && m.offerData.divipola === '50001') ||
         (currentMuni === 'granada' && m.offerData.divipola === '50313');
       
+      const isAv = m.offerData.tipoRegistro === 'avaluo';
       const matchZone = currentZoneFilter === 'all' || 
-        (currentZoneFilter === 'urbano' && m.offerData.zoneType === 'urbano') ||
-        (currentZoneFilter === 'rural' && m.offerData.zoneType === 'rural');
+        (currentZoneFilter === 'avaluo' && isAv) ||
+        (currentZoneFilter === 'urbano' && m.offerData.zoneType === 'urbano' && !isAv) ||
+        (currentZoneFilter === 'rural' && m.offerData.zoneType === 'rural' && !isAv);
 
       if (matchMuni && matchZone) {
         markersLayer.addLayer(m);
       }
     });
 
-    // Actualizar contadores de los botones de filtro secundario (Todas, Urbanas, Rurales)
+    // Actualizar contadores de los botones de filtro secundario (Todas, Urbanas, Rurales, Avalúos)
     const availableForMuni = pinMarkers.filter(m => {
       return currentMuni === 'todos' || 
         (currentMuni === 'villavicencio' && m.offerData.divipola === '50001') ||
@@ -1933,16 +1935,19 @@ function initGeovisorPericial() {
     });
 
     const countAll = availableForMuni.length;
-    const countUrb = availableForMuni.filter(m => m.offerData.zoneType === 'urbano').length;
-    const countRur = availableForMuni.filter(m => m.offerData.zoneType === 'rural').length;
+    const countUrb = availableForMuni.filter(m => m.offerData.zoneType === 'urbano' && m.offerData.tipoRegistro !== 'avaluo').length;
+    const countRur = availableForMuni.filter(m => m.offerData.zoneType === 'rural' && m.offerData.tipoRegistro !== 'avaluo').length;
+    const countAv = availableForMuni.filter(m => m.offerData.tipoRegistro === 'avaluo').length;
 
     const labelAll = document.getElementById('filter-label-all');
     const labelUrb = document.getElementById('filter-label-urb');
     const labelRur = document.getElementById('filter-label-rur');
+    const labelAv = document.getElementById('filter-label-av');
 
     if (labelAll) labelAll.textContent = `📍 Todas (${countAll})`;
     if (labelUrb) labelUrb.textContent = `🔵 Urbanas (${countUrb})`;
     if (labelRur) labelRur.textContent = `🟢 Rurales (${countRur})`;
+    if (labelAv) labelAv.textContent = `🟣 Avalúos (${countAv})`;
   }
 
   // 3. Función global para conmutar centro del mapa y filtrar ofertas entre Granada y Villavicencio
@@ -2025,7 +2030,7 @@ function initGeovisorPericial() {
   // Inicializar pines en el mapa según el municipio activo por defecto
   updateVisibleMarkers();
 
-  // 4. Filtro de Ofertas en Vivo (Todas / Urbanas / Rurales)
+  // 4. Filtro de Ofertas en Vivo (Todas / Urbanas / Rurales / Avalúos)
   window.filtrarGeovisorOfertas = function(filterType) {
     currentZoneFilter = filterType || 'all';
     updateVisibleMarkers();
@@ -2033,15 +2038,16 @@ function initGeovisorPericial() {
     const btnAll = document.getElementById('filter-btn-all');
     const btnUrb = document.getElementById('filter-btn-urb');
     const btnRur = document.getElementById('filter-btn-rur');
+    const btnAv = document.getElementById('filter-btn-av');
 
-    if (btnAll && btnUrb && btnRur) {
-      [btnAll, btnUrb, btnRur].forEach(b => {
-        b.classList.remove('ring-2', 'ring-white', 'scale-105');
-      });
-      if (filterType === 'all') btnAll.classList.add('ring-2', 'ring-white', 'scale-105');
-      if (filterType === 'urbano') btnUrb.classList.add('ring-2', 'ring-white', 'scale-105');
-      if (filterType === 'rural') btnRur.classList.add('ring-2', 'ring-white', 'scale-105');
-    }
+    [btnAll, btnUrb, btnRur, btnAv].forEach(b => {
+      if (!b) return;
+      b.classList.remove('ring-2', 'ring-white', 'scale-105');
+    });
+    if (filterType === 'all' && btnAll) btnAll.classList.add('ring-2', 'ring-white', 'scale-105');
+    if (filterType === 'urbano' && btnUrb) btnUrb.classList.add('ring-2', 'ring-white', 'scale-105');
+    if (filterType === 'rural' && btnRur) btnRur.classList.add('ring-2', 'ring-white', 'scale-105');
+    if (filterType === 'avaluo' && btnAv) btnAv.classList.add('ring-2', 'ring-white', 'scale-105');
   };
 
   // 5. Exponer función global para abrir modal de compra de ficha individual o packs
