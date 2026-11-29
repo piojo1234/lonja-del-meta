@@ -240,7 +240,7 @@ const LonjaModal = {
             Desbloquear Muestra Pericial: ${prod.offerId}
           </h2>
           <p class="text-xs text-slate-600 mt-1">
-            ${prod.muni || 'Granada (Meta)'} · ${prod.tipo} · Área: <strong class="text-slate-900">${prod.area}</strong>
+            ${prod.muni || 'Meta, Colombia'} · ${prod.tipo} · Área: <strong class="text-slate-900">${prod.area}</strong>
           </p>
         </div>
 
@@ -292,7 +292,7 @@ const LonjaModal = {
               <h4 class="font-display font-extrabold text-xs text-slate-900 mb-0.5">Pack Completo + KMZ</h4>
               <span class="font-display font-black text-base text-slate-900 block mb-1">$ 35.000 COP</span>
               <p class="text-[11px] text-slate-600 leading-tight">
-                Todas las 7 ofertas urbanas y rurales + Capa KMZ maestra para Google Earth.
+                ${(prod.muni && prod.muni.includes('Villavicencio')) ? 'Todas las ofertas y avalúos verificados de Villavicencio' : 'Todas las ofertas depuradas de ' + (prod.muni || 'la zona')} + Capa KMZ maestra para Google Earth.
               </p>
             </div>
           </div>
@@ -1777,35 +1777,50 @@ function initGeovisorPericial() {
       tipo: "Casa urbana 1 piso Residencial",
       foto: "assets/img/muestra_villavo_o3.jpg",
       pdf: "assets/downloads/Ficha_Comercial_Villavicencio_O3.pdf",
-      kmz: "assets/downloads/Ofertas_Mercado_Villavicencio_Puntos.kmz",
+      kmz: "assets/downloads/DATA_LONJA_OFERTAS_Y_AVALUOS_2026_VILLAVICENCIO.kmz",
       individualPrice: "$ 7.000 COP"
     }
   ];
 
-  // 1. Renderizar Marcadores Diferenciados por Color (Azul: Urbano · Verde: Rural)
+  // Integrar dinámicamente las 471 ofertas y avalúos verificados de Villavicencio 2026 (sin duplicados)
+  if (window.VILLAVO_OFERTAS_2026 && Array.isArray(window.VILLAVO_OFERTAS_2026)) {
+    window.VILLAVO_OFERTAS_2026.forEach(vo => {
+      if (!marketOffers.some(o => o.id === vo.id)) {
+        marketOffers.push(vo);
+      }
+    });
+  }
+
+  // 1. Renderizar Marcadores Diferenciados por Color (Azul: Urbano · Verde: Rural · Púrpura: Avalúo)
   const pinMarkers = [];
 
   marketOffers.forEach(o => {
     const isRural = o.zoneType === 'rural';
-    const mainColor = isRural ? '#059669' : '#1E40AF';
-    const pulseColor = isRural ? 'rgba(16,185,129,0.35)' : 'rgba(37,99,235,0.35)';
-    const badgeHtml = isRural 
-      ? '<span style="background:#065f46; color:#a7f3d0; padding:2px 7px; border-radius:4px; font-weight:bold; font-size:10px;">🟢 RURAL ' + o.id + '</span>'
-      : '<span style="background:#1e3a8a; color:#bfdbfe; padding:2px 7px; border-radius:4px; font-weight:bold; font-size:10px;">🔵 URBANO ' + o.id + '</span>';
+    const isAvaluo = o.tipoRegistro === 'avaluo';
+    const mainColor = isRural ? '#059669' : (isAvaluo ? '#7C3AED' : '#1E40AF');
+    const pulseColor = isRural ? 'rgba(16,185,129,0.35)' : (isAvaluo ? 'rgba(124,58,237,0.35)' : 'rgba(37,99,235,0.35)');
+    const badgeEmoji = isRural ? '🟢' : (isAvaluo ? '🟣' : '🔵');
+    const badgeText = isRural ? 'RURAL' : (isAvaluo ? 'AVALÚO' : 'URBANO');
+    const badgeBg = isRural ? '#065f46' : (isAvaluo ? '#5b21b6' : '#1e3a8a');
+    const badgeColor = isRural ? '#a7f3d0' : (isAvaluo ? '#e9d5ff' : '#bfdbfe');
+
+    const badgeHtml = `<span style="background:${badgeBg}; color:${badgeColor}; padding:2px 7px; border-radius:4px; font-weight:bold; font-size:10px;">${badgeEmoji} ${badgeText} ${o.id}</span>`;
+
+    const cleanDisplayId = o.id.replace('50313-', '').replace('50001-', '');
 
     const customIcon = L.divIcon({
       className: 'custom-pin-container',
       html: `
-        <div style="position:relative; display:flex; align-items:center; justify-content:center; width:76px; height:28px; cursor:pointer;">
+        <div style="position:relative; display:flex; align-items:center; justify-content:center; width:82px; height:28px; cursor:pointer;">
           <div style="position:absolute; width:100%; height:100%; background:${pulseColor}; border-radius:14px; animation: pulse 2s infinite;"></div>
           <div style="width:100%; height:100%; background:${mainColor}; border:2px solid #ffffff; border-radius:14px; display:flex; align-items:center; justify-content:center; color:white; font-family:'JetBrains Mono',monospace; font-weight:800; font-size:10px; box-shadow:0 4px 12px rgba(0,0,0,0.45); padding:0 4px; gap:3px;">
-            <span>${isRural ? '🟢' : '🔵'}</span>
-            <span>${o.id.replace('50313-', '').replace('50001-', '')}</span>
+            <span>${badgeEmoji}</span>
+            <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:55px;">${cleanDisplayId}</span>
           </div>
         </div>
       `,
-      iconSize: [76, 28],
-      iconAnchor: [38, 14]
+      iconSize: [82, 28],
+      iconAnchor: [41, 14]
     });
 
     const marker = L.marker(o.coords, { icon: customIcon });
@@ -1843,8 +1858,8 @@ function initGeovisorPericial() {
         <!-- Ficha Técnica de Curiosidad (Datos Gancho Visibles) -->
         <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:8px 10px; font-size:11px; line-height:1.45; margin-bottom:8px;">
           <div style="display:flex; justify-content:space-between; border-bottom:1px solid #f1f5f9; padding-bottom:3px; margin-bottom:3px;">
-            <span style="color:#64748b;">Dimensiones Lote:</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-weight:bold; color:#1e293b;">${o.medidas}</span>
+            <span style="color:#64748b;">Dimensiones / Sector:</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-weight:bold; color:#1e293b; max-width:160px; text-overflow:ellipsis; overflow:hidden; white-space:nowrap;">${o.sector || o.medidas}</span>
           </div>
           <div style="display:flex; justify-content:space-between; border-bottom:1px solid #f1f5f9; padding-bottom:3px; margin-bottom:3px;">
             <span style="color:#64748b;">Topografía & Vía:</span>
@@ -1867,7 +1882,7 @@ function initGeovisorPericial() {
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <span style="color:#64748b;">Celular del Propietario:</span>
             <span style="font-family:'JetBrains Mono',monospace; color:#b45309; font-weight:bold;">
-              🔒 312 *** **** (Verificado)
+              🔒 31* *** **** (Verificado)
             </span>
           </div>
         </div>
@@ -1901,7 +1916,9 @@ function initGeovisorPericial() {
         (currentMuni === 'villavicencio' && m.offerData.divipola === '50001') ||
         (currentMuni === 'granada' && m.offerData.divipola === '50313');
       
-      const matchZone = currentZoneFilter === 'all' || m.offerData.zoneType === currentZoneFilter;
+      const matchZone = currentZoneFilter === 'all' || 
+        (currentZoneFilter === 'urbano' && m.offerData.zoneType === 'urbano') ||
+        (currentZoneFilter === 'rural' && m.offerData.zoneType === 'rural');
 
       if (matchMuni && matchZone) {
         markersLayer.addLayer(m);
@@ -1954,12 +1971,12 @@ function initGeovisorPericial() {
 
     if (muniKey === 'villavicencio') {
       setActiveBtn(btnVillavo);
-      map.flyTo([4.140, -73.588], 15, { duration: 1.2 });
+      map.flyTo([4.145, -73.625], 13, { duration: 1.2 });
       setTimeout(() => map.invalidateSize(), 300);
-      showMapBanner('📍 Centrado en Villavicencio (Meta) · Comuna 4 (Abajamcito & Prados de Siberia)');
+      showMapBanner('📍 Centrado en Villavicencio (Meta) · 471 Ofertas y Avalúos Georreferenciados');
       if (title) title.innerHTML = 'Visor Catastral y Puntos de Mercado: Villavicencio (Meta)';
-      if (countPill) countPill.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span><span>3 Ofertas Depuradas en Comuna 4 (50001)</span>';
-      if (input) input.placeholder = 'Ingresa código predial nacional NUPRE de Villavicencio (ej: 500010104...)';
+      if (countPill) countPill.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span><span>471 Ofertas y Avalúos en Villavicencio (50001)</span>';
+      if (input) input.placeholder = 'Ingresa código predial nacional NUPRE de Villavicencio (ej: 500010103...)';
       if (capasVillavo) { capasVillavo.style.display = 'inline-flex'; capasVillavo.style.opacity = '1'; }
       if (capasGranada) capasGranada.style.opacity = '0.4';
     } else if (muniKey === 'todos') {
@@ -1968,7 +1985,7 @@ function initGeovisorPericial() {
       setTimeout(() => map.invalidateSize(), 300);
       showMapBanner('🗺️ Cobertura departamental: Granada & Villavicencio');
       if (title) title.innerHTML = 'Visor Catastral y Puntos de Mercado: Granada & Villavicencio (Meta)';
-      if (countPill) countPill.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span><span>11 Ofertas Georreferenciadas Visibles</span>';
+      if (countPill) countPill.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span><span>479 Ofertas y Avalúos Visibles</span>';
       if (input) input.placeholder = 'Ingresa código predial nacional NUPRE (30 dígitos IGAC)...';
       if (capasGranada) { capasGranada.style.display = 'inline-flex'; capasGranada.style.opacity = '1'; }
       if (capasVillavo) { capasVillavo.style.display = 'inline-flex'; capasVillavo.style.opacity = '1'; }
@@ -2040,18 +2057,18 @@ function initGeovisorPericial() {
       offerId: offer.id,
       isSingleOffer: true,
       zoneType: offer.zoneType,
-      zoneColor: offer.zoneColor,
-      muni: offer.muni || 'Granada (Meta)',
-      name: `Ficha Comercial: ${offer.id} (${offer.muni || 'Granada, Meta'})`,
+      zoneColor: offer.zoneColor || (offer.zoneType === 'rural' ? '#059669' : (offer.tipoRegistro === 'avaluo' ? '#7C3AED' : '#1E40AF')),
+      muni: offer.muni || (offer.divipola === '50001' ? 'Villavicencio (Meta)' : 'Granada (Meta)'),
+      name: `${offer.tipoRegistro === 'avaluo' ? 'Ficha de Avalúo Oficial' : 'Ficha Comercial'}: ${offer.id} (${offer.muni || (offer.divipola === '50001' ? 'Villavicencio' : 'Granada')})`,
       priceDisplay: "$ 7.000 COP",
       priceValue: 7000,
       format: "PDF Oficial Sin Censura + Punto KMZ + Contacto Directo",
       targetAudience: "Avaluadores RAA y Peritos Colegiados",
-      phoneReal: offer.phoneReal,
-      addressReal: offer.addressReal,
-      unitValueReal: offer.unitValueReal,
-      factorReal: offer.factorReal,
-      rawPriceReal: offer.rawPriceReal,
+      phoneReal: offer.phoneReal || offer.telefono,
+      addressReal: offer.addressReal || offer.direccion,
+      unitValueReal: offer.unitValueReal || offer.valorUnitario,
+      factorReal: offer.factorReal || "0.90",
+      rawPriceReal: offer.rawPriceReal || offer.precio,
       pdf: offer.pdf,
       kmz: offer.kmz,
       foto: offer.foto,
@@ -2060,7 +2077,7 @@ function initGeovisorPericial() {
       medidas: offer.medidas,
       topografia: offer.topografia,
       servicios: offer.servicios,
-      via: offer.via,
+      via: offer.via || 'Acceso vial verificado',
       rangoEstimado: offer.rangoEstimado
     };
 
@@ -2505,7 +2522,28 @@ function initGeovisorPericial() {
       return;
     }
 
-    // 1. Buscar coincidencia directa en los ejemplos precargados
+    // 1. Buscar coincidencia directa en los ejemplos precargados o en el banco de 479 ofertas/avalúos
+    const matchedOffer = pinMarkers.find(m => {
+      const o = m.offerData || {};
+      const npnClean = (o.npn || '').replace(/[^0-9]/g, '');
+      const codeClean = (o.code || o.id || '').replace(/[^0-9]/g, '');
+      return (npnClean && (npnClean === rawCode || rawCode.startsWith(npnClean) || npnClean.startsWith(rawCode))) ||
+             (codeClean && rawCode.includes(codeClean));
+    });
+
+    if (matchedOffer) {
+      const o = matchedOffer.offerData;
+      if (o.divipola === '50001' && currentMuni !== 'villavicencio') {
+        window.seleccionarMunicipio('villavicencio');
+      } else if (o.divipola === '50313' && currentMuni !== 'granada') {
+        window.seleccionarMunicipio('granada');
+      }
+      map.flyTo(o.coords, 18, { duration: 1.2 });
+      setTimeout(() => matchedOffer.openPopup(), 1300);
+      showMapBanner(`🎯 ¡Oferta o Avalúo pericial localizado: ${o.name}!`);
+      return;
+    }
+
     let matched = Object.values(sampleParcels).find(p => p.codigo === rawCode || p.codigo.startsWith(rawCode) || rawCode.startsWith(p.codigo.substring(0, 10)));
 
     if (matched) {
@@ -2533,12 +2571,24 @@ function initGeovisorPericial() {
 
     let igacSuccess = false;
 
-    // 2.1 Búsqueda Rápida Local en Capas de Villavicencio (8 Sectores Oficiales y Rural)
-    if (rawCode.startsWith('50001')) {
-      try {
-        const isRural = rawCode.substring(5, 7) === '00';
-        const sec = rawCode.substring(7, 9);
+    // 2.1 Descomposición inteligente de NUPRE (Dígitos 1-5 Divipola, 6-7 Zona, 8-9 Sector)
+    const divipola = rawCode.substring(0, 5);
+    const zona = rawCode.length >= 7 ? rawCode.substring(5, 7) : '01';
+    const isRural = zona === '00';
+    const sec = rawCode.length >= 9 ? rawCode.substring(7, 9) : '01';
 
+    let muniLabel = 'Meta';
+    if (divipola === '50001') {
+      muniLabel = 'Villavicencio (Meta)';
+    } else if (divipola === '50313') {
+      muniLabel = 'Granada (Meta)';
+    } else if (divipola === '50006') {
+      muniLabel = 'Acacías (Meta)';
+    }
+
+    // Búsqueda en Capas de Villavicencio
+    if (divipola === '50001') {
+      try {
         if (!isRural && SECTORES_VILLAVO[sec]) {
           if (currentMuni !== 'villavicencio') window.seleccionarMunicipio('villavicencio');
           const sel = document.getElementById('select-sector-villavo');
@@ -2583,10 +2633,10 @@ function initGeovisorPericial() {
                   <table style="width:100%; font-size:11px; margin-bottom:8px; line-height:1.4;">
                     <tr><td style="color:#64748b;">Condición:</td><td style="text-align:right; font-weight:bold; font-family:'JetBrains Mono',monospace;">${cond}</td></tr>
                     <tr><td style="color:#64748b;">Área Cartográfica:</td><td style="text-align:right; font-weight:bold;">${area}</td></tr>
-                    <tr><td style="color:#64748b;">Sector IGAC:</td><td style="text-align:right; font-weight:bold;">Sector ${sec} · Villavicencio</td></tr>
+                    <tr><td style="color:#64748b;">Sector IGAC:</td><td style="text-align:right; font-weight:bold;">Sector ${sec} · ${muniLabel}</td></tr>
                   </table>
                   <div style="display:flex; gap:6px;">
-                    <a href="https://wa.me/573123661758?text=Hola%20Lonja,%20deseo%20cotizar%20un%20avaluo%20para%20el%20predio%20catastral%20${encodeURIComponent(nupre)}%20en%20Villavicencio" target="_blank" style="flex:1; background:#0C2F5A; color:white; text-align:center; padding:6px 8px; border-radius:6px; font-size:11px; font-weight:bold; text-decoration:none; display:block;">
+                    <a href="https://wa.me/573123661758?text=Hola%20Lonja,%20deseo%20cotizar%20un%20avaluo%20para%20el%20predio%20catastral%20${encodeURIComponent(nupre)}%20en%20${encodeURIComponent(muniLabel)}" target="_blank" style="flex:1; background:#0C2F5A; color:white; text-align:center; padding:6px 8px; border-radius:6px; font-size:11px; font-weight:bold; text-decoration:none; display:block;">
                       Cotizar Avalúo
                     </a>
                   </div>
@@ -2612,6 +2662,72 @@ function initGeovisorPericial() {
         }
       } catch (e) {
         console.warn('Búsqueda local de Villavicencio falló, intentando IGAC:', e);
+      }
+    } else if (divipola === '50313') {
+      // Búsqueda en Capas de Granada
+      try {
+        if (currentMuni !== 'granada') window.seleccionarMunicipio('granada');
+        const layerKey = isRural ? 'granada_rural' : 'granada_urbano';
+        const layer = await window.toggleCapaCatastral('granada', isRural ? 'rural' : 'urbano');
+        if (layer) {
+          let found = null;
+          layer.eachLayer(l => {
+            if (found) return;
+            const p = (l.feature && l.feature.properties) || {};
+            const c = p.codigo || p.nupre || '';
+            if (c === rawCode || c.includes(rawCode) || rawCode.includes(c)) {
+              found = l;
+            }
+          });
+
+          if (found) {
+            polygonLayer.clearLayers();
+            const highlight = L.geoJSON(found.feature, {
+              style: {
+                color: '#10B981',
+                fillColor: '#10B981',
+                fillOpacity: 0.45,
+                weight: 3.5
+              }
+            }).addTo(polygonLayer);
+
+            const p = found.feature.properties || {};
+            const nupre = p.codigo || p.nupre || rawCode;
+            const area = p.area_m2 ? `${p.area_m2} m²` : 'Consultar ficha';
+
+            highlight.bindPopup(`
+              <div style="font-family:'Plus Jakarta Sans',sans-serif; min-width:250px; font-size:12px; color:#1e293b;">
+                <div style="background:#059669; color:white; padding:6px 10px; border-radius:6px; font-weight:bold; font-size:11px; margin-bottom:6px;">
+                  🎯 PREDIO LOCALIZADO · GRANADA (META)
+                </div>
+                <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:6px; font-family:'JetBrains Mono',monospace; font-size:10px; margin-bottom:6px; word-break:break-all;">
+                  <b>NUPRE Oficial:</b><br><span style="color:#0C2F5A; font-weight:bold;">${nupre}</span>
+                </div>
+                <table style="width:100%; font-size:11px; margin-bottom:8px; line-height:1.4;">
+                  <tr><td style="color:#64748b;">Área Cartográfica:</td><td style="text-align:right; font-weight:bold;">${area}</td></tr>
+                  <tr><td style="color:#64748b;">Municipio:</td><td style="text-align:right; font-weight:bold;">Granada · Meta</td></tr>
+                </table>
+                <div style="display:flex; gap:6px;">
+                  <a href="https://wa.me/573123661758?text=Hola%20Lonja,%20deseo%20cotizar%20un%20avaluo%20para%20el%20predio%20catastral%20${encodeURIComponent(nupre)}%20en%20Granada" target="_blank" style="flex:1; background:#0C2F5A; color:white; text-align:center; padding:6px 8px; border-radius:6px; font-size:11px; font-weight:bold; text-decoration:none; display:block;">
+                    Cotizar Avalúo
+                  </a>
+                </div>
+              </div>
+            `);
+
+            map.flyToBounds(highlight.getBounds(), { padding: [50, 50], maxZoom: 18, duration: 1.2 });
+            setTimeout(() => highlight.openPopup(), 1300);
+            showMapBanner('🎯 ¡Predio encontrado en la capa catastral de Granada!');
+            igacSuccess = true;
+            if (searchBtn) {
+              searchBtn.disabled = false;
+              searchBtn.innerHTML = originalBtnHtml;
+              lucide.createIcons();
+            }
+          }
+        }
+      } catch (e) {
+        console.warn('Búsqueda local de Granada falló:', e);
       }
     }
 
