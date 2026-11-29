@@ -1188,13 +1188,22 @@ function initDataLonjaCatalog() {
   let currentCategory = 'todos';
   let searchQuery = '';
 
+  const isGranadaProduct = p => (p.id.includes('granada') || p.id.includes('50313')) && p.category !== 'calculadoras-matrices' && p.category !== 'plantillas-avaluos';
+  const isVillavoProduct = p => (p.id.includes('villavicencio') || p.id.includes('50001')) && p.category !== 'calculadoras-matrices' && p.category !== 'plantillas-avaluos';
+
+  const countGranada = products.filter(isGranadaProduct).length;
+  const countVillavo = products.filter(isVillavoProduct).length;
+  const countPlantillas = products.filter(p => p.category === 'plantillas-avaluos').length;
+  const countMatrices = products.filter(p => p.category === 'calculadoras-matrices').length;
+  const countKits = products.filter(p => p.category === 'kits-sig').length;
+
   const filterConfigs = [
-    { id: 'todos', label: 'Todos los Recursos (20)' },
-    { id: 'granada', label: '📍 Granada (5)' },
-    { id: 'villavicencio', label: '📍 Villavicencio (5)' },
-    { id: 'plantillas-avaluos', label: '📄 Plantillas RAA (4)' },
-    { id: 'calculadoras-matrices', label: '🧮 Matrices Excel (3)' },
-    { id: 'kits-sig', label: '🗺️ Modelos SIG & Kits (3)' }
+    { id: 'todos', label: `Todos los Recursos (${products.length})` },
+    { id: 'granada', label: `📍 Granada (${countGranada})` },
+    { id: 'villavicencio', label: `📍 Villavicencio (${countVillavo})` },
+    { id: 'plantillas-avaluos', label: `📄 Plantillas RAA (${countPlantillas})` },
+    { id: 'calculadoras-matrices', label: `🧮 Matrices Excel (${countMatrices})` },
+    { id: 'kits-sig', label: `🗺️ Modelos SIG & Kits (${countKits})` }
   ];
 
   function renderFilterButtons() {
@@ -1225,17 +1234,9 @@ function initDataLonjaCatalog() {
     let filtered = products;
 
     if (currentCategory === 'granada') {
-      filtered = filtered.filter(p => 
-        p.id.includes('granada') || p.id.includes('50313') ||
-        (p.name && p.name.toLowerCase().includes('granada')) || 
-        (p.summary && p.summary.toLowerCase().includes('granada'))
-      );
+      filtered = filtered.filter(isGranadaProduct);
     } else if (currentCategory === 'villavicencio') {
-      filtered = filtered.filter(p => 
-        p.id.includes('villavicencio') || p.id.includes('50001') ||
-        (p.name && p.name.toLowerCase().includes('villavicencio')) || 
-        (p.summary && p.summary.toLowerCase().includes('villavicencio'))
-      );
+      filtered = filtered.filter(isVillavoProduct);
     } else if (currentCategory !== 'todos') {
       filtered = filtered.filter(p => p.category === currentCategory);
     }
