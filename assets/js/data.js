@@ -112,9 +112,7 @@ const LONJA_DATA = {
 
   // Centralized Lonja Catalog: Official Pericial Services & Appraiser Technical Tools
   catalogProducts: [
-    // ==========================================
-    // 1. SERVICIOS PARA CLIENTES Y PROPIETARIOS
-    // ==========================================
+
     {
       id: "avaluo-comercial-oficial",
       audience: "cliente",
@@ -136,6 +134,7 @@ const LONJA_DATA = {
       ],
       popular: true
     },
+
     {
       id: "compra-segura",
       audience: "cliente",
@@ -157,6 +156,7 @@ const LONJA_DATA = {
       ],
       popular: true
     },
+
     {
       id: "finca-segura",
       audience: "cliente",
@@ -178,6 +178,7 @@ const LONJA_DATA = {
       ],
       popular: true
     },
+
     {
       id: "predio-al-dia",
       audience: "cliente",
@@ -199,6 +200,7 @@ const LONJA_DATA = {
       ],
       popular: false
     },
+
     {
       id: "pack-ofertas-villavicencio-2026",
       audience: "avaluador",
@@ -230,6 +232,7 @@ const LONJA_DATA = {
       },
       popular: true
     },
+
     {
       id: "capa-catastral-urbana-villavicencio",
       audience: "avaluador",
@@ -250,211 +253,7 @@ const LONJA_DATA = {
       ],
       popular: false
     },
-    {
-      id: "capa-catastral-rural-villavicencio",
-      audience: "avaluador",
-      category: "ofertas-mercado",
-      name: "Capa Catastral Vectorial Rural: Villavicencio (Meta) 2026",
-      badge: "34.279 Predios Rurales",
-      targetAudience: "Avaluadores Rurales, Agrónomos e Ingenieros Catastrales",
-      priceDisplay: "Cartografía SIG: $130.000 COP",
-      priceValue: 130000,
-      format: "Archivo KMZ (Formal 26k + Informal 8.2k) para Google Earth & QGIS",
-      summary: "Polígonos catastrales vectoriales de 26.039 predios rurales formales y 8.240 predios rurales informales en la jurisdicción del municipio de Villavicencio (Meta) para inspección técnica pericial, servidumbres y análisis de linderos.",
-      deliverables: [
-        "34.279 polígonos de predios rurales en formato KMZ (Capas Formal e Informal)",
-        "Códigos catastrales oficiales nacionales por predio",
-        "Ideal para verificación de accesos viales, ríos, rondas y vecinos",
-        "Carga rápida en celular mediante Google Earth Mobile para trabajo en campo",
-        "Licencia de uso pericial ilimitada para tus avalúos"
-      ],
-      popular: false
-    },
-    {
-      id: "defensa-valor-predial",
-      audience: "cliente",
-      category: "servicios-clientes",
-      subCategory: "saneamiento-catastro",
-      name: "Defensa del Valor Predial (Revisión IGAC)",
-      badge: "Ahorro Tributario Legal",
-      targetAudience: "Contribuyentes del Impuesto Predial en Villavicencio y Meta",
-      priceDisplay: "Urbanos desde $600.000 · Rurales a partir de $1.500.000 (cotizar)",
-      priceValue: 600000,
-      format: "Peritaje de Autoavalúo y Reclamación IGAC",
-      summary: "Revisión pericial del avalúo catastral oficial y memorial técnico para reclamaciones de revisión de avalúo ante el IGAC o la Secretaría de Hacienda. Urbanos desde $600.000 COP; rurales a partir de $1.500.000 COP sujetos a cotización según tamaño y desplazamiento.",
-      deliverables: [
-        "Auditoría del boletín catastral y componentes de terreno y construcción",
-        "Identificación de sobreestimación del avalúo catastral sobre el mercado",
-        "Elaboración del informe técnico pericial de soporte a la solicitud",
-        "Memorial de sustentación jurídica y fáctica para el trámite de revisión",
-        "Cálculo del ahorro estimado en impuesto predial para los próximos años"
-      ],
-      popular: true
-    },
-    {
-      id: "peritaje-integral",
-      audience: "cliente",
-      category: "servicios-clientes",
-      subCategory: "peritaje-judicial",
-      name: "Peritaje Integral Judicial (Art. 226 CGP)",
-      badge: "Validez Procesal Ante Juzgados",
-      targetAudience: "Abogados Litigantes, Procesos Civiles, Particiones y Sucesiones",
-      priceDisplay: "Sujeto a Cotización (según urbano/rural y tipo de proceso)",
-      priceValue: 0,
-      format: "Dictamen Pericial Certificado RAA",
-      summary: "Dictamen pericial judicial bajo Art. 226 CGP. Cada encargo es único y varía sustancialmente si el predio es urbano o rural, la cuantía, la complejidad técnica y si requiere sustentación oral en audiencia judicial.",
-      deliverables: [
-        "Dictamen estructurado conforme al Art. 226 del CGP",
-        "Inspección ocular con registro fotográfico exhaustivo y cadena de custodia",
-        "Memoria de cálculo econométrico con coeficientes de correlación",
-        "Certificado de idoneidad RAA del perito avaluador colegiado",
-        "Disponibilidad para sustentación y contradicción en audiencia judicial"
-      ],
-      popular: false
-    },
-    {
-      id: "pack-ofertas-villavicencio-2026",
-      audience: "avaluador",
-      category: "ofertas-mercado",
-      name: "Pack Ofertas de Mercado Depuradas: Villavicencio (Meta) 2026",
-      badge: "3 Muestras 50001-U01 a U03",
-      targetAudience: "Avaluadores RAA, Peritos y Analistas Inmobiliarios",
-      priceDisplay: "Banco de Datos: $85.000 COP",
-      priceValue: 85000,
-      format: "3 Fichas PDF + Archivo KMZ con Fotos",
-      summary: "3 Ofertas de mercado reales investigadas, depuradas y georreferenciadas bajo codificación DIVIPOLA (50001) en Comuna 4 (Abajamcito y Prados de Siberia). Con factor de negociación del 5%, valor residual de terreno ($/m²), fotos de fachada y estadística muestral (Media $1.137.819 /m², CV 3.20%).",
-      deliverables: [
-        "3 Fichas Técnicas individuales en PDF con cálculo de valor residual y factor de negociación",
-        "Archivo KMZ georreferenciado con fotos de fachada incrustadas para Google Earth y QGIS",
-        "Coordenadas GPS de precisión, folio y verificación telefónica de cada oferente",
-        "Cumplimiento total de requisitos metodológicos de la Resolución IGAC 620 de 2008 y 0941 de 2026",
-        "Licencia de uso pericial para incorporar como anexo formal en tus informes periciales"
-      ],
-      samplePreview: {
-        badge: "VISTA PREVIA PROTEGIDA",
-        title: "Oferta 50001-U01 · Villavicencio (Meta)",
-        sector: "Comuna 4 · Calle 36A Sector Abajamcito",
-        unitValue: "🔒 $ 1.096.485 /m² (Muestra Protegida)",
-        type: "Casa urbana de 2 pisos (66 m² terreno)",
-        factor: "Factor de Negociación: 5% investigado in situ",
-        coords: "04°08'22.4\"N 73°35'19.1\"W (Villavicencio, Meta)",
-        photoUrl: "assets/img/muestra_villavo_o1.jpg",
-        pdfUrl: "assets/downloads/Ficha_Comercial_Villavicencio_O1.pdf"
-      },
-      popular: true
-    },
-    {
-      id: "capa-catastral-urbana-villavicencio",
-      audience: "avaluador",
-      category: "ofertas-mercado",
-      name: "Capa Catastral Vectorial Urbana: Villavicencio (Meta) 2026",
-      badge: "142.264 Predios Urbanos",
-      targetAudience: "Avaluadores Urbanos, Topógrafos y Peritos Catastrales",
-      priceDisplay: "Cartografía SIG: $140.000 COP",
-      priceValue: 140000,
-      format: "Archivo KMZ (Formal 115k + Informal 27k) para Google Earth & QGIS",
-      summary: "Cartografía predial vectorial del casco urbano completo de Villavicencio (Meta) con 115.035 predios formales y 27.229 predios informales delimitados con su código predial nacional oficial para verificación de linderos y colindancias.",
-      deliverables: [
-        "142.264 polígonos prediales vectoriales en formato KMZ (Capas Formal e Informal)",
-        "Identificador de Código Predial Nacional (30 dígitos) por predio",
-        "Compatibilidad nativa con Google Earth Pro, QGIS, ArcGIS y Global Mapper",
-        "Visualización instantánea de forma, frente, fondo y colindantes",
-        "Licencia de uso profesional para cartografía pericial"
-      ],
-      popular: false
-    },
-    {
-      id: "capa-catastral-rural-villavicencio",
-      audience: "avaluador",
-      category: "ofertas-mercado",
-      name: "Capa Catastral Vectorial Rural: Villavicencio (Meta) 2026",
-      badge: "34.279 Predios Rurales",
-      targetAudience: "Avaluadores Rurales, Agrónomos e Ingenieros Catastrales",
-      priceDisplay: "Cartografía SIG: $130.000 COP",
-      priceValue: 130000,
-      format: "Archivo KMZ (Formal 26k + Informal 8.2k) para Google Earth & QGIS",
-      summary: "Polígonos catastrales vectoriales de 26.039 predios rurales formales y 8.240 predios rurales informales en la jurisdicción del municipio de Villavicencio (Meta) para inspección técnica pericial, servidumbres y análisis de linderos.",
-      deliverables: [
-        "34.279 polígonos de predios rurales en formato KMZ (Capas Formal e Informal)",
-        "Códigos catastrales oficiales nacionales por predio",
-        "Ideal para verificación de accesos viales, ríos, rondas y vecinos",
-        "Carga rápida en celular mediante Google Earth Mobile para trabajo en campo",
-        "Licencia de uso pericial ilimitada para tus avalúos"
-      ],
-      popular: false
-    },
-    {
-      id: "territorio-empresarial",
-      audience: "cliente",
-      category: "servicios-clientes",
-      subCategory: "b2b-corporativo",
-      name: "Territorio Empresarial & Servidumbres",
-      badge: "B2B Corporativo & Agroindustria",
-      targetAudience: "Empresas de Infraestructura, Hidrocarburos y Agroindustria",
-      priceDisplay: "Tarifa Corporativa: Según Escala RAA",
-      priceValue: 0,
-      format: "Consultoría Territorial, SIG & Catastro",
-      summary: "Consultoría en información predial masiva, cartografía catastral y estudios socioeconómicos territoriales para servidumbres y macroproyectos en la Orinoquía.",
-      deliverables: [
-        "Base de datos georreferenciada de polígonos prediales",
-        "Matriz de afectaciones viales, ambientales y servidumbres",
-        "Fichas de identificación de propietarios y estado registral",
-        "Mapas temáticos exportables en formatos Shapefile, GeoJSON y KML",
-        "Mesa de trabajo y asesoría técnica para adquisición de franjas"
-      ],
-      popular: false
-    },
-    {
-      id: "pack-ofertas-villavicencio-2026",
-      audience: "avaluador",
-      category: "ofertas-mercado",
-      name: "Pack Ofertas de Mercado Depuradas: Villavicencio (Meta) 2026",
-      badge: "3 Muestras 50001-U01 a U03",
-      targetAudience: "Avaluadores RAA, Peritos y Analistas Inmobiliarios",
-      priceDisplay: "Banco de Datos: $85.000 COP",
-      priceValue: 85000,
-      format: "3 Fichas PDF + Archivo KMZ con Fotos",
-      summary: "3 Ofertas de mercado reales investigadas, depuradas y georreferenciadas bajo codificación DIVIPOLA (50001) en Comuna 4 (Abajamcito y Prados de Siberia). Con factor de negociación del 5%, valor residual de terreno ($/m²), fotos de fachada y estadística muestral (Media $1.137.819 /m², CV 3.20%).",
-      deliverables: [
-        "3 Fichas Técnicas individuales en PDF con cálculo de valor residual y factor de negociación",
-        "Archivo KMZ georreferenciado con fotos de fachada incrustadas para Google Earth y QGIS",
-        "Coordenadas GPS de precisión, folio y verificación telefónica de cada oferente",
-        "Cumplimiento total de requisitos metodológicos de la Resolución IGAC 620 de 2008 y 0941 de 2026",
-        "Licencia de uso pericial para incorporar como anexo formal en tus informes periciales"
-      ],
-      samplePreview: {
-        badge: "VISTA PREVIA PROTEGIDA",
-        title: "Oferta 50001-U01 · Villavicencio (Meta)",
-        sector: "Comuna 4 · Calle 36A Sector Abajamcito",
-        unitValue: "🔒 $ 1.096.485 /m² (Muestra Protegida)",
-        type: "Casa urbana de 2 pisos (66 m² terreno)",
-        factor: "Factor de Negociación: 5% investigado in situ",
-        coords: "04°08'22.4\"N 73°35'19.1\"W (Villavicencio, Meta)",
-        photoUrl: "assets/img/muestra_villavo_o1.jpg",
-        pdfUrl: "assets/downloads/Ficha_Comercial_Villavicencio_O1.pdf"
-      },
-      popular: true
-    },
-    {
-      id: "capa-catastral-urbana-villavicencio",
-      audience: "avaluador",
-      category: "ofertas-mercado",
-      name: "Capa Catastral Vectorial Urbana: Villavicencio (Meta) 2026",
-      badge: "142.264 Predios Urbanos",
-      targetAudience: "Avaluadores Urbanos, Topógrafos y Peritos Catastrales",
-      priceDisplay: "Cartografía SIG: $140.000 COP",
-      priceValue: 140000,
-      format: "Archivo KMZ (Formal 115k + Informal 27k) para Google Earth & QGIS",
-      summary: "Cartografía predial vectorial del casco urbano completo de Villavicencio (Meta) con 115.035 predios formales y 27.229 predios informales delimitados con su código predial nacional oficial para verificación de linderos y colindancias.",
-      deliverables: [
-        "142.264 polígonos prediales vectoriales en formato KMZ (Capas Formal e Informal)",
-        "Identificador de Código Predial Nacional (30 dígitos) por predio",
-        "Compatibilidad nativa con Google Earth Pro, QGIS, ArcGIS y Global Mapper",
-        "Visualización instantánea de forma, frente, fondo y colindantes",
-        "Licencia de uso profesional para cartografía pericial"
-      ],
-      popular: false
-    },
+
     {
       id: "capa-catastral-rural-villavicencio",
       audience: "avaluador",
@@ -476,9 +275,72 @@ const LONJA_DATA = {
       popular: false
     },
 
-    // ==========================================
-    // 2. HERRAMIENTAS TÉCNICAS PARA AVALUADORES
-    // ==========================================
+    {
+      id: "defensa-valor-predial",
+      audience: "cliente",
+      category: "servicios-clientes",
+      subCategory: "saneamiento-catastro",
+      name: "Defensa del Valor Predial (Revisión IGAC)",
+      badge: "Ahorro Tributario Legal",
+      targetAudience: "Contribuyentes del Impuesto Predial en Villavicencio y Meta",
+      priceDisplay: "Urbanos desde $600.000 · Rurales a partir de $1.500.000 (cotizar)",
+      priceValue: 600000,
+      format: "Peritaje de Autoavalúo y Reclamación IGAC",
+      summary: "Revisión pericial del avalúo catastral oficial y memorial técnico para reclamaciones de revisión de avalúo ante el IGAC o la Secretaría de Hacienda. Urbanos desde $600.000 COP; rurales a partir de $1.500.000 COP sujetos a cotización según tamaño y desplazamiento.",
+      deliverables: [
+        "Auditoría del boletín catastral y componentes de terreno y construcción",
+        "Identificación de sobreestimación del avalúo catastral sobre el mercado",
+        "Elaboración del informe técnico pericial de soporte a la solicitud",
+        "Memorial de sustentación jurídica y fáctica para el trámite de revisión",
+        "Cálculo del ahorro estimado en impuesto predial para los próximos años"
+      ],
+      popular: true
+    },
+
+    {
+      id: "peritaje-integral",
+      audience: "cliente",
+      category: "servicios-clientes",
+      subCategory: "peritaje-judicial",
+      name: "Peritaje Integral Judicial (Art. 226 CGP)",
+      badge: "Validez Procesal Ante Juzgados",
+      targetAudience: "Abogados Litigantes, Procesos Civiles, Particiones y Sucesiones",
+      priceDisplay: "Sujeto a Cotización (según urbano/rural y tipo de proceso)",
+      priceValue: 0,
+      format: "Dictamen Pericial Certificado RAA",
+      summary: "Dictamen pericial judicial bajo Art. 226 CGP. Cada encargo es único y varía sustancialmente si el predio es urbano o rural, la cuantía, la complejidad técnica y si requiere sustentación oral en audiencia judicial.",
+      deliverables: [
+        "Dictamen estructurado conforme al Art. 226 del CGP",
+        "Inspección ocular con registro fotográfico exhaustivo y cadena de custodia",
+        "Memoria de cálculo econométrico con coeficientes de correlación",
+        "Certificado de idoneidad RAA del perito avaluador colegiado",
+        "Disponibilidad para sustentación y contradicción en audiencia judicial"
+      ],
+      popular: false
+    },
+
+    {
+      id: "territorio-empresarial",
+      audience: "cliente",
+      category: "servicios-clientes",
+      subCategory: "b2b-corporativo",
+      name: "Territorio Empresarial & Servidumbres",
+      badge: "B2B Corporativo & Agroindustria",
+      targetAudience: "Empresas de Infraestructura, Hidrocarburos y Agroindustria",
+      priceDisplay: "Tarifa Corporativa: Según Escala RAA",
+      priceValue: 0,
+      format: "Consultoría Territorial, SIG & Catastro",
+      summary: "Consultoría en información predial masiva, cartografía catastral y estudios socioeconómicos territoriales para servidumbres y macroproyectos en la Orinoquía.",
+      deliverables: [
+        "Base de datos georreferenciada de polígonos prediales",
+        "Matriz de afectaciones viales, ambientales y servidumbres",
+        "Fichas de identificación de propietarios y estado registral",
+        "Mapas temáticos exportables en formatos Shapefile, GeoJSON y KML",
+        "Mesa de trabajo y asesoría técnica para adquisición de franjas"
+      ],
+      popular: false
+    },
+
     {
       id: "combo-master-territorial-granada",
       audience: "avaluador",
@@ -510,6 +372,7 @@ const LONJA_DATA = {
       },
       popular: true
     },
+
     {
       id: "ficha-individual-50313",
       audience: "avaluador",
@@ -541,6 +404,7 @@ const LONJA_DATA = {
       },
       popular: true
     },
+
     {
       id: "pack-ofertas-granada-2026",
       audience: "avaluador",
@@ -572,6 +436,7 @@ const LONJA_DATA = {
       },
       popular: true
     },
+
     {
       id: "capa-catastral-urbana-granada",
       audience: "avaluador",
@@ -592,77 +457,7 @@ const LONJA_DATA = {
       ],
       popular: false
     },
-    {
-      id: "pack-ofertas-villavicencio-2026",
-      audience: "avaluador",
-      category: "ofertas-mercado",
-      name: "Pack Ofertas de Mercado Depuradas: Villavicencio (Meta) 2026",
-      badge: "3 Muestras 50001-U01 a U03",
-      targetAudience: "Avaluadores RAA, Peritos y Analistas Inmobiliarios",
-      priceDisplay: "Banco de Datos: $85.000 COP",
-      priceValue: 85000,
-      format: "3 Fichas PDF + Archivo KMZ con Fotos",
-      summary: "3 Ofertas de mercado reales investigadas, depuradas y georreferenciadas bajo codificación DIVIPOLA (50001) en Comuna 4 (Abajamcito y Prados de Siberia). Con factor de negociación del 5%, valor residual de terreno ($/m²), fotos de fachada y estadística muestral (Media $1.137.819 /m², CV 3.20%).",
-      deliverables: [
-        "3 Fichas Técnicas individuales en PDF con cálculo de valor residual y factor de negociación",
-        "Archivo KMZ georreferenciado con fotos de fachada incrustadas para Google Earth y QGIS",
-        "Coordenadas GPS de precisión, folio y verificación telefónica de cada oferente",
-        "Cumplimiento total de requisitos metodológicos de la Resolución IGAC 620 de 2008 y 0941 de 2026",
-        "Licencia de uso pericial para incorporar como anexo formal en tus informes periciales"
-      ],
-      samplePreview: {
-        badge: "VISTA PREVIA PROTEGIDA",
-        title: "Oferta 50001-U01 · Villavicencio (Meta)",
-        sector: "Comuna 4 · Calle 36A Sector Abajamcito",
-        unitValue: "🔒 $ 1.096.485 /m² (Muestra Protegida)",
-        type: "Casa urbana de 2 pisos (66 m² terreno)",
-        factor: "Factor de Negociación: 5% investigado in situ",
-        coords: "04°08'22.4\"N 73°35'19.1\"W (Villavicencio, Meta)",
-        photoUrl: "assets/img/muestra_villavo_o1.jpg",
-        pdfUrl: "assets/downloads/Ficha_Comercial_Villavicencio_O1.pdf"
-      },
-      popular: true
-    },
-    {
-      id: "capa-catastral-urbana-villavicencio",
-      audience: "avaluador",
-      category: "ofertas-mercado",
-      name: "Capa Catastral Vectorial Urbana: Villavicencio (Meta) 2026",
-      badge: "142.264 Predios Urbanos",
-      targetAudience: "Avaluadores Urbanos, Topógrafos y Peritos Catastrales",
-      priceDisplay: "Cartografía SIG: $140.000 COP",
-      priceValue: 140000,
-      format: "Archivo KMZ (Formal 115k + Informal 27k) para Google Earth & QGIS",
-      summary: "Cartografía predial vectorial del casco urbano completo de Villavicencio (Meta) con 115.035 predios formales y 27.229 predios informales delimitados con su código predial nacional oficial para verificación de linderos y colindancias.",
-      deliverables: [
-        "142.264 polígonos prediales vectoriales en formato KMZ (Capas Formal e Informal)",
-        "Identificador de Código Predial Nacional (30 dígitos) por predio",
-        "Compatibilidad nativa con Google Earth Pro, QGIS, ArcGIS y Global Mapper",
-        "Visualización instantánea de forma, frente, fondo y colindantes",
-        "Licencia de uso profesional para cartografía pericial"
-      ],
-      popular: false
-    },
-    {
-      id: "capa-catastral-rural-villavicencio",
-      audience: "avaluador",
-      category: "ofertas-mercado",
-      name: "Capa Catastral Vectorial Rural: Villavicencio (Meta) 2026",
-      badge: "34.279 Predios Rurales",
-      targetAudience: "Avaluadores Rurales, Agrónomos e Ingenieros Catastrales",
-      priceDisplay: "Cartografía SIG: $130.000 COP",
-      priceValue: 130000,
-      format: "Archivo KMZ (Formal 26k + Informal 8.2k) para Google Earth & QGIS",
-      summary: "Polígonos catastrales vectoriales de 26.039 predios rurales formales y 8.240 predios rurales informales en la jurisdicción del municipio de Villavicencio (Meta) para inspección técnica pericial, servidumbres y análisis de linderos.",
-      deliverables: [
-        "34.279 polígonos de predios rurales en formato KMZ (Capas Formal e Informal)",
-        "Códigos catastrales oficiales nacionales por predio",
-        "Ideal para verificación de accesos viales, ríos, rondas y vecinos",
-        "Carga rápida en celular mediante Google Earth Mobile para trabajo en campo",
-        "Licencia de uso pericial ilimitada para tus avalúos"
-      ],
-      popular: false
-    },
+
     {
       id: "capa-catastral-rural-granada",
       audience: "avaluador",
@@ -683,6 +478,7 @@ const LONJA_DATA = {
       ],
       popular: false
     },
+
     {
       id: "combo-master-territorial-villavicencio",
       audience: "avaluador",
@@ -714,6 +510,7 @@ const LONJA_DATA = {
       },
       popular: true
     },
+
     {
       id: "ficha-individual-50001",
       audience: "avaluador",
@@ -747,77 +544,6 @@ const LONJA_DATA = {
     },
 
     {
-      id: "pack-ofertas-villavicencio-2026",
-      audience: "avaluador",
-      category: "ofertas-mercado",
-      name: "Pack Ofertas de Mercado Depuradas: Villavicencio (Meta) 2026",
-      badge: "3 Muestras 50001-U01 a U03",
-      targetAudience: "Avaluadores RAA, Peritos y Analistas Inmobiliarios",
-      priceDisplay: "Banco de Datos: $85.000 COP",
-      priceValue: 85000,
-      format: "3 Fichas PDF + Archivo KMZ con Fotos",
-      summary: "3 Ofertas de mercado reales investigadas, depuradas y georreferenciadas bajo codificación DIVIPOLA (50001) en Comuna 4 (Abajamcito y Prados de Siberia). Con factor de negociación del 5%, valor residual de terreno ($/m²), fotos de fachada y estadística muestral (Media $1.137.819 /m², CV 3.20%).",
-      deliverables: [
-        "3 Fichas Técnicas individuales en PDF con cálculo de valor residual y factor de negociación",
-        "Archivo KMZ georreferenciado con fotos de fachada incrustadas para Google Earth y QGIS",
-        "Coordenadas GPS de precisión, folio y verificación telefónica de cada oferente",
-        "Cumplimiento total de requisitos metodológicos de la Resolución IGAC 620 de 2008 y 0941 de 2026",
-        "Licencia de uso pericial para incorporar como anexo formal en tus informes periciales"
-      ],
-      samplePreview: {
-        badge: "VISTA PREVIA PROTEGIDA",
-        title: "Oferta 50001-U01 · Villavicencio (Meta)",
-        sector: "Comuna 4 · Calle 36A Sector Abajamcito",
-        unitValue: "🔒 $ 1.096.485 /m² (Muestra Protegida)",
-        type: "Casa urbana de 2 pisos (66 m² terreno)",
-        factor: "Factor de Negociación: 5% investigado in situ",
-        coords: "04°08'22.4\"N 73°35'19.1\"W (Villavicencio, Meta)",
-        photoUrl: "assets/img/muestra_villavo_o1.jpg",
-        pdfUrl: "assets/downloads/Ficha_Comercial_Villavicencio_O1.pdf"
-      },
-      popular: true
-    },
-    {
-      id: "capa-catastral-urbana-villavicencio",
-      audience: "avaluador",
-      category: "ofertas-mercado",
-      name: "Capa Catastral Vectorial Urbana: Villavicencio (Meta) 2026",
-      badge: "142.264 Predios Urbanos",
-      targetAudience: "Avaluadores Urbanos, Topógrafos y Peritos Catastrales",
-      priceDisplay: "Cartografía SIG: $140.000 COP",
-      priceValue: 140000,
-      format: "Archivo KMZ (Formal 115k + Informal 27k) para Google Earth & QGIS",
-      summary: "Cartografía predial vectorial del casco urbano completo de Villavicencio (Meta) con 115.035 predios formales y 27.229 predios informales delimitados con su código predial nacional oficial para verificación de linderos y colindancias.",
-      deliverables: [
-        "142.264 polígonos prediales vectoriales en formato KMZ (Capas Formal e Informal)",
-        "Identificador de Código Predial Nacional (30 dígitos) por predio",
-        "Compatibilidad nativa con Google Earth Pro, QGIS, ArcGIS y Global Mapper",
-        "Visualización instantánea de forma, frente, fondo y colindantes",
-        "Licencia de uso profesional para cartografía pericial"
-      ],
-      popular: false
-    },
-    {
-      id: "capa-catastral-rural-villavicencio",
-      audience: "avaluador",
-      category: "ofertas-mercado",
-      name: "Capa Catastral Vectorial Rural: Villavicencio (Meta) 2026",
-      badge: "34.279 Predios Rurales",
-      targetAudience: "Avaluadores Rurales, Agrónomos e Ingenieros Catastrales",
-      priceDisplay: "Cartografía SIG: $130.000 COP",
-      priceValue: 130000,
-      format: "Archivo KMZ (Formal 26k + Informal 8.2k) para Google Earth & QGIS",
-      summary: "Polígonos catastrales vectoriales de 26.039 predios rurales formales y 8.240 predios rurales informales en la jurisdicción del municipio de Villavicencio (Meta) para inspección técnica pericial, servidumbres y análisis de linderos.",
-      deliverables: [
-        "34.279 polígonos de predios rurales en formato KMZ (Capas Formal e Informal)",
-        "Códigos catastrales oficiales nacionales por predio",
-        "Ideal para verificación de accesos viales, ríos, rondas y vecinos",
-        "Carga rápida en celular mediante Google Earth Mobile para trabajo en campo",
-        "Licencia de uso pericial ilimitada para tus avalúos"
-      ],
-      popular: false
-    },
-    {
       id: "plantilla-urbana-master",
       audience: "avaluador",
       category: "plantillas-avaluos",
@@ -837,6 +563,7 @@ const LONJA_DATA = {
       ],
       popular: true
     },
+
     {
       id: "plantilla-rural-agro",
       audience: "avaluador",
@@ -857,6 +584,7 @@ const LONJA_DATA = {
       ],
       popular: true
     },
+
     {
       id: "plantilla-maquinaria-equipo",
       audience: "avaluador",
@@ -876,77 +604,7 @@ const LONJA_DATA = {
       ],
       popular: false
     },
-    {
-      id: "pack-ofertas-villavicencio-2026",
-      audience: "avaluador",
-      category: "ofertas-mercado",
-      name: "Pack Ofertas de Mercado Depuradas: Villavicencio (Meta) 2026",
-      badge: "3 Muestras 50001-U01 a U03",
-      targetAudience: "Avaluadores RAA, Peritos y Analistas Inmobiliarios",
-      priceDisplay: "Banco de Datos: $85.000 COP",
-      priceValue: 85000,
-      format: "3 Fichas PDF + Archivo KMZ con Fotos",
-      summary: "3 Ofertas de mercado reales investigadas, depuradas y georreferenciadas bajo codificación DIVIPOLA (50001) en Comuna 4 (Abajamcito y Prados de Siberia). Con factor de negociación del 5%, valor residual de terreno ($/m²), fotos de fachada y estadística muestral (Media $1.137.819 /m², CV 3.20%).",
-      deliverables: [
-        "3 Fichas Técnicas individuales en PDF con cálculo de valor residual y factor de negociación",
-        "Archivo KMZ georreferenciado con fotos de fachada incrustadas para Google Earth y QGIS",
-        "Coordenadas GPS de precisión, folio y verificación telefónica de cada oferente",
-        "Cumplimiento total de requisitos metodológicos de la Resolución IGAC 620 de 2008 y 0941 de 2026",
-        "Licencia de uso pericial para incorporar como anexo formal en tus informes periciales"
-      ],
-      samplePreview: {
-        badge: "VISTA PREVIA PROTEGIDA",
-        title: "Oferta 50001-U01 · Villavicencio (Meta)",
-        sector: "Comuna 4 · Calle 36A Sector Abajamcito",
-        unitValue: "🔒 $ 1.096.485 /m² (Muestra Protegida)",
-        type: "Casa urbana de 2 pisos (66 m² terreno)",
-        factor: "Factor de Negociación: 5% investigado in situ",
-        coords: "04°08'22.4\"N 73°35'19.1\"W (Villavicencio, Meta)",
-        photoUrl: "assets/img/muestra_villavo_o1.jpg",
-        pdfUrl: "assets/downloads/Ficha_Comercial_Villavicencio_O1.pdf"
-      },
-      popular: true
-    },
-    {
-      id: "capa-catastral-urbana-villavicencio",
-      audience: "avaluador",
-      category: "ofertas-mercado",
-      name: "Capa Catastral Vectorial Urbana: Villavicencio (Meta) 2026",
-      badge: "142.264 Predios Urbanos",
-      targetAudience: "Avaluadores Urbanos, Topógrafos y Peritos Catastrales",
-      priceDisplay: "Cartografía SIG: $140.000 COP",
-      priceValue: 140000,
-      format: "Archivo KMZ (Formal 115k + Informal 27k) para Google Earth & QGIS",
-      summary: "Cartografía predial vectorial del casco urbano completo de Villavicencio (Meta) con 115.035 predios formales y 27.229 predios informales delimitados con su código predial nacional oficial para verificación de linderos y colindancias.",
-      deliverables: [
-        "142.264 polígonos prediales vectoriales en formato KMZ (Capas Formal e Informal)",
-        "Identificador de Código Predial Nacional (30 dígitos) por predio",
-        "Compatibilidad nativa con Google Earth Pro, QGIS, ArcGIS y Global Mapper",
-        "Visualización instantánea de forma, frente, fondo y colindantes",
-        "Licencia de uso profesional para cartografía pericial"
-      ],
-      popular: false
-    },
-    {
-      id: "capa-catastral-rural-villavicencio",
-      audience: "avaluador",
-      category: "ofertas-mercado",
-      name: "Capa Catastral Vectorial Rural: Villavicencio (Meta) 2026",
-      badge: "34.279 Predios Rurales",
-      targetAudience: "Avaluadores Rurales, Agrónomos e Ingenieros Catastrales",
-      priceDisplay: "Cartografía SIG: $130.000 COP",
-      priceValue: 130000,
-      format: "Archivo KMZ (Formal 26k + Informal 8.2k) para Google Earth & QGIS",
-      summary: "Polígonos catastrales vectoriales de 26.039 predios rurales formales y 8.240 predios rurales informales en la jurisdicción del municipio de Villavicencio (Meta) para inspección técnica pericial, servidumbres y análisis de linderos.",
-      deliverables: [
-        "34.279 polígonos de predios rurales en formato KMZ (Capas Formal e Informal)",
-        "Códigos catastrales oficiales nacionales por predio",
-        "Ideal para verificación de accesos viales, ríos, rondas y vecinos",
-        "Carga rápida en celular mediante Google Earth Mobile para trabajo en campo",
-        "Licencia de uso pericial ilimitada para tus avalúos"
-      ],
-      popular: false
-    },
+
     {
       id: "plantilla-dictamen-judicial",
       audience: "avaluador",
@@ -966,77 +624,7 @@ const LONJA_DATA = {
       ],
       popular: false
     },
-    {
-      id: "pack-ofertas-villavicencio-2026",
-      audience: "avaluador",
-      category: "ofertas-mercado",
-      name: "Pack Ofertas de Mercado Depuradas: Villavicencio (Meta) 2026",
-      badge: "3 Muestras 50001-U01 a U03",
-      targetAudience: "Avaluadores RAA, Peritos y Analistas Inmobiliarios",
-      priceDisplay: "Banco de Datos: $85.000 COP",
-      priceValue: 85000,
-      format: "3 Fichas PDF + Archivo KMZ con Fotos",
-      summary: "3 Ofertas de mercado reales investigadas, depuradas y georreferenciadas bajo codificación DIVIPOLA (50001) en Comuna 4 (Abajamcito y Prados de Siberia). Con factor de negociación del 5%, valor residual de terreno ($/m²), fotos de fachada y estadística muestral (Media $1.137.819 /m², CV 3.20%).",
-      deliverables: [
-        "3 Fichas Técnicas individuales en PDF con cálculo de valor residual y factor de negociación",
-        "Archivo KMZ georreferenciado con fotos de fachada incrustadas para Google Earth y QGIS",
-        "Coordenadas GPS de precisión, folio y verificación telefónica de cada oferente",
-        "Cumplimiento total de requisitos metodológicos de la Resolución IGAC 620 de 2008 y 0941 de 2026",
-        "Licencia de uso pericial para incorporar como anexo formal en tus informes periciales"
-      ],
-      samplePreview: {
-        badge: "VISTA PREVIA PROTEGIDA",
-        title: "Oferta 50001-U01 · Villavicencio (Meta)",
-        sector: "Comuna 4 · Calle 36A Sector Abajamcito",
-        unitValue: "🔒 $ 1.096.485 /m² (Muestra Protegida)",
-        type: "Casa urbana de 2 pisos (66 m² terreno)",
-        factor: "Factor de Negociación: 5% investigado in situ",
-        coords: "04°08'22.4\"N 73°35'19.1\"W (Villavicencio, Meta)",
-        photoUrl: "assets/img/muestra_villavo_o1.jpg",
-        pdfUrl: "assets/downloads/Ficha_Comercial_Villavicencio_O1.pdf"
-      },
-      popular: true
-    },
-    {
-      id: "capa-catastral-urbana-villavicencio",
-      audience: "avaluador",
-      category: "ofertas-mercado",
-      name: "Capa Catastral Vectorial Urbana: Villavicencio (Meta) 2026",
-      badge: "142.264 Predios Urbanos",
-      targetAudience: "Avaluadores Urbanos, Topógrafos y Peritos Catastrales",
-      priceDisplay: "Cartografía SIG: $140.000 COP",
-      priceValue: 140000,
-      format: "Archivo KMZ (Formal 115k + Informal 27k) para Google Earth & QGIS",
-      summary: "Cartografía predial vectorial del casco urbano completo de Villavicencio (Meta) con 115.035 predios formales y 27.229 predios informales delimitados con su código predial nacional oficial para verificación de linderos y colindancias.",
-      deliverables: [
-        "142.264 polígonos prediales vectoriales en formato KMZ (Capas Formal e Informal)",
-        "Identificador de Código Predial Nacional (30 dígitos) por predio",
-        "Compatibilidad nativa con Google Earth Pro, QGIS, ArcGIS y Global Mapper",
-        "Visualización instantánea de forma, frente, fondo y colindantes",
-        "Licencia de uso profesional para cartografía pericial"
-      ],
-      popular: false
-    },
-    {
-      id: "capa-catastral-rural-villavicencio",
-      audience: "avaluador",
-      category: "ofertas-mercado",
-      name: "Capa Catastral Vectorial Rural: Villavicencio (Meta) 2026",
-      badge: "34.279 Predios Rurales",
-      targetAudience: "Avaluadores Rurales, Agrónomos e Ingenieros Catastrales",
-      priceDisplay: "Cartografía SIG: $130.000 COP",
-      priceValue: 130000,
-      format: "Archivo KMZ (Formal 26k + Informal 8.2k) para Google Earth & QGIS",
-      summary: "Polígonos catastrales vectoriales de 26.039 predios rurales formales y 8.240 predios rurales informales en la jurisdicción del municipio de Villavicencio (Meta) para inspección técnica pericial, servidumbres y análisis de linderos.",
-      deliverables: [
-        "34.279 polígonos de predios rurales en formato KMZ (Capas Formal e Informal)",
-        "Códigos catastrales oficiales nacionales por predio",
-        "Ideal para verificación de accesos viales, ríos, rondas y vecinos",
-        "Carga rápida en celular mediante Google Earth Mobile para trabajo en campo",
-        "Licencia de uso pericial ilimitada para tus avalúos"
-      ],
-      popular: false
-    },
+
     {
       id: "matriz-homogeneizacion-pro",
       audience: "avaluador",
@@ -1057,6 +645,7 @@ const LONJA_DATA = {
       ],
       popular: true
     },
+
     {
       id: "calculadora-depreciacion-ross",
       audience: "avaluador",
@@ -1076,77 +665,7 @@ const LONJA_DATA = {
       ],
       popular: false
     },
-    {
-      id: "pack-ofertas-villavicencio-2026",
-      audience: "avaluador",
-      category: "ofertas-mercado",
-      name: "Pack Ofertas de Mercado Depuradas: Villavicencio (Meta) 2026",
-      badge: "3 Muestras 50001-U01 a U03",
-      targetAudience: "Avaluadores RAA, Peritos y Analistas Inmobiliarios",
-      priceDisplay: "Banco de Datos: $85.000 COP",
-      priceValue: 85000,
-      format: "3 Fichas PDF + Archivo KMZ con Fotos",
-      summary: "3 Ofertas de mercado reales investigadas, depuradas y georreferenciadas bajo codificación DIVIPOLA (50001) en Comuna 4 (Abajamcito y Prados de Siberia). Con factor de negociación del 5%, valor residual de terreno ($/m²), fotos de fachada y estadística muestral (Media $1.137.819 /m², CV 3.20%).",
-      deliverables: [
-        "3 Fichas Técnicas individuales en PDF con cálculo de valor residual y factor de negociación",
-        "Archivo KMZ georreferenciado con fotos de fachada incrustadas para Google Earth y QGIS",
-        "Coordenadas GPS de precisión, folio y verificación telefónica de cada oferente",
-        "Cumplimiento total de requisitos metodológicos de la Resolución IGAC 620 de 2008 y 0941 de 2026",
-        "Licencia de uso pericial para incorporar como anexo formal en tus informes periciales"
-      ],
-      samplePreview: {
-        badge: "VISTA PREVIA PROTEGIDA",
-        title: "Oferta 50001-U01 · Villavicencio (Meta)",
-        sector: "Comuna 4 · Calle 36A Sector Abajamcito",
-        unitValue: "🔒 $ 1.096.485 /m² (Muestra Protegida)",
-        type: "Casa urbana de 2 pisos (66 m² terreno)",
-        factor: "Factor de Negociación: 5% investigado in situ",
-        coords: "04°08'22.4\"N 73°35'19.1\"W (Villavicencio, Meta)",
-        photoUrl: "assets/img/muestra_villavo_o1.jpg",
-        pdfUrl: "assets/downloads/Ficha_Comercial_Villavicencio_O1.pdf"
-      },
-      popular: true
-    },
-    {
-      id: "capa-catastral-urbana-villavicencio",
-      audience: "avaluador",
-      category: "ofertas-mercado",
-      name: "Capa Catastral Vectorial Urbana: Villavicencio (Meta) 2026",
-      badge: "142.264 Predios Urbanos",
-      targetAudience: "Avaluadores Urbanos, Topógrafos y Peritos Catastrales",
-      priceDisplay: "Cartografía SIG: $140.000 COP",
-      priceValue: 140000,
-      format: "Archivo KMZ (Formal 115k + Informal 27k) para Google Earth & QGIS",
-      summary: "Cartografía predial vectorial del casco urbano completo de Villavicencio (Meta) con 115.035 predios formales y 27.229 predios informales delimitados con su código predial nacional oficial para verificación de linderos y colindancias.",
-      deliverables: [
-        "142.264 polígonos prediales vectoriales en formato KMZ (Capas Formal e Informal)",
-        "Identificador de Código Predial Nacional (30 dígitos) por predio",
-        "Compatibilidad nativa con Google Earth Pro, QGIS, ArcGIS y Global Mapper",
-        "Visualización instantánea de forma, frente, fondo y colindantes",
-        "Licencia de uso profesional para cartografía pericial"
-      ],
-      popular: false
-    },
-    {
-      id: "capa-catastral-rural-villavicencio",
-      audience: "avaluador",
-      category: "ofertas-mercado",
-      name: "Capa Catastral Vectorial Rural: Villavicencio (Meta) 2026",
-      badge: "34.279 Predios Rurales",
-      targetAudience: "Avaluadores Rurales, Agrónomos e Ingenieros Catastrales",
-      priceDisplay: "Cartografía SIG: $130.000 COP",
-      priceValue: 130000,
-      format: "Archivo KMZ (Formal 26k + Informal 8.2k) para Google Earth & QGIS",
-      summary: "Polígonos catastrales vectoriales de 26.039 predios rurales formales y 8.240 predios rurales informales en la jurisdicción del municipio de Villavicencio (Meta) para inspección técnica pericial, servidumbres y análisis de linderos.",
-      deliverables: [
-        "34.279 polígonos de predios rurales en formato KMZ (Capas Formal e Informal)",
-        "Códigos catastrales oficiales nacionales por predio",
-        "Ideal para verificación de accesos viales, ríos, rondas y vecinos",
-        "Carga rápida en celular mediante Google Earth Mobile para trabajo en campo",
-        "Licencia de uso pericial ilimitada para tus avalúos"
-      ],
-      popular: false
-    },
+
     {
       id: "matriz-presupuestos-costo",
       audience: "avaluador",
@@ -1166,77 +685,7 @@ const LONJA_DATA = {
       ],
       popular: false
     },
-    {
-      id: "pack-ofertas-villavicencio-2026",
-      audience: "avaluador",
-      category: "ofertas-mercado",
-      name: "Pack Ofertas de Mercado Depuradas: Villavicencio (Meta) 2026",
-      badge: "3 Muestras 50001-U01 a U03",
-      targetAudience: "Avaluadores RAA, Peritos y Analistas Inmobiliarios",
-      priceDisplay: "Banco de Datos: $85.000 COP",
-      priceValue: 85000,
-      format: "3 Fichas PDF + Archivo KMZ con Fotos",
-      summary: "3 Ofertas de mercado reales investigadas, depuradas y georreferenciadas bajo codificación DIVIPOLA (50001) en Comuna 4 (Abajamcito y Prados de Siberia). Con factor de negociación del 5%, valor residual de terreno ($/m²), fotos de fachada y estadística muestral (Media $1.137.819 /m², CV 3.20%).",
-      deliverables: [
-        "3 Fichas Técnicas individuales en PDF con cálculo de valor residual y factor de negociación",
-        "Archivo KMZ georreferenciado con fotos de fachada incrustadas para Google Earth y QGIS",
-        "Coordenadas GPS de precisión, folio y verificación telefónica de cada oferente",
-        "Cumplimiento total de requisitos metodológicos de la Resolución IGAC 620 de 2008 y 0941 de 2026",
-        "Licencia de uso pericial para incorporar como anexo formal en tus informes periciales"
-      ],
-      samplePreview: {
-        badge: "VISTA PREVIA PROTEGIDA",
-        title: "Oferta 50001-U01 · Villavicencio (Meta)",
-        sector: "Comuna 4 · Calle 36A Sector Abajamcito",
-        unitValue: "🔒 $ 1.096.485 /m² (Muestra Protegida)",
-        type: "Casa urbana de 2 pisos (66 m² terreno)",
-        factor: "Factor de Negociación: 5% investigado in situ",
-        coords: "04°08'22.4\"N 73°35'19.1\"W (Villavicencio, Meta)",
-        photoUrl: "assets/img/muestra_villavo_o1.jpg",
-        pdfUrl: "assets/downloads/Ficha_Comercial_Villavicencio_O1.pdf"
-      },
-      popular: true
-    },
-    {
-      id: "capa-catastral-urbana-villavicencio",
-      audience: "avaluador",
-      category: "ofertas-mercado",
-      name: "Capa Catastral Vectorial Urbana: Villavicencio (Meta) 2026",
-      badge: "142.264 Predios Urbanos",
-      targetAudience: "Avaluadores Urbanos, Topógrafos y Peritos Catastrales",
-      priceDisplay: "Cartografía SIG: $140.000 COP",
-      priceValue: 140000,
-      format: "Archivo KMZ (Formal 115k + Informal 27k) para Google Earth & QGIS",
-      summary: "Cartografía predial vectorial del casco urbano completo de Villavicencio (Meta) con 115.035 predios formales y 27.229 predios informales delimitados con su código predial nacional oficial para verificación de linderos y colindancias.",
-      deliverables: [
-        "142.264 polígonos prediales vectoriales en formato KMZ (Capas Formal e Informal)",
-        "Identificador de Código Predial Nacional (30 dígitos) por predio",
-        "Compatibilidad nativa con Google Earth Pro, QGIS, ArcGIS y Global Mapper",
-        "Visualización instantánea de forma, frente, fondo y colindantes",
-        "Licencia de uso profesional para cartografía pericial"
-      ],
-      popular: false
-    },
-    {
-      id: "capa-catastral-rural-villavicencio",
-      audience: "avaluador",
-      category: "ofertas-mercado",
-      name: "Capa Catastral Vectorial Rural: Villavicencio (Meta) 2026",
-      badge: "34.279 Predios Rurales",
-      targetAudience: "Avaluadores Rurales, Agrónomos e Ingenieros Catastrales",
-      priceDisplay: "Cartografía SIG: $130.000 COP",
-      priceValue: 130000,
-      format: "Archivo KMZ (Formal 26k + Informal 8.2k) para Google Earth & QGIS",
-      summary: "Polígonos catastrales vectoriales de 26.039 predios rurales formales y 8.240 predios rurales informales en la jurisdicción del municipio de Villavicencio (Meta) para inspección técnica pericial, servidumbres y análisis de linderos.",
-      deliverables: [
-        "34.279 polígonos de predios rurales en formato KMZ (Capas Formal e Informal)",
-        "Códigos catastrales oficiales nacionales por predio",
-        "Ideal para verificación de accesos viales, ríos, rondas y vecinos",
-        "Carga rápida en celular mediante Google Earth Mobile para trabajo en campo",
-        "Licencia de uso pericial ilimitada para tus avalúos"
-      ],
-      popular: false
-    },
+
     {
       id: "kit-inspeccion-campo",
       audience: "avaluador",
@@ -1256,77 +705,7 @@ const LONJA_DATA = {
       ],
       popular: false
     },
-    {
-      id: "pack-ofertas-villavicencio-2026",
-      audience: "avaluador",
-      category: "ofertas-mercado",
-      name: "Pack Ofertas de Mercado Depuradas: Villavicencio (Meta) 2026",
-      badge: "3 Muestras 50001-U01 a U03",
-      targetAudience: "Avaluadores RAA, Peritos y Analistas Inmobiliarios",
-      priceDisplay: "Banco de Datos: $85.000 COP",
-      priceValue: 85000,
-      format: "3 Fichas PDF + Archivo KMZ con Fotos",
-      summary: "3 Ofertas de mercado reales investigadas, depuradas y georreferenciadas bajo codificación DIVIPOLA (50001) en Comuna 4 (Abajamcito y Prados de Siberia). Con factor de negociación del 5%, valor residual de terreno ($/m²), fotos de fachada y estadística muestral (Media $1.137.819 /m², CV 3.20%).",
-      deliverables: [
-        "3 Fichas Técnicas individuales en PDF con cálculo de valor residual y factor de negociación",
-        "Archivo KMZ georreferenciado con fotos de fachada incrustadas para Google Earth y QGIS",
-        "Coordenadas GPS de precisión, folio y verificación telefónica de cada oferente",
-        "Cumplimiento total de requisitos metodológicos de la Resolución IGAC 620 de 2008 y 0941 de 2026",
-        "Licencia de uso pericial para incorporar como anexo formal en tus informes periciales"
-      ],
-      samplePreview: {
-        badge: "VISTA PREVIA PROTEGIDA",
-        title: "Oferta 50001-U01 · Villavicencio (Meta)",
-        sector: "Comuna 4 · Calle 36A Sector Abajamcito",
-        unitValue: "🔒 $ 1.096.485 /m² (Muestra Protegida)",
-        type: "Casa urbana de 2 pisos (66 m² terreno)",
-        factor: "Factor de Negociación: 5% investigado in situ",
-        coords: "04°08'22.4\"N 73°35'19.1\"W (Villavicencio, Meta)",
-        photoUrl: "assets/img/muestra_villavo_o1.jpg",
-        pdfUrl: "assets/downloads/Ficha_Comercial_Villavicencio_O1.pdf"
-      },
-      popular: true
-    },
-    {
-      id: "capa-catastral-urbana-villavicencio",
-      audience: "avaluador",
-      category: "ofertas-mercado",
-      name: "Capa Catastral Vectorial Urbana: Villavicencio (Meta) 2026",
-      badge: "142.264 Predios Urbanos",
-      targetAudience: "Avaluadores Urbanos, Topógrafos y Peritos Catastrales",
-      priceDisplay: "Cartografía SIG: $140.000 COP",
-      priceValue: 140000,
-      format: "Archivo KMZ (Formal 115k + Informal 27k) para Google Earth & QGIS",
-      summary: "Cartografía predial vectorial del casco urbano completo de Villavicencio (Meta) con 115.035 predios formales y 27.229 predios informales delimitados con su código predial nacional oficial para verificación de linderos y colindancias.",
-      deliverables: [
-        "142.264 polígonos prediales vectoriales en formato KMZ (Capas Formal e Informal)",
-        "Identificador de Código Predial Nacional (30 dígitos) por predio",
-        "Compatibilidad nativa con Google Earth Pro, QGIS, ArcGIS y Global Mapper",
-        "Visualización instantánea de forma, frente, fondo y colindantes",
-        "Licencia de uso profesional para cartografía pericial"
-      ],
-      popular: false
-    },
-    {
-      id: "capa-catastral-rural-villavicencio",
-      audience: "avaluador",
-      category: "ofertas-mercado",
-      name: "Capa Catastral Vectorial Rural: Villavicencio (Meta) 2026",
-      badge: "34.279 Predios Rurales",
-      targetAudience: "Avaluadores Rurales, Agrónomos e Ingenieros Catastrales",
-      priceDisplay: "Cartografía SIG: $130.000 COP",
-      priceValue: 130000,
-      format: "Archivo KMZ (Formal 26k + Informal 8.2k) para Google Earth & QGIS",
-      summary: "Polígonos catastrales vectoriales de 26.039 predios rurales formales y 8.240 predios rurales informales en la jurisdicción del municipio de Villavicencio (Meta) para inspección técnica pericial, servidumbres y análisis de linderos.",
-      deliverables: [
-        "34.279 polígonos de predios rurales en formato KMZ (Capas Formal e Informal)",
-        "Códigos catastrales oficiales nacionales por predio",
-        "Ideal para verificación de accesos viales, ríos, rondas y vecinos",
-        "Carga rápida en celular mediante Google Earth Mobile para trabajo en campo",
-        "Licencia de uso pericial ilimitada para tus avalúos"
-      ],
-      popular: false
-    },
+
     {
       id: "kit-fichas-mercado",
       audience: "avaluador",
@@ -1346,77 +725,7 @@ const LONJA_DATA = {
       ],
       popular: false
     },
-    {
-      id: "pack-ofertas-villavicencio-2026",
-      audience: "avaluador",
-      category: "ofertas-mercado",
-      name: "Pack Ofertas de Mercado Depuradas: Villavicencio (Meta) 2026",
-      badge: "3 Muestras 50001-U01 a U03",
-      targetAudience: "Avaluadores RAA, Peritos y Analistas Inmobiliarios",
-      priceDisplay: "Banco de Datos: $85.000 COP",
-      priceValue: 85000,
-      format: "3 Fichas PDF + Archivo KMZ con Fotos",
-      summary: "3 Ofertas de mercado reales investigadas, depuradas y georreferenciadas bajo codificación DIVIPOLA (50001) en Comuna 4 (Abajamcito y Prados de Siberia). Con factor de negociación del 5%, valor residual de terreno ($/m²), fotos de fachada y estadística muestral (Media $1.137.819 /m², CV 3.20%).",
-      deliverables: [
-        "3 Fichas Técnicas individuales en PDF con cálculo de valor residual y factor de negociación",
-        "Archivo KMZ georreferenciado con fotos de fachada incrustadas para Google Earth y QGIS",
-        "Coordenadas GPS de precisión, folio y verificación telefónica de cada oferente",
-        "Cumplimiento total de requisitos metodológicos de la Resolución IGAC 620 de 2008 y 0941 de 2026",
-        "Licencia de uso pericial para incorporar como anexo formal en tus informes periciales"
-      ],
-      samplePreview: {
-        badge: "VISTA PREVIA PROTEGIDA",
-        title: "Oferta 50001-U01 · Villavicencio (Meta)",
-        sector: "Comuna 4 · Calle 36A Sector Abajamcito",
-        unitValue: "🔒 $ 1.096.485 /m² (Muestra Protegida)",
-        type: "Casa urbana de 2 pisos (66 m² terreno)",
-        factor: "Factor de Negociación: 5% investigado in situ",
-        coords: "04°08'22.4\"N 73°35'19.1\"W (Villavicencio, Meta)",
-        photoUrl: "assets/img/muestra_villavo_o1.jpg",
-        pdfUrl: "assets/downloads/Ficha_Comercial_Villavicencio_O1.pdf"
-      },
-      popular: true
-    },
-    {
-      id: "capa-catastral-urbana-villavicencio",
-      audience: "avaluador",
-      category: "ofertas-mercado",
-      name: "Capa Catastral Vectorial Urbana: Villavicencio (Meta) 2026",
-      badge: "142.264 Predios Urbanos",
-      targetAudience: "Avaluadores Urbanos, Topógrafos y Peritos Catastrales",
-      priceDisplay: "Cartografía SIG: $140.000 COP",
-      priceValue: 140000,
-      format: "Archivo KMZ (Formal 115k + Informal 27k) para Google Earth & QGIS",
-      summary: "Cartografía predial vectorial del casco urbano completo de Villavicencio (Meta) con 115.035 predios formales y 27.229 predios informales delimitados con su código predial nacional oficial para verificación de linderos y colindancias.",
-      deliverables: [
-        "142.264 polígonos prediales vectoriales en formato KMZ (Capas Formal e Informal)",
-        "Identificador de Código Predial Nacional (30 dígitos) por predio",
-        "Compatibilidad nativa con Google Earth Pro, QGIS, ArcGIS y Global Mapper",
-        "Visualización instantánea de forma, frente, fondo y colindantes",
-        "Licencia de uso profesional para cartografía pericial"
-      ],
-      popular: false
-    },
-    {
-      id: "capa-catastral-rural-villavicencio",
-      audience: "avaluador",
-      category: "ofertas-mercado",
-      name: "Capa Catastral Vectorial Rural: Villavicencio (Meta) 2026",
-      badge: "34.279 Predios Rurales",
-      targetAudience: "Avaluadores Rurales, Agrónomos e Ingenieros Catastrales",
-      priceDisplay: "Cartografía SIG: $130.000 COP",
-      priceValue: 130000,
-      format: "Archivo KMZ (Formal 26k + Informal 8.2k) para Google Earth & QGIS",
-      summary: "Polígonos catastrales vectoriales de 26.039 predios rurales formales y 8.240 predios rurales informales en la jurisdicción del municipio de Villavicencio (Meta) para inspección técnica pericial, servidumbres y análisis de linderos.",
-      deliverables: [
-        "34.279 polígonos de predios rurales en formato KMZ (Capas Formal e Informal)",
-        "Códigos catastrales oficiales nacionales por predio",
-        "Ideal para verificación de accesos viales, ríos, rondas y vecinos",
-        "Carga rápida en celular mediante Google Earth Mobile para trabajo en campo",
-        "Licencia de uso pericial ilimitada para tus avalúos"
-      ],
-      popular: false
-    },
+
     {
       id: "modelo-cartografico-qgis",
       audience: "avaluador",

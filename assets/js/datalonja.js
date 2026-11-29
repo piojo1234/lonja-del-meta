@@ -1165,28 +1165,67 @@ window.comprarProductoPorId = function(productId) {
 function initDataLonjaCatalog() {
   const container = document.getElementById('datalonja-products-grid');
   const filtersContainer = document.getElementById('datalonja-filters-container');
+  const muniContainer = document.getElementById('datalonja-muni-container');
   const countBadge = document.getElementById('datalonja-count-badge');
   const searchInput = document.getElementById('datalonja-search-input');
-  const muniSelect = document.getElementById('datalonja-muni-select');
 
   LonjaModal.initListeners();
 
   if (!container || !window.LONJA_DATA) return;
 
-  const products = (window.LONJA_DATA.dataLonjaProducts || window.LONJA_DATA.catalogProducts || [])
+  const rawProducts = (window.LONJA_DATA.dataLonjaProducts || window.LONJA_DATA.catalogProducts || [])
     .filter(p => p.audience === 'avaluador');
+
+  // Deduplicate products defensively by id
+  const seenIds = new Set();
+  const products = [];
+  rawProducts.forEach(p => {
+    if (!seenIds.has(p.id)) {
+      seenIds.add(p.id);
+      products.push(p);
+    }
+  });
 
   let currentCategory = 'todos';
   let searchQuery = '';
   let selectedMuni = 'todos';
 
+  const muniConfigs = [
+    { id: 'todos', label: 'Todos los Ámbitos' },
+    { id: 'granada', label: '📍 Granada (5)' },
+    { id: 'villavicencio', label: '📍 Villavicencio (5)' },
+    { id: 'nacional', label: '📐 Herramientas Nacionales (10)' }
+  ];
+
   const filterConfigs = [
-    { id: 'todos', label: '[ Todos los Recursos ]' },
-    { id: 'ofertas-mercado', label: 'Bancos de Ofertas & KMZ (Granada)' },
+    { id: 'todos', label: 'Todas las Especialidades' },
+    { id: 'ofertas-mercado', label: 'Bancos de Ofertas & KMZ' },
     { id: 'plantillas-avaluos', label: 'Plantillas Word & Excel' },
     { id: 'calculadoras-matrices', label: 'Matrices Econométricas' },
-    { id: 'kits-sig', label: 'Modelos SIG & Kits de Campo' }
+    { id: 'kits-sig', label: 'Modelos SIG & Kits' }
   ];
+
+  function renderMuniButtons() {
+    if (!muniContainer) return;
+    muniContainer.innerHTML = '';
+
+    muniConfigs.forEach(m => {
+      const btn = document.createElement('button');
+      const isActive = m.id === selectedMuni;
+      btn.className = isActive
+        ? 'px-3 py-1.5 bg-[#0C2F5A] text-white font-bold rounded-lg shadow-sm text-xs font-mono-tech transition-all border border-[#0C2F5A]'
+        : 'px-3 py-1.5 bg-slate-50 text-slate-700 font-semibold hover:bg-slate-100 rounded-lg text-xs font-mono-tech transition-all border border-slate-200';
+      btn.textContent = m.label;
+
+      btn.addEventListener('click', () => {
+        selectedMuni = m.id;
+        renderMuniButtons();
+        renderProducts();
+      });
+
+      muniContainer.appendChild(btn);
+    });
+  }
 
   function renderFilterButtons() {
     if (!filtersContainer) return;
@@ -1196,8 +1235,8 @@ function initDataLonjaCatalog() {
       const btn = document.createElement('button');
       const isActive = f.id === currentCategory;
       btn.className = isActive
-        ? 'px-4 py-2 border border-[#0C2F5A] bg-[#0C2F5A] text-white font-bold rounded-xl shadow-md text-xs font-mono-tech transition-all'
-        : 'px-4 py-2 border border-slate-200 bg-white text-slate-700 font-semibold hover:bg-slate-50 rounded-xl shadow-sm text-xs font-mono-tech transition-all';
+        ? 'px-3.5 py-1.5 border border-emerald-600 bg-emerald-700 text-white font-bold rounded-xl shadow-md text-xs font-mono-tech transition-all'
+        : 'px-3.5 py-1.5 border border-slate-200 bg-white text-slate-700 font-semibold hover:bg-slate-50 rounded-xl shadow-sm text-xs font-mono-tech transition-all';
       btn.textContent = f.label;
 
       btn.addEventListener('click', () => {
@@ -1219,12 +1258,35 @@ function initDataLonjaCatalog() {
       filtered = filtered.filter(p => p.category === currentCategory);
     }
 
+    if (selectedMuni !== 'todos') {
+      if (selectedMuni === 'granada') {
+        filtered = filtered.filter(p => 
+          p.id.includes('granada') || p.id.includes('50313') ||
+          (p.name && p.name.toLowerCase().includes('granada')) || 
+          (p.summary && p.summary.toLowerCase().includes('granada'))
+        );
+      } else if (selectedMuni === 'villavicencio') {
+        filtered = filtered.filter(p => 
+          p.id.includes('villavicencio') || p.id.includes('50001') ||
+          (p.name && p.name.toLowerCase().includes('villavicencio')) || 
+          (p.summary && p.summary.toLowerCase().includes('villavicencio'))
+        );
+      } else if (selectedMuni === 'nacional') {
+        filtered = filtered.filter(p => 
+          !p.id.includes('granada') && !p.id.includes('villavicencio') && 
+          !p.id.includes('50313') && !p.id.includes('50001') &&
+          !(p.name && (p.name.toLowerCase().includes('granada') || p.name.toLowerCase().includes('villavicencio')))
+        );
+      }
+    }
+
     if (searchQuery) {
       const q = searchQuery.toLowerCase();
       filtered = filtered.filter(p => 
-        p.name.toLowerCase().includes(q) || 
-        p.summary.toLowerCase().includes(q) ||
-        p.badge.toLowerCase().includes(q)
+        (p.name && p.name.toLowerCase().includes(q)) || 
+        (p.summary && p.summary.toLowerCase().includes(q)) ||
+        (p.badge && p.badge.toLowerCase().includes(q)) ||
+        (p.id && p.id.toLowerCase().includes(q))
       );
     }
 
@@ -1329,6 +1391,7 @@ function initDataLonjaCatalog() {
     });
   }
 
+  renderMuniButtons();
   renderFilterButtons();
   renderProducts();
 }
