@@ -1394,18 +1394,18 @@ function initHomogenizationCalculator() {
     if (resultAvg) resultAvg.textContent = formatCOP(mean) + ' /m²';
     if (resultCv) resultCv.textContent = cv.toFixed(2) + ' %';
 
-    if (cv < 10) {
+    if (cv <= 10) {
       if (resultStatus) resultStatus.textContent = 'MUESTRA HOMOGÉNEA (CUMPLE RES. IGAC 620/2008)';
       if (resultStatus) resultStatus.className = 'text-xs font-mono-tech text-emerald-800 font-bold';
       if (cvBadge) {
-        cvBadge.textContent = '● COEFICIENTE DE VARIACIÓN VÁLIDO (CV < 10%)';
+        cvBadge.textContent = '● MUESTRA HOMOGÉNEA (CV ≤ 10%)';
         cvBadge.className = 'px-3 py-1 bg-emerald-100 text-emerald-900 border border-emerald-300 rounded-md font-mono-tech text-xs font-bold';
       }
     } else {
-      if (resultStatus) resultStatus.textContent = 'ALTA DISPERSIÓN (REVISAR FACTORES O DESCARTE)';
+      if (resultStatus) resultStatus.textContent = 'ALTA DISPERSIÓN (REVISAR FACTORES O REEMPLAZAR OFERTA)';
       if (resultStatus) resultStatus.className = 'text-xs font-mono-tech text-rose-700 font-bold';
       if (cvBadge) {
-        cvBadge.textContent = '● REVISAR FACTORES (CV > 10%)';
+        cvBadge.textContent = '▲ ALTA DISPERSIÓN (CV > 10%)';
         cvBadge.className = 'px-3 py-1 bg-rose-100 text-rose-900 border border-rose-300 rounded-md font-mono-tech text-xs font-bold';
       }
     }

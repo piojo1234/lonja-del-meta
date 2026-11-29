@@ -3,13 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DataLonja Pro | Banco de Ofertas KMZ, Capas Catastrales y Herramientas RAA</title>
-  <meta name="description" content="Marketplace de datos periciales para avaluadores y peritos RAA en el Meta y Colombia. Ofertas de mercado depuradas en KMZ, capas catastrales de Granada y matrices de homogeneización.">
-  <meta name="keywords" content="ofertas de mercado granada meta kmz, cartografia catastral granada meta, capas prediales qgis, plantilla avaluo comercial raa, matriz homogeneizacion igac 620">
+  <title>DataLonja PRO | Banco de Ofertas KMZ, Capas Catastrales y Matriz IGAC 620</title>
+  <meta name="description" content="Plataforma de inteligencia territorial para avaluadores RAA, peritos judiciales y topógrafos. Descarga ofertas inmobiliarias georreferenciadas en KMZ, capas catastrales para QGIS y usa el simulador de homogeneización bajo Resolución IGAC 620.">
+  <meta name="keywords" content="ofertas de mercado villavicencio granada meta kmz, cartografia catastral qgis meta, capas prediales shp, matriz homogeneizacion igac 620, coeficiente variacion avaluos raa">
   <meta name="author" content="Lonja de Avalúos del Meta S.A.S.">
+  <link rel="canonical" href="https://lonjadeavaluosdelmeta.com/datalonja.html">
+
+  <!-- Anti-indexing shield for staging environment -->
+  <script>
+    if (window.location.hostname.includes('hostingersite.com')) {
+      var meta = document.createElement('meta');
+      meta.name = 'robots';
+      meta.content = 'noindex, nofollow, noarchive';
+      document.head.appendChild(meta);
+    }
+  </script>
 
   <!-- Favicon & Brand Icons -->
-  <link rel="icon" type="image/png" href="assets/img/logo-symbol.svg">
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo-symbol.svg">
 
   <!-- Tailwind CSS & Lucide Icons -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -25,6 +36,78 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Montserrat:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="assets/css/main.css?v=20261112_02">
+
+  <!-- Schema.org Structured Data (WebPage + FAQPage para GEO & SEO) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://lonjadeavaluosdelmeta.com/datalonja.html",
+        "url": "https://lonjadeavaluosdelmeta.com/datalonja.html",
+        "name": "DataLonja PRO | Banco de Ofertas KMZ, Capas Catastrales y Matriz IGAC 620",
+        "description": "Plataforma de inteligencia territorial para avaluadores RAA, peritos judiciales y topógrafos. Descarga ofertas inmobiliarias georreferenciadas en KMZ, capas catastrales para QGIS y usa el simulador de homogeneización bajo Resolución IGAC 620.",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://lonjadeavaluosdelmeta.com/#website",
+          "name": "Lonja de Avalúos del Meta S.A.S.",
+          "url": "https://lonjadeavaluosdelmeta.com/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Lonja de Avalúos del Meta S.A.S.",
+          "telephone": "+57 312 366 1758",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Ed. Pasadena Plaza, Cra 33 #36-25 Ofi 208",
+            "addressLocality": "Villavicencio",
+            "addressRegion": "Meta",
+            "addressCountry": "CO"
+          }
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://lonjadeavaluosdelmeta.com/datalonja.html#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Qué es DataLonja PRO y quién puede usar la plataforma?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "DataLonja PRO es el banco de inteligencia territorial y datos inmobiliarios de la Lonja de Avalúos del Meta S.A.S. Está dirigido a avaluadores certificados RAA, peritos judiciales, topógrafos, ingenieros catastrales, firmas de consultoría y áreas de riesgo o crédito de entidades financieras."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿En qué formatos se entregan las ofertas y las capas catastrales?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Las fichas individuales se entregan en PDF firmado y archivo KMZ (compatible con Google Earth Pro). Los paquetes de mercado y capas catastrales incluyen KMZ, GeoJSON, Shapefile (.shp) para QGIS/ArcGIS y tablas consolidadas en Excel (.xlsx)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Puedo anexar las fichas de ofertas de DataLonja PRO en un avalúo bancario o peritaje judicial?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí. Cada ficha individual o paquete incluye licencia de uso profesional que autoriza al avaluador a incorporar los soportes gráficos, coordenadas y datos de mercado dentro de sus dictámenes comerciales, contables (NIIF) o judiciales."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Qué significa que el Coeficiente de Variación (CV) sea menor o igual al 10% en el simulador?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Significa que las ofertas comparables seleccionadas tienen una dispersión baja respecto al valor promedio una vez aplicados los factores de ajuste, lo que demuestra consistencia estadística en la muestra de mercado utilizada para determinar el valor del inmueble."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 
   <script>
     tailwind.config = {
@@ -61,11 +144,11 @@
         <span class="px-2 py-0.5 bg-emerald-500 text-slate-950 font-black rounded uppercase text-[10px]">
           HUB PROFESIONAL RAA
         </span>
-        <span>EXCLUSIVO PARA AVALUADORES, PERITOS JUDICIALES Y TOPÓGRAFOS</span>
+        <span>Exclusivo para avaluadores certificados, peritos judiciales, topógrafos y áreas de crédito.</span>
       </div>
       <a href="index.html" class="flex items-center gap-1.5 text-emerald-300 hover:text-white font-bold transition-colors">
         <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
-        <span>¿Eres propietario? Ir al Sitio Institucional de Avalúos</span>
+        <span>¿Buscas solicitar un avalúo para tu propiedad? Ir al portal de propietarios →</span>
       </a>
     </div>
   </div>
@@ -84,7 +167,7 @@
             <span class="font-display font-black text-lg text-slate-900 tracking-tight">DataLonja</span>
             <span class="px-1.5 py-0.5 bg-emerald-700 text-white font-mono-tech text-[9px] font-bold uppercase rounded">PRO</span>
           </div>
-          <p class="font-mono-tech text-[10px] text-slate-500 tracking-wider">BANCO DE DATOS & METODOLOGÍA RAA</p>
+          <p class="font-mono-tech text-[10px] text-slate-500 tracking-wider">Inteligencia Territorial &amp; Metodología RAA</p>
         </div>
       </a>
 
@@ -92,19 +175,23 @@
       <nav class="hidden lg:flex items-center gap-6 font-mono-tech text-xs font-semibold text-slate-600">
         <a href="#geovisor" class="hover:text-[#0C2F5A] transition-colors flex items-center gap-1 text-emerald-800 font-bold">
           <i data-lucide="map" class="w-3.5 h-3.5 text-emerald-600"></i>
-          <span>Geovisor SIG</span>
+          <span>Geovisor Predial</span>
         </a>
         <a href="#catalogo" class="hover:text-[#0C2F5A] transition-colors flex items-center gap-1">
           <i data-lucide="layers" class="w-3.5 h-3.5 text-emerald-600"></i>
-          <span>Bancos & KMZ</span>
+          <span>Catálogo KMZ y Capas</span>
         </a>
         <a href="#matriz" class="hover:text-[#0C2F5A] transition-colors flex items-center gap-1">
           <i data-lucide="calculator" class="w-3.5 h-3.5 text-emerald-600"></i>
-          <span>Laboratorio Econométrico</span>
+          <span>Simulador IGAC 620</span>
         </a>
         <a href="#normativa" class="hover:text-[#0C2F5A] transition-colors flex items-center gap-1">
           <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-600"></i>
-          <span>Marco Legal RAA</span>
+          <span>Marco Normativo</span>
+        </a>
+        <a href="#faq" class="hover:text-[#0C2F5A] transition-colors flex items-center gap-1">
+          <i data-lucide="help-circle" class="w-3.5 h-3.5 text-emerald-600"></i>
+          <span>Preguntas Frecuentes</span>
         </a>
       </nav>
 
@@ -114,11 +201,11 @@
           <i data-lucide="landmark" class="w-3.5 h-3.5 text-slate-500"></i>
           <span>Sitio Propietarios</span>
         </a>
-        <a href="https://wa.me/573123661758?text=Hola%20Lonja%20de%20Avaluos,%20tengo%20una%20consulta%20tecnica%20sobre%20las%20ofertas%20y%20herramientas%20de%20DataLonja." target="_blank" rel="noopener" class="btn-brutalist bg-emerald-600 hover:bg-emerald-700 text-white font-mono-tech text-xs font-bold uppercase tracking-wider py-2.5 px-4 rounded-xl shadow-md flex items-center gap-1.5">
+        <a href="https://wa.me/573123661758?text=Hola%20Lonja,%20solicito%20soporte%20tecnico%20sobre%20DataLonja%20PRO." target="_blank" rel="noopener" class="btn-brutalist bg-emerald-600 hover:bg-emerald-700 text-white font-mono-tech text-xs font-bold uppercase tracking-wider py-2.5 px-4 rounded-xl shadow-md flex items-center gap-1.5">
           <i data-lucide="message-circle" class="w-4 h-4"></i>
-          <span>Soporte Pericial</span>
+          <span>Soporte Técnico por WhatsApp</span>
         </a>
-        <button id="mobile-menu-toggle" class="lg:hidden p-2 text-slate-700 rounded-lg border border-slate-200 hover:bg-slate-50">
+        <button id="mobile-menu-toggle" class="lg:hidden p-2 text-slate-700 rounded-lg border border-slate-200 hover:bg-slate-50" aria-label="Abrir menú de navegación">
           <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
       </div>
@@ -134,14 +221,16 @@
           <div class="flex items-center gap-2">
             <span class="font-display font-black text-lg text-slate-900">DataLonja PRO</span>
           </div>
-          <button id="mobile-menu-close" class="p-2 text-slate-400 hover:text-slate-700">
+          <button id="mobile-menu-close" class="p-2 text-slate-400 hover:text-slate-700" aria-label="Cerrar menú">
             <i data-lucide="x" class="w-5 h-5"></i>
           </button>
         </div>
         <div class="flex flex-col gap-4 font-mono-tech text-sm">
-          <a href="#catalogo" class="text-slate-800 hover:text-[#0C2F5A] font-bold py-2 border-b border-slate-100">01. Bancos de Ofertas & KMZ</a>
-          <a href="#matriz" class="text-slate-800 hover:text-[#0C2F5A] font-bold py-2 border-b border-slate-100">02. Laboratorio Econométrico</a>
-          <a href="#normativa" class="text-slate-800 hover:text-[#0C2F5A] font-bold py-2 border-b border-slate-100">03. Marco Normativo RAA</a>
+          <a href="#geovisor" class="text-slate-800 hover:text-[#0C2F5A] font-bold py-2 border-b border-slate-100">01. Geovisor Predial</a>
+          <a href="#catalogo" class="text-slate-800 hover:text-[#0C2F5A] font-bold py-2 border-b border-slate-100">02. Catálogo KMZ y Capas</a>
+          <a href="#matriz" class="text-slate-800 hover:text-[#0C2F5A] font-bold py-2 border-b border-slate-100">03. Simulador IGAC 620</a>
+          <a href="#normativa" class="text-slate-800 hover:text-[#0C2F5A] font-bold py-2 border-b border-slate-100">04. Marco Normativo</a>
+          <a href="#faq" class="text-slate-800 hover:text-[#0C2F5A] font-bold py-2 border-b border-slate-100">05. Preguntas Frecuentes</a>
           <a href="index.html" class="text-emerald-700 font-bold py-2 flex items-center gap-1.5">
             <i data-lucide="landmark" class="w-4 h-4"></i>
             <span>Ir a Sitio de Propietarios</span>
@@ -149,7 +238,7 @@
         </div>
       </div>
       <div class="pt-6 border-t border-slate-200">
-        <a href="https://wa.me/573123661758?text=Hola%20Lonja,%20requiero%20informacion%20de%20DataLonja." target="_blank" rel="noopener" class="w-full py-3 bg-[#0C2F5A] text-white font-mono-tech text-xs font-bold uppercase rounded-xl flex items-center justify-center gap-2 shadow-md">
+        <a href="https://wa.me/573123661758?text=Hola%20Lonja,%20solicito%20soporte%20tecnico%20sobre%20DataLonja%20PRO." target="_blank" rel="noopener" class="w-full py-3 bg-[#0C2F5A] text-white font-mono-tech text-xs font-bold uppercase rounded-xl flex items-center justify-center gap-2 shadow-md">
           <i data-lucide="message-circle" class="w-4 h-4"></i>
           <span>WhatsApp Soporte</span>
         </a>
@@ -168,20 +257,32 @@
         <div class="max-w-4xl">
           <div class="flex flex-wrap items-center gap-2 mb-4">
             <span class="px-2.5 py-1 bg-[#0C2F5A] text-white font-mono-tech text-xs font-bold uppercase rounded-md tracking-wider">
-              MARKETPLACE DE DATOS PERICIALES & SIG
+              INTELIGENCIA TERRITORIAL &amp; DATOS DE MERCADO
             </span>
             <span class="font-mono-tech text-xs text-emerald-700 font-bold bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200">
-              ● RESOLUCIÓN IGAC 620 DE 2008 & LEY 1673
+              ● RESOLUCIÓN IGAC 620 DE 2008 &amp; LEY 1673
             </span>
           </div>
 
           <h1 class="font-display font-black text-3xl sm:text-5xl lg:text-6xl text-slate-900 leading-tight mb-4 tracking-tight">
-            Inteligencia Territorial, Ofertas en KMZ y Cartografía Catastral
+            Banco de ofertas georreferenciadas, capas catastrales KMZ y herramientas para avaluadores.
           </h1>
 
           <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-3xl mb-8">
-            Ahorra hasta <strong>16 horas de trabajo de campo por avalúo</strong>. Adquiere muestras de mercado reales investigadas, depuradas y georreferenciadas con fotos de fachada, capas catastrales de municipios del Meta y matrices periciales formuladas en Excel.
+            Sustenta tus dictámenes periciales con muestras de mercado verificadas en campo, polígonos prediales listos para Google Earth y QGIS, y matrices estadísticas formuladas conforme a la <strong>Ley 1673 de 2013</strong> y la <strong>Resolución IGAC 620 de 2008</strong>.
           </p>
+
+          <!-- CTAs Principales Hero -->
+          <div class="flex flex-wrap items-center gap-3 mb-8">
+            <a href="#geovisor" class="btn-brutalist px-6 py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-mono-tech text-xs sm:text-sm font-bold uppercase tracking-wider rounded-xl shadow-lg flex items-center gap-2 transition-all">
+              <i data-lucide="map" class="w-4 h-4 text-emerald-200"></i>
+              <span>Explorar Geovisor y Ofertas</span>
+            </a>
+            <a href="#catalogo" class="btn-brutalist px-6 py-3.5 bg-slate-900 hover:bg-[#0C2F5A] text-white font-mono-tech text-xs sm:text-sm font-bold uppercase tracking-wider rounded-xl shadow-md flex items-center gap-2 transition-all">
+              <i data-lucide="layers" class="w-4 h-4 text-emerald-300"></i>
+              <span>Ver Paquetes KMZ y Plantillas</span>
+            </a>
+          </div>
 
           <!-- Municipalities / Territorios Activos Selector Bar -->
           <div class="p-4 bg-slate-50 border border-slate-200 rounded-2xl flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 mb-8 shadow-sm">
@@ -195,32 +296,44 @@
               </div>
             </div>
             <div class="flex items-center gap-2">
-              <span class="px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-mono-tech text-slate-700 font-bold">
+              <span class="px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-mono-tech text-slate-700 font-bold" title="29.508 predios Granada + 176.543 predios Villavicencio">
                 206.051 Predios KMZ
               </span>
-              <span class="px-3 py-1.5 bg-emerald-100 border border-emerald-300 rounded-lg text-xs font-mono-tech text-emerald-900 font-bold">
+              <span class="px-3 py-1.5 bg-emerald-100 border border-emerald-300 rounded-lg text-xs font-mono-tech text-emerald-900 font-bold" title="6 Granada Urbanas + 2 Granada Rurales + 3 Villavicencio Comuna 4">
                 11 Ofertas Depuradas
               </span>
             </div>
           </div>
 
-          <!-- Quick Metrics Bar -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono-tech text-xs">
-            <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl">
-              <span class="text-slate-400 block text-[10px] uppercase">Formato SIG:</span>
-              <span class="font-bold text-slate-800">Google Earth & QGIS</span>
+          <!-- 4 Pilares Rápidos de Utilidad Práctica -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 font-mono-tech text-xs">
+            <div class="p-3.5 bg-slate-50 border border-slate-200 rounded-xl">
+              <div class="flex items-center gap-1.5 text-[#0C2F5A] font-bold mb-1">
+                <i data-lucide="compass" class="w-3.5 h-3.5 text-emerald-600 shrink-0"></i>
+                <span class="text-[11px] uppercase tracking-wide">Compatibilidad SIG</span>
+              </div>
+              <p class="text-slate-600 text-[11px] leading-snug">Archivos en formato KMZ, GeoJSON y Shapefile listos para QGIS o ArcGIS.</p>
             </div>
-            <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl">
-              <span class="text-slate-400 block text-[10px] uppercase">Depuración:</span>
-              <span class="font-bold text-slate-800">Valor residual m²</span>
+            <div class="p-3.5 bg-slate-50 border border-slate-200 rounded-xl">
+              <div class="flex items-center gap-1.5 text-[#0C2F5A] font-bold mb-1">
+                <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-600 shrink-0"></i>
+                <span class="text-[11px] uppercase tracking-wide">Muestras Verificadas</span>
+              </div>
+              <p class="text-slate-600 text-[11px] leading-snug">Ofertas reales con área de terreno, construida, foto de fachada y contacto directo.</p>
             </div>
-            <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl">
-              <span class="text-slate-400 block text-[10px] uppercase">Entrega:</span>
-              <span class="font-bold text-emerald-700">Inmediata (.ZIP)</span>
+            <div class="p-3.5 bg-slate-50 border border-slate-200 rounded-xl">
+              <div class="flex items-center gap-1.5 text-[#0C2F5A] font-bold mb-1">
+                <i data-lucide="bar-chart-3" class="w-3.5 h-3.5 text-emerald-600 shrink-0"></i>
+                <span class="text-[11px] uppercase tracking-wide">Rigor Econométrico</span>
+              </div>
+              <p class="text-slate-600 text-[11px] leading-snug">Depuración de valores unitarios $/m² y cálculo automático de dispersión muestral.</p>
             </div>
-            <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl">
-              <span class="text-slate-400 block text-[10px] uppercase">Licencia:</span>
-              <span class="font-bold text-slate-800">Uso Pericial Ley 1673</span>
+            <div class="p-3.5 bg-slate-50 border border-slate-200 rounded-xl">
+              <div class="flex items-center gap-1.5 text-[#0C2F5A] font-bold mb-1">
+                <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-600 shrink-0"></i>
+                <span class="text-[11px] uppercase tracking-wide">Respaldo Normativo</span>
+              </div>
+              <p class="text-slate-600 text-[11px] leading-snug">Soportes válidos para informes bancarios, notariales, judiciales y bajo NIIF / IFRS 13.</p>
             </div>
           </div>
 
@@ -239,15 +352,18 @@
           <div>
             <div class="flex items-center gap-2 mb-2">
               <span class="px-2.5 py-0.5 bg-emerald-500 text-slate-950 font-mono-tech text-xs font-black uppercase rounded tracking-wider">
-                GEOVISOR SIG PERICIAL EN VIVO
+                CARTOGRAFÍA PREDIAL INTERACTIVA · META Y ORINOQUÍA
               </span>
               <span class="font-mono-tech text-xs text-slate-400">
                 ● SATÉLITE DE ALTA RESOLUCIÓN + CATASTRO + OFERTAS KMZ
               </span>
             </div>
             <h2 id="geovisor-muni-title" class="font-display font-black text-2xl sm:text-4xl text-white">
-              Visor Catastral y Puntos de Mercado: Granada &amp; Villavicencio (Meta)
+              Geovisor Catastral y Puntos de Mercado Verificados
             </h2>
+            <p class="text-sm text-slate-300 mt-1 max-w-2xl">
+              Ubica predios por código catastral, activa capas prediales por sector y consulta ofertas comparables georreferenciadas en Villavicencio y Granada (Meta).
+            </p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <div id="geovisor-count-pill" class="flex items-center gap-1.5 font-mono-tech text-xs text-emerald-300 bg-emerald-950/60 border border-emerald-500/40 px-3 py-1.5 rounded-lg shadow-sm">
@@ -267,36 +383,41 @@
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 mb-4 pb-3.5 border-b border-slate-800/80">
             <div class="flex items-center gap-2">
               <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-              <span class="text-slate-300 font-mono-tech text-xs font-bold uppercase tracking-wider">Municipio Activo:</span>
+              <span class="text-slate-300 font-mono-tech text-xs font-bold uppercase tracking-wider">Selector de Municipio Activo:</span>
               <span class="text-slate-500 text-xs hidden md:inline">• Jurisdicción Catastral IGAC</span>
             </div>
             
             <!-- Segmented Control de Municipios -->
             <div class="grid grid-cols-3 sm:flex items-center gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800 shadow-inner">
-              <button type="button" id="btn-muni-granada" onclick="window.seleccionarMunicipio('granada')" class="px-3.5 py-2 rounded-lg text-xs font-mono-tech font-bold transition-all flex items-center justify-center gap-1.5 bg-emerald-600 text-white shadow-lg border border-emerald-400 ring-2 ring-emerald-500/50 min-h-[42px] sm:min-h-0">
-                <span>📍 Granada</span>
-                <span class="text-[10px] text-emerald-200 font-normal hidden lg:inline">(50313)</span>
-              </button>
               <button type="button" id="btn-muni-villavo" onclick="window.seleccionarMunicipio('villavicencio')" class="px-3.5 py-2 rounded-lg text-xs font-mono-tech font-bold transition-all flex items-center justify-center gap-1.5 bg-slate-900 text-slate-400 hover:text-white hover:bg-slate-800 border border-slate-800 min-h-[42px] sm:min-h-0">
                 <span>📍 Villavicencio</span>
                 <span class="text-[10px] text-emerald-400 font-normal hidden lg:inline">(50001)</span>
               </button>
+              <button type="button" id="btn-muni-granada" onclick="window.seleccionarMunicipio('granada')" class="px-3.5 py-2 rounded-lg text-xs font-mono-tech font-bold transition-all flex items-center justify-center gap-1.5 bg-emerald-600 text-white shadow-lg border border-emerald-400 ring-2 ring-emerald-500/50 min-h-[42px] sm:min-h-0">
+                <span>📍 Granada</span>
+                <span class="text-[10px] text-emerald-200 font-normal hidden lg:inline">(50313)</span>
+              </button>
               <button type="button" id="btn-muni-todos" onclick="window.seleccionarMunicipio('todos')" class="px-3 py-2 rounded-lg text-xs font-mono-tech font-bold transition-all flex items-center justify-center gap-1.5 bg-slate-900 text-slate-400 hover:text-white hover:bg-slate-800 border border-slate-800 min-h-[42px] sm:min-h-0">
-                <span>🗺️ Ambos</span>
+                <span>🗺️ Vista Dptal. Meta</span>
               </button>
             </div>
           </div>
 
           <!-- 2. Buscador por Código Predial Nacional (NUPRE 30 dígitos) -->
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-            <div class="relative flex-1">
-              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-3.5"></i>
-              <input type="text" id="geovisor-codigo-input" placeholder="Ingresa código predial nacional NUPRE (ej: Granada 50313..., Villavicencio 50001...)" class="w-full text-sm sm:text-xs font-mono-tech p-3 pl-9 bg-slate-950 text-white border border-slate-700 rounded-xl focus:outline-none focus:border-emerald-400 transition-colors shadow-inner" />
+          <div>
+            <label for="geovisor-codigo-input" class="block text-[11px] font-mono-tech text-slate-400 mb-1.5">
+              <span class="text-emerald-400 font-bold">Buscador por Código Predial (NUPRE):</span> Escribe los 30 dígitos del código predial nacional (o los últimos dígitos del sector) para centrar el mapa directamente sobre el polígono del inmueble.
+            </label>
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+              <div class="relative flex-1">
+                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-3.5"></i>
+                <input type="text" id="geovisor-codigo-input" placeholder="Ingresa código predial nacional NUPRE (ej: Granada 50313..., Villavicencio 50001...)" class="w-full text-sm sm:text-xs font-mono-tech p-3 pl-9 bg-slate-950 text-white border border-slate-700 rounded-xl focus:outline-none focus:border-emerald-400 transition-colors shadow-inner" />
+              </div>
+              <button id="btn-geovisor-buscar" class="px-5 py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-mono-tech text-xs font-bold uppercase rounded-xl flex items-center justify-center gap-2 transition-all shrink-0 shadow-md min-h-[44px]">
+                <i data-lucide="scan" class="w-4 h-4"></i>
+                <span>Localizar Predio</span>
+              </button>
             </div>
-            <button id="btn-geovisor-buscar" class="px-5 py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-mono-tech text-xs font-bold uppercase rounded-xl flex items-center justify-center gap-2 transition-all shrink-0 shadow-md min-h-[44px]">
-              <i data-lucide="scan" class="w-4 h-4"></i>
-              <span>Localizar Predio</span>
-            </button>
           </div>
         </div>
 
@@ -320,7 +441,7 @@
 
             <!-- Activar Capas Catastrales en el Mapa & Desbloqueo Comercial KMZ -->
             <div class="flex flex-wrap items-center gap-2 pt-2 lg:pt-0 border-t lg:border-t-0 border-slate-800">
-              <span class="text-slate-400 text-[11px] font-bold uppercase">Capas Catastrales:</span>
+              <span class="text-slate-400 text-[11px] font-bold uppercase">Control de Capas (bajo demanda):</span>
               
               <!-- Capas Granada -->
               <div id="capas-granada-group" class="inline-flex flex-wrap items-center gap-2">
@@ -392,6 +513,12 @@
             </div>
           </div>
 
+          <!-- Nota de rendimiento pericial -->
+          <div class="text-[11px] font-mono-tech text-slate-400 mb-3 flex items-center gap-2">
+            <i data-lucide="info" class="w-3.5 h-3.5 text-emerald-400 shrink-0"></i>
+            <span><strong>Nota de rendimiento:</strong> Activa solo el sector que estés peritando para mantener una navegación fluida.</span>
+          </div>
+
         <!-- The Map Container -->
         <div class="relative rounded-2xl overflow-hidden border-2 border-slate-800 shadow-2xl bg-slate-950 mb-5">
           <!-- Notification Floating Banner -->
@@ -406,27 +533,23 @@
           <div id="geovisor-map" style="height: 520px; width: 100%;" class="z-10"></div>
           
           <!-- Floating Legend / Controls Overlay -->
-          <div class="absolute bottom-4 left-4 z-20 bg-slate-950/90 backdrop-blur-md p-3.5 rounded-xl border border-slate-700 font-mono-tech text-xs text-white max-w-xs shadow-xl hidden sm:block">
-            <span class="text-[10px] text-slate-400 uppercase font-bold block mb-1.5">Convenciones Periciales:</span>
+          <div class="absolute bottom-4 left-4 z-20 bg-slate-950/90 backdrop-blur-md p-3.5 rounded-xl border border-slate-700 font-mono-tech text-xs text-white max-w-sm shadow-xl hidden sm:block">
+            <span class="text-[10px] text-slate-400 uppercase font-bold block mb-1.5">Convenciones del Mapa de Ofertas:</span>
             <div class="space-y-1.5 text-[11px]" id="geovisor-legend-items">
               <div class="flex items-center gap-2">
                 <span class="w-3 h-3 rounded-full bg-blue-600 border border-white"></span>
-                <span>🔵 Suelo Urbano: Granada &amp; Villavicencio</span>
+                <span>🔵 <strong>Marcador Azul:</strong> Ofertas urbanas (casas, aptos, lotes, locales)</span>
               </div>
               <div class="flex items-center gap-2">
                 <span class="w-3 h-3 rounded-full bg-emerald-500 border border-white"></span>
-                <span>🟢 Suelo Rural: Granada (50313-R01, R02)</span>
+                <span>🟢 <strong>Marcador Verde:</strong> Ofertas rurales (fincas y parcelas)</span>
               </div>
-              <div class="flex items-center gap-2 text-amber-300">
-                <span class="text-[10px]">🔒</span>
-                <span>Ficha $7k · Pack Trío $18k · Master $35k</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <span class="w-3 h-3 rounded bg-amber-500/40 border border-amber-400"></span>
-                <span>🟠 Predio en Consulta (NUPRE 30d)</span>
+              <div class="text-[10px] text-slate-300 pt-1 border-t border-slate-800 space-y-0.5">
+                <p><span class="text-emerald-400">✓ Datos visibles gratis:</span> Sector, uso, área, frente/fondo, servicios, $/m² est.</p>
+                <p><span class="text-amber-300">🔒 Datos protegidos ($7.000 COP):</span> Foto fachada sin censura, tel. directo oferente, KMZ y PDF firmado.</p>
               </div>
               <div class="flex items-center gap-2 text-slate-400 text-[10px] pt-1 border-t border-slate-800">
-                <span>Capa: Esri Satélite HD + Catastro IGAC 2026</span>
+                <span>Capa: Esri Satélite HD + Catastro Oficial IGAC</span>
               </div>
             </div>
           </div>
@@ -467,18 +590,88 @@
           <div>
             <div class="flex items-center gap-2 mb-2">
               <span class="px-2.5 py-0.5 bg-[#0C2F5A] text-white font-mono-tech text-xs font-bold uppercase rounded">
-                CATÁLOGO DE PRODUCTOS PERICIALES
+                RECURSOS DESCARGABLES POR ETAPA DEL AVALÚO
               </span>
               <span class="font-mono-tech text-xs text-slate-500 font-semibold">● TARIFAS REGULADAS LONJA DEL META</span>
             </div>
             <h2 class="font-display font-black text-3xl sm:text-4xl text-slate-900">
-              Herramientas, Datos de Mercado & Modelos SIG
+              Banco de Ofertas KMZ, Capas Catastrales y Plantillas RAA
             </h2>
+            <p class="text-sm text-slate-600 mt-1 max-w-2xl">
+              Elige desde una ficha puntual para completar tu muestra hasta paquetes territoriales completos con cartografía y matrices formuladas.
+            </p>
           </div>
           <div class="flex items-center gap-3">
             <span id="datalonja-count-badge" class="font-mono-tech text-xs font-bold text-emerald-800 bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-200">
               14 Recursos Disponibles
             </span>
+          </div>
+        </div>
+
+        <!-- Tabla Editorial: Organización por Nivel de Necesidad -->
+        <div class="mb-12 bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+          <div class="p-4 sm:p-5 bg-slate-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex items-center gap-2 font-mono-tech text-xs">
+              <span class="px-2 py-0.5 bg-emerald-500 text-slate-950 font-bold rounded uppercase text-[10px]">GUÍA TÉCNICA</span>
+              <span class="font-bold text-slate-200">Organización por Nivel de Necesidad Pericial</span>
+            </div>
+            <span class="text-[11px] font-mono-tech text-slate-400">Entrega inmediata · Factura electrónica Lonja del Meta</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs font-mono-tech">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase text-[10px] tracking-wider">
+                  <th class="py-3 px-4 font-bold">Nivel de Uso</th>
+                  <th class="py-3 px-4 font-bold">Producto</th>
+                  <th class="py-3 px-4 font-bold">Qué Incluye Exactamente</th>
+                  <th class="py-3 px-4 font-bold">Formatos</th>
+                  <th class="py-3 px-4 font-bold text-right">Inversión</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr class="hover:bg-slate-50/80 transition-colors">
+                  <td class="py-3.5 px-4 font-bold text-[#0C2F5A]">1. Muestra Puntual</td>
+                  <td class="py-3.5 px-4 font-bold text-slate-900">Ficha Comercial Individual</td>
+                  <td class="py-3.5 px-4 text-slate-600 font-sans">1 oferta verificada con foto de fachada, contacto directo del oferente, ubicación exacta y soporte de mercado.</td>
+                  <td class="py-3.5 px-4 text-slate-700 font-bold">PDF firmado + KMZ</td>
+                  <td class="py-3.5 px-4 text-right font-black text-emerald-700 text-sm">$7.000 COP</td>
+                </tr>
+                <tr class="hover:bg-slate-50/80 transition-colors">
+                  <td class="py-3.5 px-4 font-bold text-[#0C2F5A]">2. Estudio por Zona</td>
+                  <td class="py-3.5 px-4 font-bold text-slate-900">Pack de Ofertas de Mercado 2026</td>
+                  <td class="py-3.5 px-4 text-slate-600 font-sans">Conjunto de ofertas depuradas por municipio (Villavicencio o Granada) clasificadas por uso y sector.</td>
+                  <td class="py-3.5 px-4 text-slate-700 font-bold">KMZ + GeoJSON + Excel</td>
+                  <td class="py-3.5 px-4 text-right font-black text-emerald-700 text-sm">$85.000 – $95.000 COP</td>
+                </tr>
+                <tr class="hover:bg-slate-50/80 transition-colors">
+                  <td class="py-3.5 px-4 font-bold text-[#0C2F5A]">3. Cartografía SIG</td>
+                  <td class="py-3.5 px-4 font-bold text-slate-900">Capa Catastral Urbana o Rural</td>
+                  <td class="py-3.5 px-4 text-slate-600 font-sans">Polígonos prediales georreferenciados con atributos catastrales listos para cruzar en sistemas de información geográfica.</td>
+                  <td class="py-3.5 px-4 text-slate-700 font-bold">KMZ + GeoJSON (QGIS)</td>
+                  <td class="py-3.5 px-4 text-right font-black text-emerald-700 text-sm">$120.000 – $140.000 COP</td>
+                </tr>
+                <tr class="hover:bg-slate-50/80 transition-colors">
+                  <td class="py-3.5 px-4 font-bold text-[#0C2F5A]">4. Metodología</td>
+                  <td class="py-3.5 px-4 font-bold text-slate-900">Plantillas y Matriz Econométrica</td>
+                  <td class="py-3.5 px-4 text-slate-600 font-sans">Modelo de informe pericial RAA y libro en Excel formulado con homogeneización bajo Resolución IGAC 620.</td>
+                  <td class="py-3.5 px-4 text-slate-700 font-bold">Word (.docx) + Excel (.xlsx)</td>
+                  <td class="py-3.5 px-4 text-right font-black text-emerald-700 text-sm">$160.000 – $240.000 COP</td>
+                </tr>
+                <tr class="hover:bg-slate-50/80 transition-colors">
+                  <td class="py-3.5 px-4 font-bold text-[#0C2F5A]">5. Integral</td>
+                  <td class="py-3.5 px-4 font-bold text-slate-900">Combo Master Territorial</td>
+                  <td class="py-3.5 px-4 text-slate-600 font-sans">Capas catastrales urbana y rural + banco de ofertas completo + guía de homologación del municipio.</td>
+                  <td class="py-3.5 px-4 text-slate-700 font-bold">ZIP completo (SIG + Office)</td>
+                  <td class="py-3.5 px-4 text-right font-black text-emerald-700 text-sm">$240.000 – $290.000 COP</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="p-3.5 bg-slate-50 border-t border-slate-200 text-[11px] font-mono-tech text-slate-500 flex items-center gap-2">
+            <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+            <span><strong>Nota de entrega:</strong> Todos los paquetes incluyen factura electrónica de la Lonja de Avalúos del Meta S.A.S. y licencia de uso profesional para anexar soportes en dictámenes bancarios, notariales y judiciales.</span>
           </div>
         </div>
 
@@ -504,34 +697,46 @@
         <div class="max-w-3xl mb-10">
           <div class="flex items-center gap-2 mb-2">
             <span class="px-2.5 py-0.5 bg-emerald-700 text-white font-mono-tech text-xs font-bold uppercase rounded">
-              LABORATORIO ECONOMÉTRICO EN VIVO
+              LABORATORIO ECONOMÉTRICO EN VIVO · RESOLUCIÓN IGAC 620 / 2008
             </span>
-            <span class="font-mono-tech text-xs text-slate-500">● PEARSON CV & FACTORES IGAC</span>
+            <span class="font-mono-tech text-xs text-slate-500">● PEARSON CV &amp; FACTORES IGAC</span>
           </div>
           <h2 class="font-display font-black text-3xl sm:text-4xl text-slate-900 mb-3">
-            Simulador de Matriz de Homogeneización Estadística
+            Calculadora de Homogeneización de Ofertas Comparables
           </h2>
-          <p class="text-sm text-slate-600 leading-relaxed">
-            Ajusta los factores de negociación de las muestras de Granada (Meta) en tiempo real para observar el recálculo automático de la media aritmética, varianza y el <strong>Coeficiente de Variación de Pearson</strong> conforme a la Resolución IGAC 620 de 2008 (límite máximo permitido: 10%).
+          <p class="text-sm text-slate-600 leading-relaxed mb-4">
+            En valuación inmobiliaria, los precios publicados en avisos suelen incluir un margen de negociación o corresponder a predios con características distintas al inmueble que estás evaluando. Esta herramienta aplica factores de ajuste a cada oferta comparable para obtener un valor unitario homogéneo y comprobar si la muestra cumple el criterio de dispersión estadística.
           </p>
+
+          <!-- Guía Didáctica de los Factores de Ajuste Editables (2 Bloques Claros) -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 p-4 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono-tech text-slate-600">
+            <div class="p-3 bg-white rounded-lg border border-slate-200">
+              <span class="text-[10px] uppercase font-bold text-[#0C2F5A] block mb-1">Bloque 1 — Ajuste Comercial:</span>
+              <p><strong class="text-slate-800">Factor de Negociación (Fₙ):</strong> Descuento estimado entre el precio pedido y el cierre real (por ejemplo, 0.90 equivale a un 10% de margen de negociación).</p>
+            </div>
+            <div class="p-3 bg-white rounded-lg border border-slate-200">
+              <span class="text-[10px] uppercase font-bold text-[#0C2F5A] block mb-1">Bloque 2 — Ajuste Físico y Entorno:</span>
+              <p><strong class="text-slate-800">Ubicación (F_z):</strong> Diferencia de sector. <strong class="text-slate-800">Forma/Frente (F_f):</strong> Relación frente/fondo. <strong class="text-slate-800">Topografía (F_t):</strong> Pendiente. <strong class="text-slate-800">Servicios (F_s):</strong> Vías y redes.</p>
+            </div>
+          </div>
         </div>
 
         <div id="homogenization-tool" class="bg-slate-50 border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
           
           <div class="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-200">
             <div>
-              <span class="text-xs font-mono-tech text-slate-500 uppercase font-bold block mb-1">CÁLCULO ECONOMÉTRICO OFICIAL:</span>
+              <span class="text-xs font-mono-tech text-slate-500 uppercase font-bold block mb-1">LECTURA DE RESULTADOS Y SEMÁFORO DE VALIDEZ:</span>
               <span id="matrix-cv-badge" class="px-3 py-1 bg-emerald-100 text-emerald-900 border border-emerald-300 rounded-md font-mono-tech text-xs font-bold">
-                ● COEFICIENTE DE VARIACIÓN VÁLIDO (CV < 10%)
+                ● MUESTRA HOMOGÉNEA (CV ≤ 10%)
               </span>
             </div>
             <div class="flex items-center gap-6">
               <div>
-                <span class="text-[10px] font-mono-tech text-slate-400 uppercase font-bold block">Media Homogeneizada:</span>
+                <span class="text-[10px] font-mono-tech text-slate-400 uppercase font-bold block">Media Homogeneizada (X̄):</span>
                 <span id="matrix-result-avg" class="font-display font-black text-xl text-slate-900">$ 985.420 /m²</span>
               </div>
               <div>
-                <span class="text-[10px] font-mono-tech text-slate-400 uppercase font-bold block">Coeficiente CV:</span>
+                <span class="text-[10px] font-mono-tech text-slate-400 uppercase font-bold block">Coeficiente de Variación (CV):</span>
                 <span id="matrix-result-cv" class="font-mono-tech font-extrabold text-xl text-emerald-700">7.82 %</span>
               </div>
             </div>
@@ -546,7 +751,7 @@
                   <th class="py-2.5 px-3 text-right">Precio Pedido</th>
                   <th class="py-2.5 px-3 text-right">Área Terreno</th>
                   <th class="py-2.5 px-3 text-right">Valor Unitario</th>
-                  <th class="py-2.5 px-3 text-center">Factor Neg.</th>
+                  <th class="py-2.5 px-3 text-center">Factor Neg. (Fₙ)</th>
                   <th class="py-2.5 px-3 text-right">Valor Depurado</th>
                 </tr>
               </thead>
@@ -562,7 +767,7 @@
                 MUESTRA HOMOGÉNEA (CUMPLE RES. IGAC 620/2008)
               </span>
               <p class="text-[11px] text-slate-500 mt-0.5">
-                Esta lógica viene pre-programada en nuestra plantilla pericial oficial de Excel.
+                <strong>Criterio oficial:</strong> CV ≤ 10% indica comparables consistentes entre sí para sustentar el dictamen; si CV > 10%, revisa factores o sustituye la oferta atípica.
               </p>
             </div>
             <a href="https://wa.me/573123661758?text=Hola%20Lonja,%20deseo%20adquirir%20la%20Matriz%20Pro%20de%20Homogeneizacion%20de%20Mercado%20en%20Excel." target="_blank" rel="noopener" class="btn-brutalist bg-[#0C2F5A] hover:bg-[#1E3A8A] text-white text-xs font-mono-tech font-bold uppercase py-2.5 px-4 rounded-xl shadow-md flex items-center gap-2">
@@ -583,11 +788,11 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl mb-8">
           <span class="px-2.5 py-0.5 bg-[#0C2F5A] text-white font-mono-tech text-xs font-bold uppercase rounded">
-            MARCO JURÍDICO & TÉCNICO VIGENTE
+            RIGOR TÉCNICO Y SEGURIDAD JURÍDICA
           </span>
-          <h3 class="font-display font-black text-2xl sm:text-3xl text-slate-900 mt-2">
-            Fundamentación Legal de las Ofertas y Cartografía
-          </h3>
+          <h2 class="font-display font-black text-2xl sm:text-3xl text-slate-900 mt-2">
+            Respaldo normativo para informes bancarios, notariales y judiciales
+          </h2>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -595,9 +800,9 @@
             <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center font-mono-tech font-bold text-xs mb-3">
               01
             </div>
-            <h4 class="font-display font-bold text-slate-900 text-sm mb-1.5">Ley 1673 de 2013</h4>
+            <h4 class="font-display font-bold text-slate-900 text-sm mb-1.5">Ejercicio Profesional (Ley 1673 de 2013 y Decreto 556 de 2014)</h4>
             <p class="text-xs text-slate-600 leading-relaxed">
-              Régimen del Avaluador en Colombia. Autorregulación pericial y responsabilidad civil profesional en la tasación de bienes inmuebles urbanos y rurales.
+              Herramientas diseñadas para peritos inscritos en el Registro Abierto de Avaluadores (RAA) en las categorías correspondientes, facilitando la trazabilidad documental exigida por entidades financieras y jueces bajo el Artículo 226 del Código General del Proceso.
             </p>
           </div>
 
@@ -605,9 +810,9 @@
             <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center font-mono-tech font-bold text-xs mb-3">
               02
             </div>
-            <h4 class="font-display font-bold text-slate-900 text-sm mb-1.5">Resolución IGAC 620 de 2008</h4>
+            <h4 class="font-display font-bold text-slate-900 text-sm mb-1.5">Metodología Valuatoria (Resolución IGAC 620 de 2008)</h4>
             <p class="text-xs text-slate-600 leading-relaxed">
-              Metodologías periciales oficiales de avalúos. Obligatoriedad de sustentar el método de comparación con muestras reales depuradas y coeficiente de dispersión controlado.
+              Las matrices de comparación de mercado y depuración de ofertas siguen los procedimientos técnicos establecidos por el Instituto Geográfico Agustín Codazzi para el método de comparación o de mercado.
             </p>
           </div>
 
@@ -615,9 +820,74 @@
             <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center font-mono-tech font-bold text-xs mb-3">
               03
             </div>
-            <h4 class="font-display font-bold text-slate-900 text-sm mb-1.5">Licencia de Uso Profesional</h4>
+            <h4 class="font-display font-bold text-slate-900 text-sm mb-1.5">Alcance y Responsabilidad Técnica</h4>
             <p class="text-xs text-slate-600 leading-relaxed">
-              Los archivos KMZ y fichas PDF se licencian para su inclusión como soporte documental en tus informes y dictámenes periciales ante clientes, bancos y juzgados.
+              Las ofertas publicadas en DataLonja PRO corresponden a investigación de mercado georreferenciada. El avaluador suscriptor conserva la autonomía y responsabilidad técnica de verificar en campo las condiciones físicas, jurídicas y urbanísticas (POT) del predio objeto de avalúo.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PREGUNTAS FRECUENTES TÉCNICAS (GEO & SEO)
+         ====================================================================== -->
+    <section id="faq" class="py-16 md:py-20 bg-white border-b border-slate-200">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-10">
+          <span class="px-2.5 py-0.5 bg-[#0C2F5A] text-white font-mono-tech text-xs font-bold uppercase rounded">
+            RESOLUCIÓN DE DUDAS TÉCNICAS &amp; METODOLÓGICAS · GEO &amp; SEO
+          </span>
+          <h2 class="font-display font-black text-2xl sm:text-4xl text-slate-900 mt-2">
+            Preguntas frecuentes sobre DataLonja PRO
+          </h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Respuestas directas sobre formatos de entrega, licencias de uso pericial y cumplimiento metodológico.
+          </p>
+        </div>
+
+        <div class="space-y-4">
+          <!-- FAQ 1 -->
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 shadow-sm hover:border-emerald-500/50 transition-colors">
+            <h3 class="font-display font-bold text-slate-900 text-base sm:text-lg mb-2 flex items-start gap-2">
+              <span class="text-emerald-600 font-mono-tech font-bold shrink-0">01.</span>
+              <span>¿Qué es DataLonja PRO y quién puede usar la plataforma?</span>
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed pl-6">
+              DataLonja PRO es el banco de inteligencia territorial y datos inmobiliarios de la <strong>Lonja de Avalúos del Meta S.A.S.</strong> Está dirigido a avaluadores certificados RAA, peritos judiciales, topógrafos, ingenieros catastrales, firmas de consultoría y áreas de riesgo o crédito de entidades financieras.
+            </p>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 shadow-sm hover:border-emerald-500/50 transition-colors">
+            <h3 class="font-display font-bold text-slate-900 text-base sm:text-lg mb-2 flex items-start gap-2">
+              <span class="text-emerald-600 font-mono-tech font-bold shrink-0">02.</span>
+              <span>¿En qué formatos se entregan las ofertas y las capas catastrales?</span>
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed pl-6">
+              Las fichas individuales se entregan en <strong>PDF firmado y archivo KMZ</strong> (compatible con Google Earth Pro). Los paquetes de mercado y capas catastrales incluyen <strong>KMZ, GeoJSON, Shapefile (.shp) para QGIS/ArcGIS</strong> y tablas consolidadas en Excel (.xlsx).
+            </p>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 shadow-sm hover:border-emerald-500/50 transition-colors">
+            <h3 class="font-display font-bold text-slate-900 text-base sm:text-lg mb-2 flex items-start gap-2">
+              <span class="text-emerald-600 font-mono-tech font-bold shrink-0">03.</span>
+              <span>¿Puedo anexar las fichas de ofertas de DataLonja PRO en un avalúo bancario o peritaje judicial?</span>
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed pl-6">
+              <strong>Sí.</strong> Cada ficha individual o paquete incluye licencia de uso profesional que autoriza al avaluador a incorporar los soportes gráficos, coordenadas y datos de mercado dentro de sus dictámenes comerciales, contables (NIIF) o judiciales.
+            </p>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 shadow-sm hover:border-emerald-500/50 transition-colors">
+            <h3 class="font-display font-bold text-slate-900 text-base sm:text-lg mb-2 flex items-start gap-2">
+              <span class="text-emerald-600 font-mono-tech font-bold shrink-0">04.</span>
+              <span>¿Qué significa que el Coeficiente de Variación (CV) sea menor o igual al 10% en el simulador?</span>
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed pl-6">
+              Significa que las ofertas comparables seleccionadas tienen una <strong>dispersión baja respecto al valor promedio</strong> una vez aplicados los factores de ajuste, lo que demuestra consistencia estadística en la muestra de mercado utilizada para determinar el valor del inmueble conforme a la <strong>Resolución IGAC 620 de 2008</strong>.
             </p>
           </div>
         </div>
@@ -646,15 +916,19 @@
   <footer class="bg-slate-950 text-white py-12 border-t border-slate-800 font-mono-tech text-xs">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
       <div>
-        <span class="font-display font-black text-base tracking-tight text-white block">LONJA DE AVALÚOS DEL META S.A.S.</span>
-        <span class="text-slate-400 text-[11px]">NIT: 901.482.391-4 • Registro RAA: AVAL-META-2026-CO • Ley 1673 de 2013</span>
+        <span class="font-display font-black text-base tracking-tight text-white block">DataLonja PRO · Una plataforma de LONJA DE AVALÚOS DEL META S.A.S.</span>
+        <span class="text-slate-400 text-[11px]">NIT 901.482.391-4 · Registro RAA AVAL-META-2026-CO · Villavicencio, Meta, Colombia.</span>
       </div>
-      <div class="flex items-center gap-4">
+      <div class="flex flex-wrap items-center gap-4 text-xs">
+        <a href="#geovisor" class="text-slate-300 hover:text-white transition-colors">Geovisor Predial</a>
+        <a href="#catalogo" class="text-slate-300 hover:text-white transition-colors">Catálogo KMZ</a>
+        <a href="#matriz" class="text-slate-300 hover:text-white transition-colors">Simulador IGAC 620</a>
         <a href="index.html" class="text-emerald-400 hover:text-white font-bold transition-colors">
-          Ir a Sitio de Propietarios →
+          Portal Propietarios →
         </a>
-        <a href="https://wa.me/573123661758" target="_blank" rel="noopener" class="text-slate-300 hover:text-white transition-colors">
-          WhatsApp: +57 312 366 1758
+        <a href="https://wa.me/573123661758?text=Hola%20Lonja,%20solicito%20soporte%20tecnico%20sobre%20DataLonja%20PRO." target="_blank" rel="noopener" class="text-emerald-300 hover:text-white transition-colors flex items-center gap-1 font-bold">
+          <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+          <span>WhatsApp Soporte: +57 312 366 1758</span>
         </a>
       </div>
     </div>
