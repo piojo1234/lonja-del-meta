@@ -1982,8 +1982,16 @@ function initGeovisorPericial() {
       if (title) title.innerHTML = 'Visor Catastral y Puntos de Mercado: Villavicencio (Meta)';
       if (countPill) countPill.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span><span>471 Ofertas y Avalúos en Villavicencio (50001)</span>';
       if (input) input.placeholder = 'Ingresa código predial nacional NUPRE de Villavicencio (ej: 500010103...)';
-      if (capasVillavo) { capasVillavo.style.display = 'inline-flex'; capasVillavo.style.opacity = '1'; }
-      if (capasGranada) capasGranada.style.opacity = '0.4';
+      if (capasVillavo) {
+        capasVillavo.style.display = 'flex';
+        capasVillavo.style.opacity = '1';
+        capasVillavo.className = 'p-3.5 rounded-xl bg-slate-950/80 border border-emerald-500/60 ring-1 ring-emerald-500/30 transition-all flex flex-col justify-between gap-3 shadow-lg';
+      }
+      if (capasGranada) {
+        capasGranada.style.display = 'flex';
+        capasGranada.style.opacity = '0.65';
+        capasGranada.className = 'p-3.5 rounded-xl bg-slate-950/50 border border-slate-800 transition-all flex flex-col justify-between gap-3';
+      }
     } else if (muniKey === 'todos') {
       setActiveBtn(btnTodos);
       map.flyTo([3.84, -73.65], 10, { duration: 1.5 });
@@ -1992,19 +2000,35 @@ function initGeovisorPericial() {
       if (title) title.innerHTML = 'Visor Catastral y Puntos de Mercado: Granada & Villavicencio (Meta)';
       if (countPill) countPill.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span><span>479 Ofertas y Avalúos Visibles</span>';
       if (input) input.placeholder = 'Ingresa código predial nacional NUPRE (30 dígitos IGAC)...';
-      if (capasGranada) { capasGranada.style.display = 'inline-flex'; capasGranada.style.opacity = '1'; }
-      if (capasVillavo) { capasVillavo.style.display = 'inline-flex'; capasVillavo.style.opacity = '1'; }
+      if (capasGranada) {
+        capasGranada.style.display = 'flex';
+        capasGranada.style.opacity = '1';
+        capasGranada.className = 'p-3.5 rounded-xl bg-slate-950/80 border border-slate-700 transition-all flex flex-col justify-between gap-3';
+      }
+      if (capasVillavo) {
+        capasVillavo.style.display = 'flex';
+        capasVillavo.style.opacity = '1';
+        capasVillavo.className = 'p-3.5 rounded-xl bg-slate-950/80 border border-slate-700 transition-all flex flex-col justify-between gap-3';
+      }
     } else {
       // Granada por defecto
       setActiveBtn(btnGranada);
-      map.flyTo(defaultCenter, defaultZoom, { duration: 1.2 });
+      map.flyTo([3.5402, -73.7098], 15, { duration: 1.2 });
       setTimeout(() => map.invalidateSize(), 300);
       showMapBanner('📍 Centrado en Granada (Meta) · Casco Urbano y Zona Rural');
       if (title) title.innerHTML = 'Visor Catastral y Puntos de Mercado: Granada (Meta)';
       if (countPill) countPill.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span><span>8 Ofertas Georreferenciadas (50313)</span>';
       if (input) input.placeholder = 'Ingresa código predial nacional NUPRE de Granada (ej: 503130100...)';
-      if (capasGranada) { capasGranada.style.display = 'inline-flex'; capasGranada.style.opacity = '1'; }
-      if (capasVillavo) capasVillavo.style.opacity = '0.4';
+      if (capasGranada) {
+        capasGranada.style.display = 'flex';
+        capasGranada.style.opacity = '1';
+        capasGranada.className = 'p-3.5 rounded-xl bg-slate-950/80 border border-blue-500/60 ring-1 ring-blue-500/30 transition-all flex flex-col justify-between gap-3 shadow-lg';
+      }
+      if (capasVillavo) {
+        capasVillavo.style.display = 'flex';
+        capasVillavo.style.opacity = '0.65';
+        capasVillavo.className = 'p-3.5 rounded-xl bg-slate-950/50 border border-slate-800 transition-all flex flex-col justify-between gap-3';
+      }
     }
 
     updateVisibleMarkers();
@@ -2281,14 +2305,18 @@ function initGeovisorPericial() {
     const label = document.getElementById(labelId);
 
     const countText = isVillavo ? '26.039' : (isUrb ? '20.846' : '8.662');
-    const muniLabel = isVillavo ? 'Villavo' : 'Granada';
+    const muniLabel = isVillavo ? 'Villavicencio' : 'Granada';
     const zoneName = isUrb ? 'Urbana' : 'Rural';
     const primaryColor = isUrb ? '#2563EB' : '#059669';
 
     // 1. Si la capa ya está en el mapa, ocultarla
     if (cadastralLayers[layerKey] && map.hasLayer(cadastralLayers[layerKey])) {
       map.removeLayer(cadastralLayers[layerKey]);
-      if (label) label.textContent = `${muniLabel} ${zoneName} (${isVillavo ? '26k' : (isUrb ? '20k' : '8.6k')})`;
+      if (label) {
+        label.textContent = isVillavo 
+          ? '👁️ Ver Villavicencio Rural (26k)' 
+          : (isUrb ? '👁️ Ver Granada Urbana (20k)' : '👁️ Ver Granada Rural (8.6k)');
+      }
       if (btn) {
         btn.classList.remove('ring-2', 'ring-white', 'scale-105');
         btn.style.backgroundColor = '';
