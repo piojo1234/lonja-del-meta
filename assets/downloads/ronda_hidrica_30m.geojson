@@ -1,0 +1,40 @@
+{
+  "type": "FeatureCollection",
+  "name": "ronda_hidrica_30m",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 1,
+        "norma": "Decreto 2811/1974 - Ronda 30m"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.7093,
+              3.5384
+            ],
+            [
+              -73.7091,
+              3.5384
+            ],
+            [
+              -73.7091,
+              3.5389
+            ],
+            [
+              -73.7093,
+              3.5389
+            ],
+            [
+              -73.7093,
+              3.5384
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

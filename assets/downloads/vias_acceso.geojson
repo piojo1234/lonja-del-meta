@@ -1,0 +1,27 @@
+{
+  "type": "FeatureCollection",
+  "name": "vias_acceso",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 1,
+        "nombre": "Carrera 16 (Eje Pavimentado)",
+        "estado": "Pavimentada"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -73.7089,
+            3.5385
+          ],
+          [
+            -73.7089,
+            3.5391
+          ]
+        ]
+      }
+    }
+  ]
+}

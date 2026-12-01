@@ -1,0 +1,48 @@
+{
+  "type": "FeatureCollection",
+  "name": "puntos_ofertas_gnss",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "O1",
+        "valor_m2": "$1.007.359"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.708897,
+          3.538746
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "O3",
+        "valor_m2": "$893.290"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.710556,
+          3.541545
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "O4",
+        "valor_m2": "$893.922"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.71065,
+          3.541689
+        ]
+      }
+    }
+  ]
+}

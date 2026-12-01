@@ -1,0 +1,42 @@
+{
+  "type": "FeatureCollection",
+  "name": "linderos_predio_objeto",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 1,
+        "npn": "503130100000000370009000000000",
+        "area_m2": 231.0,
+        "tipo": "Predio Objeto"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.70895,
+              3.5387
+            ],
+            [
+              -73.70884,
+              3.5387
+            ],
+            [
+              -73.70884,
+              3.5388
+            ],
+            [
+              -73.70895,
+              3.5388
+            ],
+            [
+              -73.70895,
+              3.5387
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}
