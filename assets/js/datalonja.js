@@ -748,7 +748,21 @@ const LonjaModal = {
       return;
     }
 
-    // Vault para productos de Catálogo General
+    // Vault para productos de Catálogo General y Herramientas Periciales
+    const toolDownloads = {
+      'plantilla-urbana-master': 'assets/downloads/Plantilla_Master_Avaluo_Urbano_2026.zip',
+      'plantilla-rural-agro': 'assets/downloads/Plantilla_Master_Avaluo_Rural_Agropecuario_2026.zip',
+      'plantilla-maquinaria-equipo': 'assets/downloads/Plantilla_Pericial_Maquinaria_Equipo_Fijo_2026.zip',
+      'plantilla-dictamen-judicial': 'assets/downloads/Plantilla_Dictamen_Pericial_Judicial_Art226_CGP_2026.zip',
+      'matriz-homogeneizacion-pro': 'assets/downloads/Matriz_Pro_Homogeneizacion_Mercado_2026.zip',
+      'calculadora-depreciacion-ross': 'assets/downloads/Calculadora_Depreciacion_Ross_Heidecke_Fitto_2026.zip',
+      'matriz-presupuestos-costo': 'assets/downloads/Matriz_APU_Costo_Reposicion_Meta_2026.zip',
+      'kit-inspeccion-campo': 'assets/downloads/Kit_Tecnico_Inspeccion_Predial_Campo_2026.zip',
+      'kit-fichas-mercado': 'assets/downloads/Kit_Fichas_Recoleccion_Ofertas_Mercado_2026.zip',
+      'modelo-cartografico-qgis': 'assets/downloads/Modelo_Cartografico_Predial_QGIS_2026.zip'
+    };
+
+    const isToolProduct = Boolean(toolDownloads[prod.id]);
     const isVillavo = prod.id.includes('villavicencio') || prod.id.includes('50001');
     const isCombo = prod.id.includes('combo');
     const isPackOfertas = prod.id.includes('pack-ofertas') || isCombo;
@@ -756,7 +770,9 @@ const LonjaModal = {
     const isRural = prod.id.includes('rural') || isCombo;
 
     let packageDownloadUrl = '';
-    if (isVillavo) {
+    if (isToolProduct) {
+      packageDownloadUrl = toolDownloads[prod.id];
+    } else if (isVillavo) {
       packageDownloadUrl = isCombo ? 'assets/downloads/Combo_Master_Territorial_Villavicencio_2026.zip' : (isPackOfertas ? 'assets/downloads/Pack_Ofertas_Villavicencio_2026.zip' : (isUrbana ? 'assets/downloads/Capa_Catastral_Urbana_Villavicencio_2026.zip' : 'assets/downloads/Capa_Catastral_Rural_Villavicencio_2026.zip'));
     } else {
       packageDownloadUrl = isCombo ? 'assets/downloads/Combo_Master_Territorial_Granada_2026.zip' : (isPackOfertas ? 'assets/downloads/Pack_Ofertas_Granada_2026.zip' : (isUrbana ? 'assets/downloads/Capa_Catastral_Urbana_Granada_2026.zip' : 'assets/downloads/Capa_Catastral_Rural_Granada_2026.zip'));
@@ -797,10 +813,10 @@ const LonjaModal = {
             DESCARGA MAESTRA INMEDIATA
           </span>
           <h3 class="font-display font-bold text-lg text-slate-900 mt-1">
-            ${isCombo ? 'Descargar Combo Máster Completo (ZIP · 5.1 MB)' : 'Descargar Paquete Pericial Oficial (ZIP)'}
+            ${isToolProduct ? `Descargar ${prod.name} (.ZIP)` : (isCombo ? 'Descargar Combo Máster Completo (ZIP · 5.1 MB)' : 'Descargar Paquete Pericial Oficial (ZIP)')}
           </h3>
           <p class="text-xs text-slate-600">
-            Incluye todas las fichas en PDF, archivos KMZ georreferenciados y licencia legal de uso.
+            ${isToolProduct ? (prod.format ? `Formato incluido: ${prod.format}` : 'Incluye archivos editables, instructivos y licencia legal de uso.') : 'Incluye todas las fichas en PDF, archivos KMZ georreferenciados y licencia legal de uso.'}
           </p>
         </div>
         <a href="${packageDownloadUrl}" download class="shrink-0 w-full sm:w-auto px-6 py-3.5 bg-emerald-700 hover:bg-emerald-800 text-white font-mono-tech text-xs font-bold uppercase tracking-wider rounded-xl shadow-lg flex items-center justify-center gap-2 transition-all">
@@ -809,6 +825,23 @@ const LonjaModal = {
         </a>
       </div>
 
+      ${isToolProduct ? `
+      <!-- Entregables de la Herramienta Desbloqueada -->
+      <div class="mb-6 p-5 bg-white border border-slate-200 rounded-2xl shadow-sm">
+        <h4 class="font-mono-tech text-xs uppercase font-bold text-slate-800 flex items-center gap-1.5 mb-3">
+          <i data-lucide="file-check-2" class="w-4 h-4 text-emerald-600"></i>
+          <span>Contenido incluido en tu paquete</span>
+        </h4>
+        <ul class="space-y-2 text-xs text-slate-700">
+          ${(prod.deliverables || []).map(item => `
+            <li class="flex items-start gap-2">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+              <span>${item}</span>
+            </li>
+          `).join('')}
+        </ul>
+      </div>
+      ` : `
       <!-- Visualizador de Fichas Individuales Desbloqueadas -->
       <div class="mb-6">
         <div class="flex items-center justify-between mb-3">
@@ -1066,6 +1099,7 @@ const LonjaModal = {
           <span>Descargar KMZ (1.1 MB)</span>
         </a>
       </div>
+      `}
 
       <div class="flex items-center justify-between pt-4 border-t border-slate-200">
         <button id="btn-back-to-catalog" class="px-4 py-2 border border-slate-300 rounded-xl text-xs font-mono-tech font-bold text-slate-700 hover:bg-slate-50">
