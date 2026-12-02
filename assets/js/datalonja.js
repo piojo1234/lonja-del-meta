@@ -2218,7 +2218,8 @@ function initGeovisorPericial() {
     '05': { nombre: 'Sector 05: Catumare / San Antonio / Juan Pablo II', count: '16.835', tag: 'Catumare / San Antonio', file: 'villavicencio_urbano_sec05.geojson' },
     '06': { nombre: 'Sector 06: Ciudad Porfía / Montecarlo / Charrascal', count: '26.053', tag: 'Ciudad Porfía', file: 'villavicencio_urbano_sec06.geojson' },
     '07': { nombre: 'Sector 07: Camino Real / Kirpas / Covisan / Valles', count: '27.744', tag: 'Camino Real / Kirpas', file: 'villavicencio_urbano_sec07.geojson' },
-    '08': { nombre: 'Sector 08: Vanguardia urbana / Vía Restrepo', count: '590', tag: 'Vanguardia / Expansión', file: 'villavicencio_urbano_sec08.geojson' }
+    '08': { nombre: 'Sector 08: Vanguardia urbana / Vía Restrepo', count: '590', tag: 'Vanguardia / Expansión', file: 'villavicencio_urbano_sec08.geojson' },
+    'comp24': { nombre: 'Complemento Base Predial Vigencia 2024', count: '5.793', tag: 'Vigencia 2024 (Naranja)', file: 'villavicencio_urbano_complemento_2024.geojson', isComplement: true }
   };
 
   window.limpiarCapaVillavo = function() {
@@ -2268,9 +2269,16 @@ function initGeovisorPericial() {
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
 
+      const isComp = Boolean(secInfo.isComplement);
       const layer = L.geoJSON(data, {
         renderer: canvasRenderer,
-        style: {
+        style: isComp ? {
+          color: '#EA580C',
+          weight: 1.3,
+          opacity: 0.9,
+          fillColor: '#F97316',
+          fillOpacity: 0.25
+        } : {
           color: '#2563EB',
           weight: 1.2,
           opacity: 0.85,
@@ -2283,11 +2291,13 @@ function initGeovisorPericial() {
           const area = p.area_m2 ? `${p.area_m2} m²` : (p.SHAPE_Area ? `${p.SHAPE_Area} m²` : 'Consultar ficha');
           const cond = p.cond || p.condicion || p.Codigo_Anterior || 'NPH';
           const sectorTag = p.sector ? `Sector ${p.sector} · ${secInfo.tag}` : 'Villavicencio (Meta)';
+          const headerBg = isComp ? '#C2410C' : '#1d4ed8';
+          const headerTitle = isComp ? 'COMPLEMENTO VIGENCIA 2024 · VILLAVICENCIO' : 'PREDIO URBANO · VILLAVICENCIO';
 
           flayer.bindPopup(`
             <div style="font-family:'Plus Jakarta Sans',sans-serif; min-width:240px; font-size:12px; color:#1e293b;">
-              <div style="background:#1d4ed8; color:white; padding:6px 10px; border-radius:6px; font-weight:bold; font-size:11px; margin-bottom:6px;">
-                PREDIO URBANO · VILLAVICENCIO
+              <div style="background:${headerBg}; color:white; padding:6px 10px; border-radius:6px; font-weight:bold; font-size:11px; margin-bottom:6px;">
+                ${headerTitle}
               </div>
               <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:6px; font-family:'JetBrains Mono',monospace; font-size:10px; margin-bottom:6px; word-break:break-all;">
                 <b>NUPRE (30 dígitos):</b><br><span style="color:#0C2F5A; font-weight:bold;">${nupre}</span>
@@ -2692,10 +2702,14 @@ function initGeovisorPericial() {
         if (!isRural && SECTORES_VILLAVO[sec]) {
           if (currentMuni !== 'villavicencio') window.seleccionarMunicipio('villavicencio');
           const sel = document.getElementById('select-sector-villavo');
-          if (sel) sel.value = sec;
+          const candidateSecs = [sec];
+          if (SECTORES_VILLAVO['comp24'] && sec !== 'comp24') candidateSecs.push('comp24');
 
-          const layer = await window.cambiarSectorVillavicencio(sec, false);
-          if (layer) {
+          for (const targetSec of candidateSecs) {
+            if (sel) sel.value = targetSec;
+            const layer = await window.cambiarSectorVillavicencio(targetSec, false);
+            if (!layer) continue;
+
             let found = null;
             layer.eachLayer(l => {
               if (found) return;
@@ -2721,11 +2735,12 @@ function initGeovisorPericial() {
               const nupre = p.codigo || p.nupre || rawCode;
               const area = p.area_m2 ? `${p.area_m2} m²` : 'Consultar ficha';
               const cond = p.cond || 'NPH';
+              const secDisplay = p.sector || sec;
 
               highlight.bindPopup(`
                 <div style="font-family:'Plus Jakarta Sans',sans-serif; min-width:250px; font-size:12px; color:#1e293b;">
                   <div style="background:#059669; color:white; padding:6px 10px; border-radius:6px; font-weight:bold; font-size:11px; margin-bottom:6px;">
-                    🎯 PREDIO LOCALIZADO · SECTOR ${sec} (${SECTORES_VILLAVO[sec].tag})
+                    🎯 PREDIO LOCALIZADO · SECTOR ${secDisplay} (${SECTORES_VILLAVO[targetSec].tag})
                   </div>
                   <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:6px; font-family:'JetBrains Mono',monospace; font-size:10px; margin-bottom:6px; word-break:break-all;">
                     <b>NUPRE Oficial:</b><br><span style="color:#0C2F5A; font-weight:bold;">${nupre}</span>
@@ -2733,7 +2748,7 @@ function initGeovisorPericial() {
                   <table style="width:100%; font-size:11px; margin-bottom:8px; line-height:1.4;">
                     <tr><td style="color:#64748b;">Condición:</td><td style="text-align:right; font-weight:bold; font-family:'JetBrains Mono',monospace;">${cond}</td></tr>
                     <tr><td style="color:#64748b;">Área Cartográfica:</td><td style="text-align:right; font-weight:bold;">${area}</td></tr>
-                    <tr><td style="color:#64748b;">Sector IGAC:</td><td style="text-align:right; font-weight:bold;">Sector ${sec} · ${muniLabel}</td></tr>
+                    <tr><td style="color:#64748b;">Sector IGAC:</td><td style="text-align:right; font-weight:bold;">Sector ${secDisplay} · ${muniLabel}</td></tr>
                   </table>
                   <div style="display:flex; gap:6px;">
                     <a href="https://wa.me/573123661758?text=Hola%20Lonja,%20deseo%20cotizar%20un%20avaluo%20para%20el%20predio%20catastral%20${encodeURIComponent(nupre)}%20en%20${encodeURIComponent(muniLabel)}" target="_blank" style="flex:1; background:#0C2F5A; color:white; text-align:center; padding:6px 8px; border-radius:6px; font-size:11px; font-weight:bold; text-decoration:none; display:block;">
@@ -2750,13 +2765,14 @@ function initGeovisorPericial() {
 
               map.flyToBounds(highlight.getBounds(), { padding: [50, 50], maxZoom: 18, duration: 1.2 });
               setTimeout(() => highlight.openPopup(), 1300);
-              showMapBanner(`🎯 ¡Predio encontrado en el ${SECTORES_VILLAVO[sec].nombre}!`);
+              showMapBanner(`🎯 ¡Predio encontrado en el ${SECTORES_VILLAVO[targetSec].nombre}!`);
               igacSuccess = true;
               if (searchBtn) {
                 searchBtn.disabled = false;
                 searchBtn.innerHTML = originalBtnHtml;
                 lucide.createIcons();
               }
+              break;
             }
           }
         }
