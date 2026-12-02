@@ -1521,14 +1521,33 @@
           </select>
         </div>
 
-        <!-- 4. Detalle Opcional -->
+        <!-- 4. Área en M2 -->
+        <div>
+          <label for="quote-area" class="block text-xs font-bold text-slate-700 mb-1.5">
+            4. Área aproximada (m²)
+          </label>
+          <div class="relative">
+            <input id="quote-area"
+                   type="number"
+                   min="1"
+                   step="any"
+                   inputmode="decimal"
+                   placeholder="Ej. 85"
+                   class="w-full rounded-xl border border-slate-300 bg-white pl-3.5 pr-12 py-2 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 transition">
+            <span class="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-xs font-bold text-slate-400">
+              m²
+            </span>
+          </div>
+        </div>
+
+        <!-- 5. Barrio o Sector (Opcional) -->
         <div>
           <label for="quote-detail" class="block text-xs font-bold text-slate-700 mb-1.5">
-            Área aproximada o sector <span class="font-normal text-slate-400">(Opcional)</span>
+            Barrio o sector <span class="font-normal text-slate-400">(Opcional)</span>
           </label>
           <input id="quote-detail"
                  type="text"
-                 placeholder="Ej. Apto 85 m² en Barzal o casa de 2 pisos"
+                 placeholder="Ej. Barzal, Caudal o vereda"
                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 transition">
         </div>
 
@@ -1642,6 +1661,7 @@
       const serviceSelect = document.getElementById('quote-service');
       const locationSelect = document.getElementById('quote-location');
       const purposeSelect = document.getElementById('quote-purpose');
+      const areaInput = document.getElementById('quote-area');
       const detailInput = document.getElementById('quote-detail');
 
       const quotePriceEl = document.getElementById('quote-price');
@@ -1650,10 +1670,10 @@
       const quoteWhatsappBtn = document.getElementById('quote-whatsapp-btn');
 
       const PLACEHOLDERS = {
-        vivienda: 'Ej. Apto 85 m² en Barzal o casa de 2 pisos',
-        finca: 'Ej. 25 hectáreas ganaderas en Restrepo',
-        titulos: 'Ej. Matrícula inmobiliaria o barrio/municipio',
-        paquete: 'Ej. Casa en Caudal, Villavicencio (para compra)'
+        vivienda: 'Ej. Barzal, Caudal o La Esperanza',
+        finca: 'Ej. Vereda Vanguardia o vía Restrepo',
+        titulos: 'Ej. Barrio o municipio del inmueble',
+        paquete: 'Ej. Caudal, Villavicencio'
       };
 
       const LABELS = {
@@ -1683,10 +1703,11 @@
         const s = serviceSelect.value;
         const loc = locationSelect.value;
         const pur = purposeSelect.value;
+        const areaVal = areaInput ? areaInput.value.trim() : '';
         const detail = detailInput.value.trim();
 
-        // Actualizar placeholder del detalle
-        detailInput.placeholder = PLACEHOLDERS[s] || 'Área o sector del predio';
+        // Actualizar placeholder del barrio o sector
+        detailInput.placeholder = PLACEHOLDERS[s] || 'Barrio o sector del predio';
 
         let priceLabel = 'Cotización personalizada';
         let deliveryTime = '3 a 5 días hábiles';
@@ -1734,13 +1755,15 @@
         if (quoteBadgeEl) quoteBadgeEl.textContent = badgeText;
 
         // Construir mensaje prellenado para WhatsApp
+        const cleanArea = areaVal ? areaVal + ' m²' : 'Por confirmar';
         const cleanDetail = detail || 'Por confirmar en el chat';
         const msgLines = [
-          'Hola, Lonja de Avalúos del Meta. Solicito cotización desde la web:',
+          'Hola, Lonja de Avalúos. Solicito cotización desde la web:',
           '• *Servicio:* ' + LABELS.service[s],
           '• *Ubicación:* ' + LABELS.location[loc],
           '• *Finalidad:* ' + LABELS.purpose[pur],
-          '• *Detalle:* ' + cleanDetail,
+          '• *Área (m²):* ' + cleanArea,
+          '• *Barrio o sector:* ' + cleanDetail,
           '• *Referencia vista:* ' + priceLabel,
           '¿Me confirman el valor exacto de los honorarios y los pasos para iniciar?'
         ];
@@ -1758,6 +1781,7 @@
         serviceSelect.addEventListener('change', updateQuoteCalculator);
         locationSelect.addEventListener('change', updateQuoteCalculator);
         purposeSelect.addEventListener('change', updateQuoteCalculator);
+        if (areaInput) areaInput.addEventListener('input', updateQuoteCalculator);
         detailInput.addEventListener('input', updateQuoteCalculator);
         // Inicializar al cargar
         updateQuoteCalculator();
