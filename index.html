@@ -280,6 +280,35 @@
     .dropdown-shadow {
       box-shadow: 0 20px 40px -15px rgba(12, 35, 64, 0.15);
     }
+
+    @keyframes dataproFadePulse {
+      0%, 100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        box-shadow: 0 6px 18px -4px rgba(12, 35, 64, 0.35);
+      }
+      50% {
+        opacity: 0.4;
+        transform: translateY(0) scale(0.985);
+        box-shadow: 0 2px 8px -2px rgba(12, 35, 64, 0.15);
+      }
+    }
+
+    .btn-datapro-fade {
+      animation: dataproFadePulse 2.8s ease-in-out infinite;
+    }
+
+    .btn-datapro-fade:hover,
+    .btn-datapro-fade:focus-visible {
+      animation-play-state: paused;
+      opacity: 1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .btn-datapro-fade {
+        animation: none;
+      }
+    }
   </style>
 </head>
 
@@ -371,10 +400,11 @@
 
         <!-- Right Header Actions (Desktop) -->
         <div class="hidden lg:flex items-center gap-3">
-          <button type="button" data-open-cotizador
-             class="px-4 py-2.5 rounded-xl border border-slate-300 hover:border-slate-400 text-slate-700 hover:text-slate-900 text-xs font-bold transition cursor-pointer">
-            Cotizar Honorarios
-          </button>
+          <a href="/datalonja.html"
+             class="btn-datapro-fade px-4 py-2.5 rounded-xl bg-[#0C2340] hover:bg-slate-900 text-white text-xs font-bold transition inline-flex items-center gap-2 border border-slate-700/80 whitespace-nowrap">
+            <span class="px-1.5 py-0.5 rounded bg-emerald-500 text-slate-950 font-mono text-[10px] font-black uppercase tracking-wider leading-none">PRO</span>
+            <span>Data Pro para Avaluadores</span>
+          </a>
           <a href="https://wa.me/573123661758?text=Hola%2C%20Lonja%20de%20Aval%C3%BAos%20del%20Meta.%20Quisiera%20cotizar%20un%20servicio%20de%20aval%C3%BAo." 
              target="_blank" 
              rel="noopener noreferrer"
@@ -420,9 +450,10 @@
       </div>
 
       <div class="pt-4 border-t border-slate-200 space-y-2">
-        <button type="button" data-open-cotizador class="block w-full py-3 text-center text-sm font-bold text-slate-800 bg-slate-100 hover:bg-slate-200 rounded-xl transition cursor-pointer">
-          Cotizar Honorarios
-        </button>
+        <a href="/datalonja.html" class="btn-datapro-fade flex items-center justify-center gap-2 w-full py-3 text-center text-sm font-bold text-white bg-[#0C2340] hover:bg-slate-900 rounded-xl transition">
+          <span class="px-1.5 py-0.5 rounded bg-emerald-500 text-slate-950 font-mono text-[10px] font-black uppercase tracking-wider leading-none">PRO</span>
+          <span>Data Pro para Avaluadores</span>
+        </a>
         <a href="https://wa.me/573123661758?text=Hola%2C%20Lonja%20de%20Aval%C3%BAos%20del%20Meta.%20Quisiera%20cotizar%20un%20servicio%20de%20aval%C3%BAo." 
            target="_blank" 
            rel="noopener noreferrer"
@@ -1469,6 +1500,24 @@
        11. BOTÓN FLOTANTE PERMANENTE (WHATSAPP STICKY)
        ====================================================================== -->
   <div class="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2">
+    <div id="floating-datapro-prompt"
+         role="region"
+         aria-label="Herramientas para avaluadores Data Pro"
+         class="hidden opacity-0 translate-y-2 transition-all duration-300 items-center gap-2 bg-[#0C2340] text-white rounded-2xl shadow-2xl border border-slate-700/90 pl-3.5 pr-2 py-2.5 max-w-[290px] sm:max-w-xs">
+      <a href="/datalonja.html" class="flex items-center gap-2.5 group text-decoration-none min-w-0">
+        <span class="px-1.5 py-0.5 rounded bg-emerald-500 text-slate-950 font-mono text-[10px] font-black uppercase tracking-wider shrink-0">PRO</span>
+        <div class="leading-tight min-w-0">
+          <span class="block text-xs font-bold text-white group-hover:text-emerald-300 transition-colors">¿Eres avaluador?</span>
+          <span class="block text-[11px] text-slate-300 truncate">Herramientas para avaluadores →</span>
+        </div>
+      </a>
+      <button type="button"
+              id="close-datapro-prompt"
+              aria-label="Ocultar mensaje de herramientas para avaluadores"
+              class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition shrink-0 cursor-pointer">
+        <i data-lucide="x" class="w-3.5 h-3.5"></i>
+      </button>
+    </div>
     <div id="floating-status-pill" 
          class="hidden sm:flex items-center gap-2 bg-white/95 backdrop-blur-md px-3.5 py-1.5 rounded-full shadow-lg border border-slate-200 text-[11px] font-sans font-bold text-slate-800">
       <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -1956,6 +2005,45 @@
           if (estadoEl) estadoEl.textContent = 'Abriendo WhatsApp con tu solicitud...';
           window.open(formWaUrl, '_blank', 'noopener,noreferrer');
         });
+      }
+
+      // 6. Aviso flotante "Herramientas para avaluadores" encima de WhatsApp
+      // Aparece a los 30s; si se cierra con la X, vuelve a aparecer al minuto (60s).
+      const dataproPrompt = document.getElementById('floating-datapro-prompt');
+      const closeDataproPromptBtn = document.getElementById('close-datapro-prompt');
+      let dataproPromptTimer = null;
+
+      function showDataproPrompt() {
+        if (!dataproPrompt) return;
+        dataproPrompt.classList.remove('hidden');
+        dataproPrompt.classList.add('flex');
+        requestAnimationFrame(() => {
+          dataproPrompt.classList.remove('opacity-0', 'translate-y-2');
+          dataproPrompt.classList.add('opacity-100', 'translate-y-0');
+        });
+      }
+
+      function scheduleDataproPrompt(delayMs) {
+        if (dataproPromptTimer) clearTimeout(dataproPromptTimer);
+        dataproPromptTimer = setTimeout(showDataproPrompt, delayMs);
+      }
+
+      function hideDataproPrompt() {
+        if (!dataproPrompt) return;
+        dataproPrompt.classList.remove('opacity-100', 'translate-y-0');
+        dataproPrompt.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => {
+          dataproPrompt.classList.add('hidden');
+          dataproPrompt.classList.remove('flex');
+        }, 300);
+        scheduleDataproPrompt(60000);
+      }
+
+      if (dataproPrompt) {
+        scheduleDataproPrompt(30000);
+        if (closeDataproPromptBtn) {
+          closeDataproPromptBtn.addEventListener('click', hideDataproPrompt);
+        }
       }
     });
   </script>
