@@ -2219,7 +2219,7 @@ function initGeovisorPericial() {
     '06': { nombre: 'Sector 06: Ciudad Porfía / Montecarlo / Charrascal', count: '26.053', tag: 'Ciudad Porfía', file: 'villavicencio_urbano_sec06.geojson' },
     '07': { nombre: 'Sector 07: Camino Real / Kirpas / Covisan / Valles', count: '27.744', tag: 'Camino Real / Kirpas', file: 'villavicencio_urbano_sec07.geojson' },
     '08': { nombre: 'Sector 08: Vanguardia urbana / Vía Restrepo', count: '590', tag: 'Vanguardia / Expansión', file: 'villavicencio_urbano_sec08.geojson' },
-    'comp24': { nombre: 'Complemento Base Predial Vigencia 2024', count: '5.793', tag: 'Vigencia 2024 (Naranja)', file: 'villavicencio_urbano_complemento_2024.geojson', isComplement: true }
+    'comp24': { nombre: 'Sector 01–02: Centro Histórico / Barzal (Complemento)', count: '5.793', tag: 'Centro Histórico / Barzal', file: 'villavicencio_urbano_complemento_2024.geojson' }
   };
 
   window.limpiarCapaVillavo = function() {
@@ -2269,16 +2269,9 @@ function initGeovisorPericial() {
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
 
-      const isComp = Boolean(secInfo.isComplement);
       const layer = L.geoJSON(data, {
         renderer: canvasRenderer,
-        style: isComp ? {
-          color: '#EA580C',
-          weight: 1.3,
-          opacity: 0.9,
-          fillColor: '#F97316',
-          fillOpacity: 0.25
-        } : {
+        style: {
           color: '#2563EB',
           weight: 1.2,
           opacity: 0.85,
@@ -2291,13 +2284,11 @@ function initGeovisorPericial() {
           const area = p.area_m2 ? `${p.area_m2} m²` : (p.SHAPE_Area ? `${p.SHAPE_Area} m²` : 'Consultar ficha');
           const cond = p.cond || p.condicion || p.Codigo_Anterior || 'NPH';
           const sectorTag = p.sector ? `Sector ${p.sector} · ${secInfo.tag}` : 'Villavicencio (Meta)';
-          const headerBg = isComp ? '#C2410C' : '#1d4ed8';
-          const headerTitle = isComp ? 'COMPLEMENTO VIGENCIA 2024 · VILLAVICENCIO' : 'PREDIO URBANO · VILLAVICENCIO';
 
           flayer.bindPopup(`
             <div style="font-family:'Plus Jakarta Sans',sans-serif; min-width:240px; font-size:12px; color:#1e293b;">
-              <div style="background:${headerBg}; color:white; padding:6px 10px; border-radius:6px; font-weight:bold; font-size:11px; margin-bottom:6px;">
-                ${headerTitle}
+              <div style="background:#1d4ed8; color:white; padding:6px 10px; border-radius:6px; font-weight:bold; font-size:11px; margin-bottom:6px;">
+                PREDIO URBANO · VILLAVICENCIO
               </div>
               <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:6px; font-family:'JetBrains Mono',monospace; font-size:10px; margin-bottom:6px; word-break:break-all;">
                 <b>NUPRE (30 dígitos):</b><br><span style="color:#0C2F5A; font-weight:bold;">${nupre}</span>
