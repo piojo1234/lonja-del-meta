@@ -8,7 +8,7 @@
 
 - **Razón Social**: LONJA DE AVALÚOS DEL META S.A.S.
 - **Nombre Comercial**: Lonja de Avalúos del Meta / DataLonja
-- **NIT**: `901.482.391-4`
+- **NIT**: `900.750.418-7`
 - **Registro Abierto de Avaluadores (RAA)**: `AVAL-META-2026-CO`
 - **Marco Normativo Vigente**:
   - **Ley 1673 de 2013**: Régimen del Avaluador en Colombia y autorregulación pericial.
@@ -19,7 +19,7 @@
 - **Sede Principal**: Ed. Pasadena Plaza, Cra 33 #36-25 Ofi 208, Villavicencio, Meta, Colombia.
 - **Canales Oficiales**:
   - **WhatsApp Directo**: `+57 312 366 1758` (`573123661758`)
-  - **Correo Electrónico**: `contacto@lonjadeavaluosdelmeta.com`
+  - **Correo Electrónico**: `lonjadeavaluosmeta@gmail.com`
   - **Sitio Web Oficial**: `https://lonjadeavaluosdelmeta.com/`
   - **Despliegue Activo en Hostinger (Staging / Producción)**: `https://lightblue-eagle-832588.hostingersite.com/`
   - **Claves Maestras de Prueba y Demostración**: `LONJA2026` / `GRANADA2026`

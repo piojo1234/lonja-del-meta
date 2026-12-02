@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DataLonja PRO | Banco de Ofertas KMZ, Capas Catastrales y Matriz IGAC 0941</title>
-  <meta name="description" content="Plataforma de inteligencia territorial para avaluadores RAA, peritos judiciales y topógrafos. Descarga ofertas inmobiliarias georreferenciadas en KMZ, capas catastrales para QGIS y usa el simulador de homogeneización bajo Resolución IGAC 0941.">
+  <title>DataLonja PRO | Banco de Ofertas KMZ, Shapes Prediales y Matriz IGAC 0941</title>
+  <meta name="description" content="Plataforma de inteligencia territorial para avaluadores RAA, peritos judiciales y topógrafos. Descarga ofertas inmobiliarias georreferenciadas en KMZ, shapes prediales para QGIS y usa el simulador de homogeneización bajo Resolución IGAC 0941.">
   <meta name="keywords" content="ofertas de mercado villavicencio granada meta kmz, cartografia catastral qgis meta, capas prediales shp, matriz homogeneizacion igac 0941, coeficiente variacion avaluos raa">
   <meta name="author" content="Lonja de Avalúos del Meta S.A.S.">
   <link rel="canonical" href="https://lonjadeavaluosdelmeta.com/datalonja.html">
@@ -46,8 +46,8 @@
         "@type": "WebPage",
         "@id": "https://lonjadeavaluosdelmeta.com/datalonja.html",
         "url": "https://lonjadeavaluosdelmeta.com/datalonja.html",
-        "name": "DataLonja PRO | Banco de Ofertas KMZ, Capas Catastrales y Matriz IGAC 0941",
-        "description": "Plataforma de inteligencia territorial para avaluadores RAA, peritos judiciales y topógrafos. Descarga ofertas inmobiliarias georreferenciadas en KMZ, capas catastrales para QGIS y usa el simulador de homogeneización bajo Resolución IGAC 0941.",
+        "name": "DataLonja PRO | Banco de Ofertas KMZ, Shapes Prediales y Matriz IGAC 0941",
+        "description": "Plataforma de inteligencia territorial para avaluadores RAA, peritos judiciales y topógrafos. Descarga ofertas inmobiliarias georreferenciadas en KMZ, shapes prediales para QGIS y usa el simulador de homogeneización bajo Resolución IGAC 0941.",
         "isPartOf": {
           "@type": "WebSite",
           "@id": "https://lonjadeavaluosdelmeta.com/#website",
@@ -81,10 +81,10 @@
           },
           {
             "@type": "Question",
-            "name": "¿En qué formatos se entregan las ofertas y las capas catastrales?",
+            "name": "¿En qué formatos se entregan las ofertas y las shapes prediales?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Las fichas individuales se entregan en PDF firmado y archivo KMZ (compatible con Google Earth Pro). Los paquetes de mercado y capas catastrales incluyen KMZ, GeoJSON, Shapefile (.shp) para QGIS/ArcGIS y tablas consolidadas en Excel (.xlsx)."
+              "text": "Las fichas individuales se entregan en PDF firmado y archivo KMZ (compatible con Google Earth Pro). Los paquetes de mercado y shapes prediales incluyen KMZ, GeoJSON, Shapefile (.shp) para QGIS/ArcGIS y tablas consolidadas en Excel (.xlsx)."
             }
           },
           {
@@ -265,11 +265,11 @@
           </div>
 
           <h1 class="font-display font-black text-3xl sm:text-5xl lg:text-6xl text-slate-900 leading-tight mb-4 tracking-tight">
-            Banco de ofertas georreferenciadas, capas catastrales KMZ y herramientas para avaluadores.
+            Banco de ofertas georreferenciadas, shapes prediales KMZ y herramientas para avaluadores.
           </h1>
 
           <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-3xl mb-8">
-            Sustenta tus dictámenes periciales con muestras de mercado verificadas en campo, polígonos prediales listos para Google Earth y QGIS, y matrices estadísticas formuladas conforme a la <strong>Ley 1673 de 2013</strong> y la <strong>Resolución IGAC 0941 de 2026</strong>.
+            Sustenta tus dictámenes periciales con muestras de mercado verificadas en campo y procesadas, polígonos prediales listos para Google Earth, QGIS y ArcGIS, y matrices estadísticas formuladas conforme a la <strong>Ley 1673 de 2013</strong> y la <strong>Resolución IGAC 0941 de 2026</strong>.
           </p>
 
           <!-- CTAs Principales Hero -->
@@ -450,13 +450,13 @@
           </div>
         </div>
 
-        <!-- 2. Control de Capas Catastrales Vectoriales IGAC (Bajo Demanda - Organizado por Municipio) -->
+        <!-- 2. Control de Shapes Prediales Vectoriales IGAC (Bajo Demanda - Organizado por Municipio) -->
         <div class="mb-4 p-4 bg-slate-900 border border-slate-800 rounded-2xl shadow-sm font-mono-tech text-xs">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 mb-3.5 border-b border-slate-800">
             <div class="flex items-center gap-2">
               <i data-lucide="layers" class="w-4 h-4 text-emerald-400"></i>
               <span class="text-slate-200 font-bold uppercase tracking-wider text-[11px]">
-                Control de Capas Catastrales Vectoriales IGAC (Bajo Demanda)
+                Control de Shapes Prediales Vectoriales IGAC (Bajo Demanda)
               </span>
             </div>
             <div class="text-[11px] text-slate-400 flex items-center gap-1.5">
@@ -505,7 +505,7 @@
                     <button type="button" onclick="window.limpiarCapaVillavo()" id="btn-limpiar-villavo" title="Remover sector urbano visible de Villavicencio" class="px-2.5 py-2 bg-blue-900/40 hover:bg-rose-900/70 text-blue-300 hover:text-rose-200 border-l border-blue-500/40 text-xs font-bold transition-colors">
                       ✕
                     </button>
-                    <button type="button" onclick="window.comprarProductoPorId('capa-catastral-urbana-villavicencio')" title="Adquirir Capa Completa 142k KMZ para Google Earth / QGIS" class="px-3 py-2 bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border-l border-amber-500/50 text-[10px] font-bold flex items-center gap-1 transition-colors shrink-0">
+                    <button type="button" onclick="window.comprarProductoPorId('capa-catastral-urbana-villavicencio')" title="Adquirir Capa Completa 142k KMZ para Google Earth / QGIS / ArcGIS" class="px-3 py-2 bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border-l border-amber-500/50 text-[10px] font-bold flex items-center gap-1 transition-colors shrink-0">
                       <i data-lucide="lock" class="w-3 h-3 text-amber-400"></i>
                       <span>KMZ (142k)</span>
                     </button>
@@ -526,7 +526,7 @@
                       <i data-lucide="layers" class="w-3.5 h-3.5 text-emerald-400"></i>
                       <span id="label-capa-villavo-rural">👁️ Ver Villavicencio Rural (26k)</span>
                     </button>
-                    <button type="button" onclick="window.comprarProductoPorId('capa-catastral-rural-villavicencio')" title="Adquirir Capa Completa 34k KMZ para Google Earth / QGIS" class="px-3 py-2 bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 rounded-r-xl border border-l-0 border-amber-500/50 text-[10px] font-bold flex items-center gap-1 transition-colors shrink-0">
+                    <button type="button" onclick="window.comprarProductoPorId('capa-catastral-rural-villavicencio')" title="Adquirir Capa Completa 34k KMZ para Google Earth / QGIS / ArcGIS" class="px-3 py-2 bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 rounded-r-xl border border-l-0 border-amber-500/50 text-[10px] font-bold flex items-center gap-1 transition-colors shrink-0">
                       <i data-lucide="lock" class="w-3 h-3 text-amber-400"></i>
                       <span>KMZ (34k)</span>
                     </button>
@@ -562,7 +562,7 @@
                       <i data-lucide="layers" class="w-3.5 h-3.5 text-blue-400"></i>
                       <span id="label-capa-granada-urbano">👁️ Ver Granada Urbana (20k)</span>
                     </button>
-                    <button type="button" onclick="window.comprarProductoPorId('capa-catastral-urbana-granada')" title="Adquirir Capa KMZ Urbana para Google Earth / QGIS" class="px-3 py-2 bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 rounded-r-xl border border-l-0 border-amber-500/50 text-[10px] font-bold flex items-center gap-1 transition-colors shrink-0">
+                    <button type="button" onclick="window.comprarProductoPorId('capa-catastral-urbana-granada')" title="Adquirir Capa KMZ Urbana para Google Earth / QGIS / ArcGIS" class="px-3 py-2 bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 rounded-r-xl border border-l-0 border-amber-500/50 text-[10px] font-bold flex items-center gap-1 transition-colors shrink-0">
                       <i data-lucide="lock" class="w-3 h-3 text-amber-400"></i>
                       <span>KMZ (20k)</span>
                     </button>
@@ -583,7 +583,7 @@
                       <i data-lucide="layers" class="w-3.5 h-3.5 text-emerald-400"></i>
                       <span id="label-capa-granada-rural">👁️ Ver Granada Rural (8.6k)</span>
                     </button>
-                    <button type="button" onclick="window.comprarProductoPorId('capa-catastral-rural-granada')" title="Adquirir Capa KMZ Rural para Google Earth / QGIS" class="px-3 py-2 bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 rounded-r-xl border border-l-0 border-amber-500/50 text-[10px] font-bold flex items-center gap-1 transition-colors shrink-0">
+                    <button type="button" onclick="window.comprarProductoPorId('capa-catastral-rural-granada')" title="Adquirir Capa KMZ Rural para Google Earth / QGIS / ArcGIS" class="px-3 py-2 bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 rounded-r-xl border border-l-0 border-amber-500/50 text-[10px] font-bold flex items-center gap-1 transition-colors shrink-0">
                       <i data-lucide="lock" class="w-3 h-3 text-amber-400"></i>
                       <span>KMZ (8.6k)</span>
                     </button>
@@ -667,7 +667,7 @@
               ARSENAL CARTOGRÁFICO DEL META 2026: GRANADA &amp; VILLAVICENCIO
             </span>
             <h4 class="font-display font-bold text-white text-base mt-0.5">
-              ¿Requieres las capas catastrales vectoriales (206.000+ predios) y ofertas con fotos en tu Google Earth o QGIS?
+              ¿Requieres los shapes prediales vectoriales (206.000+ predios) y ofertas con fotos en tu Google Earth, QGIS o ArcGIS?
             </h4>
             <p class="text-xs text-slate-300 mt-1">
               Descarga directa inmediata en archivo KMZ/ZIP con licencias de uso pericial bajo la Ley 1673 de 2013 y Res. IGAC 0941.
@@ -700,7 +700,7 @@
               <span class="font-mono-tech text-xs text-slate-500 font-semibold">● TARIFAS REGULADAS LONJA DEL META</span>
             </div>
             <h2 class="font-display font-black text-3xl sm:text-4xl text-slate-900">
-              Banco de Ofertas KMZ, Capas Catastrales y Plantillas RAA
+              Banco de Ofertas KMZ, Shapes Prediales y Plantillas RAA
             </h2>
             <p class="text-sm text-slate-600 mt-1 max-w-2xl">
               Elige desde una ficha puntual para completar tu muestra hasta paquetes territoriales completos con cartografía y matrices formuladas.
@@ -751,7 +751,7 @@
                 </tr>
                 <tr class="hover:bg-slate-50/80 transition-colors">
                   <td class="py-3.5 px-4 font-bold text-[#0C2F5A]">3. Cartografía SIG</td>
-                  <td class="py-3.5 px-4 font-bold text-slate-900">Capa Catastral Urbana o Rural</td>
+                  <td class="py-3.5 px-4 font-bold text-slate-900">Shape Predial Urbano o Rural</td>
                   <td class="py-3.5 px-4 text-slate-600 font-sans">Polígonos prediales georreferenciados con atributos catastrales listos para cruzar en sistemas de información geográfica.</td>
                   <td class="py-3.5 px-4 text-slate-700 font-bold">KMZ + GeoJSON (QGIS)</td>
                   <td class="py-3.5 px-4 text-right font-black text-emerald-700 text-sm">$120.000 – $140.000 COP</td>
@@ -979,10 +979,10 @@
           <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 shadow-sm hover:border-emerald-500/50 transition-colors">
             <h3 class="font-display font-bold text-slate-900 text-base sm:text-lg mb-2 flex items-start gap-2">
               <span class="text-emerald-600 font-mono-tech font-bold shrink-0">02.</span>
-              <span>¿En qué formatos se entregan las ofertas y las capas catastrales?</span>
+              <span>¿En qué formatos se entregan las ofertas y las shapes prediales?</span>
             </h3>
             <p class="text-sm text-slate-600 leading-relaxed pl-6">
-              Las fichas individuales se entregan en <strong>PDF firmado y archivo KMZ</strong> (compatible con Google Earth Pro). Los paquetes de mercado y capas catastrales incluyen <strong>KMZ, GeoJSON, Shapefile (.shp) para QGIS/ArcGIS</strong> y tablas consolidadas en Excel (.xlsx).
+              Las fichas individuales se entregan en <strong>PDF firmado y archivo KMZ</strong> (compatible con Google Earth Pro). Los paquetes de mercado y shapes prediales incluyen <strong>KMZ, GeoJSON, Shapefile (.shp) para QGIS/ArcGIS</strong> y tablas consolidadas en Excel (.xlsx).
             </p>
           </div>
 
@@ -1034,7 +1034,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
       <div>
         <span class="font-display font-black text-base tracking-tight text-white block">DataLonja PRO · Una plataforma de LONJA DE AVALÚOS DEL META S.A.S.</span>
-        <span class="text-slate-400 text-[11px]">NIT 901.482.391-4 · Registro RAA AVAL-META-2026-CO · Villavicencio, Meta, Colombia.</span>
+        <span class="text-slate-400 text-[11px]">NIT 900.750.418-7 · Registro RAA AVAL-META-2026-CO · Villavicencio, Meta, Colombia.</span>
       </div>
       <div class="flex flex-wrap items-center gap-4 text-xs">
         <a href="#geovisor" class="text-slate-300 hover:text-white transition-colors">Geovisor Predial</a>

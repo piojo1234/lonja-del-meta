@@ -1108,41 +1108,41 @@ window.comprarProductoPorId = function(productId) {
     const fallbacks = {
       'capa-catastral-urbana-granada': {
         id: 'capa-catastral-urbana-granada',
-        name: 'Capa Catastral Vectorial Urbana: Granada (Meta) 2026',
+        name: 'Shape Predial Vectorial Urbano: Granada (Meta) 2026',
         badge: '20.846 Predios Urbanos',
         priceDisplay: 'Cartografía SIG: $120.000 COP',
         priceValue: 120000,
-        format: 'Archivo KMZ Oficial para Google Earth & QGIS',
+        format: 'Archivo KMZ Oficial para Google Earth, QGIS & ArcGIS',
         targetAudience: 'Avaluadores Urbanos, Topógrafos y Peritos Catastrales',
         zipFile: 'U_TERRENO_GRANADA_2026.kmz'
       },
       'capa-catastral-rural-granada': {
         id: 'capa-catastral-rural-granada',
-        name: 'Capa Catastral Vectorial Rural: Granada (Meta) 2026',
+        name: 'Shape Predial Vectorial Rural: Granada (Meta) 2026',
         badge: '8.662 Predios Rurales',
         priceDisplay: 'Cartografía SIG: $120.000 COP',
         priceValue: 120000,
-        format: 'Archivo KMZ Oficial para Google Earth & QGIS',
+        format: 'Archivo KMZ Oficial para Google Earth, QGIS & ArcGIS',
         targetAudience: 'Avaluadores Rurales, Agrónomos e Ingenieros',
         zipFile: 'R_TERRENO_GRANADA_2026.kmz'
       },
       'capa-catastral-urbana-villavicencio': {
         id: 'capa-catastral-urbana-villavicencio',
-        name: 'Capa Catastral Vectorial Urbana: Villavicencio (Meta) 2026',
+        name: 'Shape Predial Vectorial Urbano: Villavicencio (Meta) 2026',
         badge: '142.264 Predios Urbanos',
         priceDisplay: 'Cartografía SIG: $140.000 COP',
         priceValue: 140000,
-        format: 'Archivo KMZ (Formal e Informal) para Google Earth & QGIS',
+        format: 'Archivo KMZ (Formal e Informal) para Google Earth, QGIS & ArcGIS',
         targetAudience: 'Avaluadores Urbanos y Peritos Colegiados RAA',
         zipFile: 'Capa_Catastral_Urbana_Villavicencio_2026.zip'
       },
       'capa-catastral-rural-villavicencio': {
         id: 'capa-catastral-rural-villavicencio',
-        name: 'Capa Catastral Vectorial Rural: Villavicencio (Meta) 2026',
+        name: 'Shape Predial Vectorial Rural: Villavicencio (Meta) 2026',
         badge: '34.279 Predios Rurales',
         priceDisplay: 'Cartografía SIG: $130.000 COP',
         priceValue: 130000,
-        format: 'Archivo KMZ (Formal e Informal) para Google Earth & QGIS',
+        format: 'Archivo KMZ (Formal e Informal) para Google Earth, QGIS & ArcGIS',
         targetAudience: 'Avaluadores Rurales y Peritos Catastrales',
         zipFile: 'Capa_Catastral_Rural_Villavicencio_2026.zip'
       }
@@ -1909,31 +1909,67 @@ function initGeovisorPericial() {
   let currentMuni = 'villavicencio';
   let currentZoneFilter = 'all';
 
+  // Shapes Prediales Masivas en Vivo (Canvas Ultra Rápido sin saturar memoria)
+  const cadastralLayers = {
+    granada_urbano: null,
+    granada_rural: null,
+    villavicencio_urbano: null,
+    villavicencio_rural: null
+  };
+  let activeVillavoSectorLayer = null;
+  let activeVillavoSectorId = null;
+
+  function matchesActiveSectorOrLayer(m) {
+    if (m.offerData.divipola !== '50001') return true; // Granada u otros
+
+    const hasSector = !!(activeVillavoSectorLayer && activeVillavoSectorId);
+    const isRuralActive = !!(cadastralLayers['villavicencio_rural'] && map.hasLayer(cadastralLayers['villavicencio_rural']));
+
+    if (!hasSector && !isRuralActive) {
+      return true;
+    }
+
+    if (hasSector) {
+      const npn = m.offerData.npn || '';
+      if (npn.startsWith('5000101') && npn.length >= 9) {
+        if (npn.substring(7, 9) === activeVillavoSectorId) return true;
+      } else if (activeVillavoSectorLayer.getBounds().contains(m.getLatLng())) {
+        return true;
+      }
+    }
+
+    if (isRuralActive && m.offerData.zoneType === 'rural') {
+      return true;
+    }
+
+    return false;
+  }
+
   function updateVisibleMarkers() {
     markersLayer.clearLayers();
+    const availableForMuni = [];
+
     pinMarkers.forEach(m => {
       const matchMuni = currentMuni === 'todos' || 
         (currentMuni === 'villavicencio' && m.offerData.divipola === '50001') ||
         (currentMuni === 'granada' && m.offerData.divipola === '50313');
       
+      if (!matchMuni || !matchesActiveSectorOrLayer(m)) return;
+
+      availableForMuni.push(m);
+
       const isAv = m.offerData.tipoRegistro === 'avaluo';
       const matchZone = currentZoneFilter === 'all' || 
         (currentZoneFilter === 'avaluo' && isAv) ||
         (currentZoneFilter === 'urbano' && m.offerData.zoneType === 'urbano' && !isAv) ||
         (currentZoneFilter === 'rural' && m.offerData.zoneType === 'rural' && !isAv);
 
-      if (matchMuni && matchZone) {
+      if (matchZone) {
         markersLayer.addLayer(m);
       }
     });
 
     // Actualizar contadores de los botones de filtro secundario (Todas, Urbanas, Rurales, Avalúos)
-    const availableForMuni = pinMarkers.filter(m => {
-      return currentMuni === 'todos' || 
-        (currentMuni === 'villavicencio' && m.offerData.divipola === '50001') ||
-        (currentMuni === 'granada' && m.offerData.divipola === '50313');
-    });
-
     const countAll = availableForMuni.length;
     const countUrb = availableForMuni.filter(m => m.offerData.zoneType === 'urbano' && m.offerData.tipoRegistro !== 'avaluo').length;
     const countRur = availableForMuni.filter(m => m.offerData.zoneType === 'rural' && m.offerData.tipoRegistro !== 'avaluo').length;
@@ -2120,13 +2156,6 @@ function initGeovisorPericial() {
     }
   };
 
-  // Capas Catastrales Masivas en Vivo (Canvas Ultra Rápido sin saturar memoria)
-  const cadastralLayers = {
-    granada_urbano: null,
-    granada_rural: null,
-    villavicencio_urbano: null,
-    villavicencio_rural: null
-  };
   const canvasRenderer = L.canvas({ padding: 0.5 });
 
   function showMapBanner(msg, isSuccess = true) {
@@ -2158,9 +2187,6 @@ function initGeovisorPericial() {
     '08': { nombre: 'Sector 08: Vanguardia urbana / Vía Restrepo', count: '590', tag: 'Vanguardia / Expansión', file: 'villavicencio_urbano_sec08.geojson' }
   };
 
-  let activeVillavoSectorLayer = null;
-  let activeVillavoSectorId = null;
-
   window.limpiarCapaVillavo = function() {
     if (activeVillavoSectorLayer && map.hasLayer(activeVillavoSectorLayer)) {
       map.removeLayer(activeVillavoSectorLayer);
@@ -2169,6 +2195,7 @@ function initGeovisorPericial() {
     activeVillavoSectorId = null;
     const sel = document.getElementById('select-sector-villavo');
     if (sel) sel.value = '';
+    updateVisibleMarkers();
     showMapBanner('ℹ️ Capa de sector urbano de Villavicencio removida');
   };
 
@@ -2192,6 +2219,7 @@ function initGeovisorPericial() {
       activeVillavoSectorLayer = cadastralLayers[cacheKey];
       activeVillavoSectorId = sectorId;
       activeVillavoSectorLayer.addTo(map);
+      updateVisibleMarkers();
       if (shouldFly) {
         map.flyToBounds(activeVillavoSectorLayer.getBounds(), { padding: [30, 30], maxZoom: 16, duration: 1 });
       }
@@ -2254,6 +2282,7 @@ function initGeovisorPericial() {
       activeVillavoSectorLayer = layer;
       activeVillavoSectorId = sectorId;
       layer.addTo(map);
+      updateVisibleMarkers();
 
       if (shouldFly) {
         map.flyToBounds(layer.getBounds(), { padding: [30, 30], maxZoom: 16, duration: 1 });
@@ -2322,6 +2351,7 @@ function initGeovisorPericial() {
         btn.style.backgroundColor = '';
       }
       showMapBanner(`ℹ️ Capa ${muniLabel} ${zoneName.toLowerCase()} ocultada del visor`);
+      updateVisibleMarkers();
       return;
     }
 
@@ -2334,6 +2364,7 @@ function initGeovisorPericial() {
         btn.style.backgroundColor = primaryColor;
       }
       showMapBanner(`✅ Capa ${muniLabel} ${zoneName} visible en el visor (${countText} predios)`);
+      updateVisibleMarkers();
       return;
     }
 
@@ -2396,6 +2427,7 @@ function initGeovisorPericial() {
 
       cadastralLayers[layerKey] = layer;
       layer.addTo(map);
+      updateVisibleMarkers();
 
       if (label) label.textContent = `✅ Ocultar ${muniLabel} (${isVillavo ? '26k' : (isUrb ? '20k' : '8.6k')})`;
       if (btn) {
@@ -2408,7 +2440,7 @@ function initGeovisorPericial() {
         map.flyToBounds(layer.getBounds(), { padding: [20, 20], maxZoom: 15, duration: 1 });
       }
     } catch (err) {
-      console.error('Error cargando capa catastral:', err);
+      console.error('Error cargando shape predial:', err);
       if (label) label.textContent = `Error cargando capa`;
       showMapBanner(`❌ Error cargando la capa: ${err.message}`, false);
     }
@@ -2751,7 +2783,7 @@ function initGeovisorPericial() {
 
             map.flyToBounds(highlight.getBounds(), { padding: [50, 50], maxZoom: 18, duration: 1.2 });
             setTimeout(() => highlight.openPopup(), 1300);
-            showMapBanner('🎯 ¡Predio encontrado en la capa catastral de Granada!');
+            showMapBanner('🎯 ¡Predio encontrado en la shape predial de Granada!');
             igacSuccess = true;
             if (searchBtn) {
               searchBtn.disabled = false;

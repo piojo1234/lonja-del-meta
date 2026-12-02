@@ -502,7 +502,7 @@ function initDataLonjaCatalog() {
         tabClientes.className = 'audience-tab-btn flex-1 py-3.5 px-6 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 text-slate-700 hover:text-slate-900 hover:bg-white/60';
       }
       if (ctxBadge) ctxBadge.textContent = '📐 DATALONJA PRO · METODOLOGÍA RAA, CARTOGRAFÍA & MERCADO';
-      if (ctxTitle) ctxTitle.textContent = 'Bancos de ofertas depuradas KMZ, capas catastrales y plantillas periciales para avaluadores';
+      if (ctxTitle) ctxTitle.textContent = 'Bancos de ofertas depuradas KMZ, shapes prediales y plantillas periciales para avaluadores';
       if (ctxDesc) ctxDesc.textContent = 'Herramientas de productividad pericial desarrolladas conforme a la Resolución IGAC 0941 de 2026 y Ley 1673. Accede a ofertas georreferenciadas con fichas depuradas, cartografía catastral y matrices econométricas.';
       const avaluadorCount = products.filter(p => p.audience === 'avaluador').length;
       if (ctxCount) ctxCount.textContent = `${avaluadorCount} Recursos Periciales`;
