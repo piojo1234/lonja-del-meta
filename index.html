@@ -368,10 +368,10 @@
 
         <!-- Right Header Actions (Desktop) -->
         <div class="hidden lg:flex items-center gap-3">
-          <a href="#cotizador" 
-             class="px-4 py-2.5 rounded-xl border border-slate-300 hover:border-slate-400 text-slate-700 hover:text-slate-900 text-xs font-bold transition">
+          <button type="button" data-open-cotizador
+             class="px-4 py-2.5 rounded-xl border border-slate-300 hover:border-slate-400 text-slate-700 hover:text-slate-900 text-xs font-bold transition cursor-pointer">
             Cotizar Honorarios
-          </a>
+          </button>
           <a href="https://wa.me/573123661758?text=Hola%2C%20Lonja%20de%20Aval%C3%BAos%20del%20Meta.%20Quisiera%20cotizar%20un%20servicio%20de%20aval%C3%BAo." 
              target="_blank" 
              rel="noopener noreferrer"
@@ -417,9 +417,9 @@
       </div>
 
       <div class="pt-4 border-t border-slate-200 space-y-2">
-        <a href="#cotizador" class="block w-full py-3 text-center text-sm font-bold text-slate-800 bg-slate-100 rounded-xl">
+        <button type="button" data-open-cotizador class="block w-full py-3 text-center text-sm font-bold text-slate-800 bg-slate-100 hover:bg-slate-200 rounded-xl transition cursor-pointer">
           Cotizar Honorarios
-        </a>
+        </button>
         <a href="https://wa.me/573123661758?text=Hola%2C%20Lonja%20de%20Aval%C3%BAos%20del%20Meta.%20Quisiera%20cotizar%20un%20servicio%20de%20aval%C3%BAo." 
            target="_blank" 
            rel="noopener noreferrer"
@@ -451,10 +451,7 @@
 
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-        
-        <!-- Columna Izquierda: Propuesta de Valor -->
-        <div class="lg:col-span-7 space-y-6 text-white">
+      <div class="max-w-3xl space-y-6 text-white">
           
           <!-- Etiqueta superior de acreditación -->
           <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-950/80 border border-emerald-500/40 text-emerald-300 text-xs font-semibold tracking-wide backdrop-blur-sm">
@@ -473,13 +470,20 @@
           </p>
 
           <!-- Botones de Acción Principales (CTAs) -->
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+          <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 pt-2">
+            <button type="button"
+                    data-open-cotizador
+                    class="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-white hover:bg-slate-100 active:bg-slate-200 text-slate-900 font-bold text-sm sm:text-base shadow-lg transition-all cursor-pointer">
+              <i data-lucide="calculator" class="w-5 h-5 text-emerald-700"></i>
+              <span>Calcular honorarios</span>
+            </button>
+
             <a href="https://wa.me/573123661758?text=Hola%2C%20Lonja%20de%20Aval%C3%BAos%20del%20Meta.%20Quiero%20cotizar%20mi%20aval%C3%BAo%20comercial." 
                target="_blank" 
                rel="noopener noreferrer"
                class="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white font-bold text-sm sm:text-base shadow-lg shadow-emerald-900/40 transition-all">
               <i data-lucide="message-circle" class="w-5 h-5"></i>
-              <span>Cotizar mi avalúo por WhatsApp</span>
+              <span>Cotizar por WhatsApp</span>
             </a>
 
             <a href="#tarifas" 
@@ -504,127 +508,6 @@
               <span><strong class="text-white">Cobertura en el Meta</strong> y red nacional de avaluadores aliados en toda Colombia.</span>
             </div>
           </div>
-
-        </div>
-
-        <!-- Columna Derecha: Cotizador Rápido de Honorarios (Caja Interactiva en Vanilla JS) -->
-        <div class="lg:col-span-5">
-          <aside aria-label="Cotizador de honorarios de avalúo" 
-                 class="w-full bg-white rounded-2xl shadow-xl border border-slate-200/90 overflow-hidden">
-            
-            <!-- Cabecera de la tarjeta -->
-            <div class="bg-slate-900 px-6 py-4 text-white">
-              <div class="flex items-center justify-between gap-2 mb-1">
-                <span class="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wider uppercase text-emerald-400">
-                  <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                  COTIZADOR EN LÍNEA · SIN COMPROMISO
-                </span>
-                <span class="text-[11px] text-slate-300 font-mono">
-                  Respuesta &lt; 15 min
-                </span>
-              </div>
-              <h3 class="text-base sm:text-lg font-bold leading-snug text-white">
-                Calcula el valor aproximado de tus honorarios
-              </h3>
-              <p class="text-xs text-slate-300 mt-1 leading-normal">
-                Selecciona qué necesitas y te indicamos el costo estimado del servicio y el tiempo de entrega.
-              </p>
-            </div>
-
-            <!-- Formulario interactivo -->
-            <div class="p-6 space-y-4">
-              
-              <!-- 1. Servicio -->
-              <div>
-                <label for="quote-service" class="block text-xs font-bold text-slate-700 mb-1.5">
-                  1. ¿Qué servicio necesitas?
-                </label>
-                <select id="quote-service" 
-                        class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 font-medium focus:border-blue-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 transition">
-                  <option value="vivienda">Avalúo de Casa o Apartamento (Urbano)</option>
-                  <option value="finca">Avalúo de Finca o Predio Rural</option>
-                  <option value="titulos">Estudio de Títulos (Revisar papeles antes de comprar)</option>
-                  <option value="paquete">Paquete Compra Segura (Avalúo + Estudio de Títulos)</option>
-                </select>
-              </div>
-
-              <!-- 2. Ubicación -->
-              <div>
-                <label for="quote-location" class="block text-xs font-bold text-slate-700 mb-1.5">
-                  2. ¿Dónde está ubicado el inmueble?
-                </label>
-                <select id="quote-location" 
-                        class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 font-medium focus:border-blue-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 transition">
-                  <option value="villavicencio">Villavicencio (Casco urbano) — Tarifa base</option>
-                  <option value="meta">Otro municipio del Meta (Restrepo, Acacías, Granada, etc.)</option>
-                  <option value="orinoquia">Otros departamentos de la Orinoquía (Casanare, Arauca, etc.)</option>
-                  <option value="nacional">Otra ciudad de Colombia (Bogotá, Medellín, Cali y más)</option>
-                </select>
-              </div>
-
-              <!-- 3. Finalidad -->
-              <div>
-                <label for="quote-purpose" class="block text-xs font-bold text-slate-700 mb-1.5">
-                  3. ¿Para qué necesitas el trámite?
-                </label>
-                <select id="quote-purpose" 
-                        class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 font-medium focus:border-blue-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 transition">
-                  <option value="credito">Solicitar crédito hipotecario o leasing</option>
-                  <option value="compraventa">Comprar o vender a precio justo</option>
-                  <option value="sucesion">Sucesión, herencia o divorcio</option>
-                  <option value="otro">Otro trámite notarial o personal</option>
-                </select>
-              </div>
-
-              <!-- 4. Detalle Opcional -->
-              <div>
-                <label for="quote-detail" class="block text-xs font-bold text-slate-700 mb-1.5">
-                  Área aproximada o sector <span class="font-normal text-slate-400">(Opcional)</span>
-                </label>
-                <input id="quote-detail" 
-                       type="text" 
-                       placeholder="Ej. Apto 85 m² en Barzal o casa de 2 pisos"
-                       class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 transition">
-              </div>
-
-              <!-- Caja de Resultado Dinámico -->
-              <div class="rounded-xl bg-blue-50/90 border border-blue-200 p-4 space-y-2">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-[11px] font-bold uppercase tracking-wide text-blue-900">
-                    Honorarios estimados
-                  </span>
-                  <span id="quote-badge" class="inline-flex items-center rounded-full bg-blue-100 px-2.5 py-0.5 text-[10px] font-bold text-blue-800">
-                    Tarifa regulada Villavicencio
-                  </span>
-                </div>
-
-                <p id="quote-price" class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
-                  Desde $450.000 COP
-                </p>
-
-                <div class="flex items-center gap-1.5 text-xs text-slate-700 pt-0.5">
-                  <i data-lucide="clock" class="w-4 h-4 text-emerald-600 shrink-0"></i>
-                  <span><strong>Tiempo de entrega:</strong> <span id="quote-time">2 a 3 días hábiles tras la visita</span></span>
-                </div>
-              </div>
-
-              <!-- Botón CTA WhatsApp con mensaje prellenado -->
-              <a id="quote-whatsapp-btn" 
-                 href="#" 
-                 target="_blank" 
-                 rel="noopener noreferrer"
-                 class="w-full inline-flex items-center justify-center gap-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 px-5 py-3.5 text-sm font-bold text-white shadow-md shadow-emerald-600/20 transition-all text-decoration-none">
-                <i data-lucide="message-circle" class="w-5 h-5"></i>
-                <span>Solicitar cotización exacta por WhatsApp</span>
-              </a>
-
-              <!-- Nota de Protección Pericial y Habeas Data -->
-              <p class="text-[11px] leading-relaxed text-slate-500 text-center">
-                Este simulador estima el costo de nuestros honorarios profesionales. El valor comercial de tu propiedad se determina únicamente tras la inspección física del perito RAA.
-              </p>
-            </div>
-          </aside>
-        </div>
 
       </div>
 
@@ -1550,6 +1433,140 @@
 
 
   <!-- ======================================================================
+       12. MODAL POPUP: COTIZADOR RÁPIDO DE HONORARIOS
+       ====================================================================== -->
+  <div id="cotizador-modal"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="cotizador-modal-title"
+       class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm overflow-y-auto">
+    <aside aria-label="Cotizador de honorarios de avalúo"
+           class="relative w-full max-w-lg my-auto bg-white rounded-2xl shadow-2xl border border-slate-200/90 overflow-hidden">
+
+      <!-- Cabecera de la tarjeta -->
+      <div class="bg-slate-900 px-6 py-4 text-white">
+        <div class="flex items-center justify-between gap-2 mb-1">
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wider uppercase text-emerald-400">
+            <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            COTIZADOR EN LÍNEA · SIN COMPROMISO
+          </span>
+          <div class="flex items-center gap-3">
+            <span class="text-[11px] text-slate-300 font-mono hidden sm:inline">
+              Respuesta &lt; 15 min
+            </span>
+            <button type="button"
+                    id="close-cotizador-modal"
+                    aria-label="Cerrar calculadora de cotización"
+                    class="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition cursor-pointer">
+              <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+          </div>
+        </div>
+        <h3 id="cotizador-modal-title" class="text-base sm:text-lg font-bold leading-snug text-white">
+          Calcula el valor aproximado de tus honorarios
+        </h3>
+        <p class="text-xs text-slate-300 mt-1 leading-normal">
+          Selecciona qué necesitas y te indicamos el costo estimado del servicio y el tiempo de entrega.
+        </p>
+      </div>
+
+      <!-- Formulario interactivo -->
+      <div class="p-6 space-y-4">
+
+        <!-- 1. Servicio -->
+        <div>
+          <label for="quote-service" class="block text-xs font-bold text-slate-700 mb-1.5">
+            1. ¿Qué servicio necesitas?
+          </label>
+          <select id="quote-service"
+                  class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 font-medium focus:border-blue-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 transition">
+            <option value="vivienda">Avalúo de Casa o Apartamento (Urbano)</option>
+            <option value="finca">Avalúo de Finca o Predio Rural</option>
+            <option value="titulos">Estudio de Títulos (Revisar papeles antes de comprar)</option>
+            <option value="paquete">Paquete Compra Segura (Avalúo + Estudio de Títulos)</option>
+          </select>
+        </div>
+
+        <!-- 2. Ubicación -->
+        <div>
+          <label for="quote-location" class="block text-xs font-bold text-slate-700 mb-1.5">
+            2. ¿Dónde está ubicado el inmueble?
+          </label>
+          <select id="quote-location"
+                  class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 font-medium focus:border-blue-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 transition">
+            <option value="villavicencio">Villavicencio (Casco urbano) — Tarifa base</option>
+            <option value="meta">Otro municipio del Meta (Restrepo, Acacías, Granada, etc.)</option>
+            <option value="orinoquia">Otros departamentos de la Orinoquía (Casanare, Arauca, etc.)</option>
+            <option value="nacional">Otra ciudad de Colombia (Bogotá, Medellín, Cali y más)</option>
+          </select>
+        </div>
+
+        <!-- 3. Finalidad -->
+        <div>
+          <label for="quote-purpose" class="block text-xs font-bold text-slate-700 mb-1.5">
+            3. ¿Para qué necesitas el trámite?
+          </label>
+          <select id="quote-purpose"
+                  class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 font-medium focus:border-blue-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 transition">
+            <option value="credito">Solicitar crédito hipotecario o leasing</option>
+            <option value="compraventa">Comprar o vender a precio justo</option>
+            <option value="sucesion">Sucesión, herencia o divorcio</option>
+            <option value="otro">Otro trámite notarial o personal</option>
+          </select>
+        </div>
+
+        <!-- 4. Detalle Opcional -->
+        <div>
+          <label for="quote-detail" class="block text-xs font-bold text-slate-700 mb-1.5">
+            Área aproximada o sector <span class="font-normal text-slate-400">(Opcional)</span>
+          </label>
+          <input id="quote-detail"
+                 type="text"
+                 placeholder="Ej. Apto 85 m² en Barzal o casa de 2 pisos"
+                 class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 transition">
+        </div>
+
+        <!-- Caja de Resultado Dinámico -->
+        <div class="rounded-xl bg-blue-50/90 border border-blue-200 p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-wide text-blue-900">
+              Honorarios estimados
+            </span>
+            <span id="quote-badge" class="inline-flex items-center rounded-full bg-blue-100 px-2.5 py-0.5 text-[10px] font-bold text-blue-800">
+              Tarifa regulada Villavicencio
+            </span>
+          </div>
+
+          <p id="quote-price" class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+            Desde $450.000 COP
+          </p>
+
+          <div class="flex items-center gap-1.5 text-xs text-slate-700 pt-0.5">
+            <i data-lucide="clock" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+            <span><strong>Tiempo de entrega:</strong> <span id="quote-time">2 a 3 días hábiles tras la visita</span></span>
+          </div>
+        </div>
+
+        <!-- Botón CTA WhatsApp con mensaje prellenado -->
+        <a id="quote-whatsapp-btn"
+           href="#"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="w-full inline-flex items-center justify-center gap-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 px-5 py-3.5 text-sm font-bold text-white shadow-md shadow-emerald-600/20 transition-all text-decoration-none">
+          <i data-lucide="message-circle" class="w-5 h-5"></i>
+          <span>Solicitar cotización exacta por WhatsApp</span>
+        </a>
+
+        <!-- Nota de Protección Pericial y Habeas Data -->
+        <p class="text-[11px] leading-relaxed text-slate-500 text-center">
+          Este simulador estima el costo de nuestros honorarios profesionales. El valor comercial de tu propiedad se determina únicamente tras la inspección física del perito RAA.
+        </p>
+      </div>
+    </aside>
+  </div>
+
+
+  <!-- ======================================================================
        LÓGICA JAVASCRIPT NATIVA EN LÍNEA
        ====================================================================== -->
   <script>
@@ -1739,6 +1756,54 @@
         // Inicializar al cargar
         updateQuoteCalculator();
       }
+
+      // 4b. Modal Popup del Cotizador
+      const cotizadorModal = document.getElementById('cotizador-modal');
+      const closeCotizadorBtn = document.getElementById('close-cotizador-modal');
+      const openCotizadorBtns = document.querySelectorAll('[data-open-cotizador]');
+
+      function openCotizadorModal() {
+        if (!cotizadorModal) return;
+        cotizadorModal.classList.remove('hidden');
+        cotizadorModal.classList.add('flex');
+        document.body.classList.add('overflow-hidden');
+        if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+          mobileMenu.classList.add('hidden');
+          if (iconBars) iconBars.classList.remove('hidden');
+          if (iconX) iconX.classList.add('hidden');
+          if (mobileMenuBtn) mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        }
+        if (serviceSelect) serviceSelect.focus();
+      }
+
+      function closeCotizadorModal() {
+        if (!cotizadorModal) return;
+        cotizadorModal.classList.add('hidden');
+        cotizadorModal.classList.remove('flex');
+        document.body.classList.remove('overflow-hidden');
+      }
+
+      openCotizadorBtns.forEach(btn => {
+        btn.addEventListener('click', openCotizadorModal);
+      });
+
+      if (closeCotizadorBtn) {
+        closeCotizadorBtn.addEventListener('click', closeCotizadorModal);
+      }
+
+      if (cotizadorModal) {
+        cotizadorModal.addEventListener('click', function (e) {
+          if (e.target === cotizadorModal) {
+            closeCotizadorModal();
+          }
+        });
+      }
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && cotizadorModal && !cotizadorModal.classList.contains('hidden')) {
+          closeCotizadorModal();
+        }
+      });
 
       // 5. Formulario de Contacto Directo (#form-contacto-whatsapp)
       const contactForm = document.getElementById('form-contacto-whatsapp');
