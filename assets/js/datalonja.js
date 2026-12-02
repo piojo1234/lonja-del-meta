@@ -186,7 +186,7 @@ const LonjaModal = {
 
           <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-emerald-200/60">
             <span class="text-[11px] text-slate-600 font-medium">
-              ⚡ Ficha pericial oficial conforme a la Resolución IGAC 620 de 2008 y Ley 1673.
+              ⚡ Ficha pericial oficial conforme a la Resolución IGAC 0941 de 2026 y Ley 1673.
             </span>
             <button id="btn-sample-unlock-direct" class="w-full sm:w-auto px-4 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white font-mono-tech text-xs font-bold uppercase tracking-wider rounded-xl shadow-md flex items-center justify-center gap-2 transition-all">
               <i data-lucide="unlock" class="w-4 h-4 text-emerald-200"></i>
@@ -250,7 +250,7 @@ const LonjaModal = {
             <label class="block text-[11px] font-mono-tech uppercase font-bold text-slate-700">
               Selecciona tu Modalidad de Desbloqueo:
             </label>
-            <span class="text-[10px] font-mono-tech text-emerald-700 font-bold">Res. IGAC 620 / Ley 1673</span>
+            <span class="text-[10px] font-mono-tech text-emerald-700 font-bold">Res. IGAC 0941 / Ley 1673</span>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
@@ -279,7 +279,7 @@ const LonjaModal = {
               <h4 class="font-display font-extrabold text-xs text-slate-900 mb-0.5">Pack Trío Mercado</h4>
               <span class="font-display font-black text-base text-slate-900 block mb-1">$ 18.000 COP</span>
               <p class="text-[11px] text-slate-600 leading-tight">
-                Esta ficha + 2 a tu elección ($6.000 c/u). Cumple mínimo de la Res. IGAC 620.
+                Esta ficha + 2 a tu elección ($6.000 c/u). Cumple mínimo de la Res. IGAC 0941.
               </p>
             </div>
 
@@ -666,7 +666,7 @@ const LonjaModal = {
             ${prod.name}
           </h2>
           <p class="text-xs sm:text-sm text-slate-200 mb-4 max-w-2xl leading-relaxed">
-            Has desbloqueado exitosamente todos los datos periciales confidenciales de la muestra <strong>${prod.offerId}</strong>. Datos investigados y foliados conforme a la Resolución IGAC 620 de 2008 y Ley 1673.
+            Has desbloqueado exitosamente todos los datos periciales confidenciales de la muestra <strong>${prod.offerId}</strong>. Datos investigados y foliados conforme a la Resolución IGAC 0941 de 2026 y Ley 1673.
           </p>
 
           <div class="flex flex-wrap items-center gap-3 pt-3 border-t border-white/20 font-mono-tech text-xs">
@@ -780,7 +780,7 @@ const LonjaModal = {
           Bóveda Pericial Desbloqueada
         </h2>
         <p class="text-xs sm:text-sm text-slate-200 mb-4 max-w-2xl leading-relaxed">
-          Has adquirido exitosamente la licencia profesional de <strong>${prod.name}</strong> emitida por la Lonja de Avalúos del Meta S.A.S. Los archivos están habilitados para descarga directa y uso conforme a la Ley 1673 de 2013 y Res. IGAC 620 de 2008.
+          Has adquirido exitosamente la licencia profesional de <strong>${prod.name}</strong> emitida por la Lonja de Avalúos del Meta S.A.S. Los archivos están habilitados para descarga directa y uso conforme a la Ley 1673 de 2013 y Res. IGAC 0941 de 2026.
         </p>
 
         <div class="flex flex-wrap items-center gap-3 pt-3 border-t border-white/20 font-mono-tech text-xs">
@@ -1418,7 +1418,7 @@ function initHomogenizationCalculator() {
     if (resultCv) resultCv.textContent = cv.toFixed(2) + ' %';
 
     if (cv <= 10) {
-      if (resultStatus) resultStatus.textContent = 'MUESTRA HOMOGÉNEA (CUMPLE RES. IGAC 620/2008)';
+      if (resultStatus) resultStatus.textContent = 'MUESTRA HOMOGÉNEA (CUMPLE RES. IGAC 0941/2026)';
       if (resultStatus) resultStatus.className = 'text-xs font-mono-tech text-emerald-800 font-bold';
       if (cvBadge) {
         cvBadge.textContent = '● MUESTRA HOMOGÉNEA (CV ≤ 10%)';

@@ -503,7 +503,7 @@ function initDataLonjaCatalog() {
       }
       if (ctxBadge) ctxBadge.textContent = '📐 DATALONJA PRO · METODOLOGÍA RAA, CARTOGRAFÍA & MERCADO';
       if (ctxTitle) ctxTitle.textContent = 'Bancos de ofertas depuradas KMZ, capas catastrales y plantillas periciales para avaluadores';
-      if (ctxDesc) ctxDesc.textContent = 'Herramientas de productividad pericial desarrolladas conforme a la Resolución IGAC 620 de 2008 y Ley 1673. Accede a ofertas georreferenciadas con fichas depuradas, cartografía catastral y matrices econométricas.';
+      if (ctxDesc) ctxDesc.textContent = 'Herramientas de productividad pericial desarrolladas conforme a la Resolución IGAC 0941 de 2026 y Ley 1673. Accede a ofertas georreferenciadas con fichas depuradas, cartografía catastral y matrices econométricas.';
       const avaluadorCount = products.filter(p => p.audience === 'avaluador').length;
       if (ctxCount) ctxCount.textContent = `${avaluadorCount} Recursos Periciales`;
     }
@@ -1002,7 +1002,7 @@ function initDataLonjaCatalog() {
           Bóveda Pericial Desbloqueada
         </h2>
         <p class="text-xs sm:text-sm text-slate-200 mb-4 max-w-2xl leading-relaxed">
-          Has adquirido exitosamente la licencia profesional de <strong>${prod.name}</strong> emitida por la Lonja de Avalúos del Meta S.A.S. Los archivos están habilitados para descarga directa y uso conforme a la Ley 1673 de 2013 y Res. IGAC 620 de 2008.
+          Has adquirido exitosamente la licencia profesional de <strong>${prod.name}</strong> emitida por la Lonja de Avalúos del Meta S.A.S. Los archivos están habilitados para descarga directa y uso conforme a la Ley 1673 de 2013 y Res. IGAC 0941 de 2026.
         </p>
 
         <div class="flex flex-wrap items-center gap-3 pt-3 border-t border-white/20 font-mono-tech text-xs">
@@ -1321,7 +1321,7 @@ function initHomogenizationCalculator() {
 
     if (resultStatus && cvBadge) {
       if (cv <= 10) {
-        resultStatus.innerHTML = `<span class="text-[#2C4A3E] font-bold">● VÁLIDO RAA</span> (CV ≤ 10% IGAC 620)`;
+        resultStatus.innerHTML = `<span class="text-[#2C4A3E] font-bold">● VÁLIDO RAA</span> (CV ≤ 10% IGAC 0941)`;
         cvBadge.className = 'px-1.5 py-0.2 rounded text-[9px] font-mono-tech bg-emerald-100 text-emerald-800 font-bold';
         cvBadge.textContent = '≤ 10% (VÁLIDO)';
       } else {

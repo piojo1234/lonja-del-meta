@@ -11,7 +11,7 @@ const LONJA_DATA = {
     subtitle: "Especialistas en avalúos y gestión catastral",
     nit: "901.482.391-4",
     raaRegistry: "AVAL-META-2026-CO",
-    lawReference: "Ley 1673 de 2013 • Decreto 556 de 2014 • Res. IGAC 620/2008",
+    lawReference: "Ley 1673 de 2013 • Decreto 556 de 2014 • Res. IGAC 0941/2026",
     phone: "+57 312 366 1758",
     phoneClean: "573123661758",
     email: "contacto@lonjadeavaluosdelmeta.com",
@@ -70,7 +70,7 @@ const LONJA_DATA = {
         "Modelación de capas en Sistemas de Información Geográfica (QGIS / ArcGIS)",
         "Estudios de afectación ambiental, rondas hídricas y retiros de protección"
       ],
-      standards: "IGAC Res. 620/2008 • Catastro Multipropósito",
+      standards: "IGAC Res. 0941/2026 • Catastro Multipropósito",
       timeline: "4 a 7 días hábiles",
       tag: "Geotecnología"
     },
@@ -216,7 +216,7 @@ const LONJA_DATA = {
         "3 Fichas Técnicas individuales en PDF con cálculo de valor residual y factor de negociación",
         "Archivo KMZ georreferenciado con fotos de fachada incrustadas para Google Earth y QGIS",
         "Coordenadas GPS de precisión, folio y verificación telefónica de cada oferente",
-        "Cumplimiento total de requisitos metodológicos de la Resolución IGAC 620 de 2008 y 0941 de 2026",
+        "Cumplimiento total de requisitos metodológicos de la Resolución IGAC 0941 de 2026",
         "Licencia de uso pericial para incorporar como anexo formal en tus informes periciales"
       ],
       samplePreview: {
@@ -387,7 +387,7 @@ const LONJA_DATA = {
       deliverables: [
         "1 Ficha Técnica comercial oficial en PDF de alta resolución sin censura",
         "Teléfono de contacto verificado y nombre del oferente / propietario",
-        "Valor residual de terreno por m² depurado bajo Res. IGAC 620 de 2008",
+        "Valor residual de terreno por m² depurado bajo Res. IGAC 0941 de 2026",
         "Punto georreferenciado en KMZ para Google Earth Pro",
         "Licencia de uso pericial individual con folio RAA"
       ],
@@ -420,7 +420,7 @@ const LONJA_DATA = {
         "6 Fichas Técnicas individuales en PDF con cálculo de valor residual y factor de negociación",
         "Archivo KMZ georreferenciado con fotos de fachada incrustadas para Google Earth y QGIS",
         "Coordenadas GPS de precisión, folio y teléfono de contacto verificado de cada oferente",
-        "Cumplimiento total de requisitos metodológicos de la Resolución IGAC 620 de 2008",
+        "Cumplimiento total de requisitos metodológicos de la Resolución IGAC 0941 de 2026",
         "Licencia de uso pericial para incorporar como anexo formal en tus informes periciales"
       ],
       samplePreview: {
@@ -525,7 +525,7 @@ const LONJA_DATA = {
       deliverables: [
         "1 Ficha Técnica comercial oficial en PDF de alta resolución sin censura",
         "Teléfono de contacto verificado y datos de localización de la oferta",
-        "Valor residual de terreno por m² depurado bajo Res. IGAC 620 de 2008 / Res. 0941 de 2026",
+        "Valor residual de terreno por m² depurado bajo Res. IGAC 0941 de 2026",
         "Punto georreferenciado en KMZ para Google Earth Pro",
         "Licencia de uso pericial individual con folio RAA"
       ],
