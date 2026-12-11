@@ -16,6 +16,13 @@ document.addEventListener('DOMContentLoaded', () => {
 /* ==========================================================================
    SISTEMA DE MODAL PERICIAL & BÓVEDA CON CLAVE / WOMPI (GLOBAL)
    ========================================================================== */
+const FREE_SAMPLE_OFFER_ID = '50001-OF0066_26';
+const WOMPI_CONFIG = {
+  publicKey: 'pub_prod_B0Tbc53yILHVnQdXQXZYXedAFiT1P384', // Llave pública Wompi (NUNCA poner prv_ ni integrity secret aquí)
+  signatureEndpoint: '/api/wompi-signature.php', // Endpoint backend que calcula monto oficial y firma SHA-256
+  licenseVerifyEndpoint: '' // Endpoint backend para validar licencias emitidas
+};
+
 const LonjaModal = {
   getBackdrop() {
     return document.getElementById('datalonja-modal-backdrop');
@@ -131,7 +138,7 @@ const LonjaModal = {
             <div class="flex flex-col gap-2">
               <button id="btn-open-checkout-sim" class="btn-brutalist w-full bg-emerald-600 hover:bg-emerald-700 text-white py-3.5 px-4 font-bold text-xs sm:text-sm text-center flex items-center justify-center gap-2 rounded-xl shadow-lg transition-all">
                 <i data-lucide="key" class="w-4 h-4 text-emerald-200"></i>
-                <span>Simular Pago & Desbloqueo por Clave</span>
+                <span>Pagar con Wompi o Activar Licencia</span>
               </button>
               <a href="https://wa.me/573123661758?text=${encodeURIComponent(whatsappText)}" target="_blank" rel="noopener" class="btn-brutalist w-full bg-[#0C2F5A] hover:bg-[#1E3A8A] text-white py-2.5 px-4 font-bold text-xs text-center flex items-center justify-center gap-2 rounded-xl shadow-md">
                 <i data-lucide="message-circle" class="w-4 h-4 text-emerald-300"></i>
@@ -227,8 +234,8 @@ const LonjaModal = {
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
             <div class="flex items-center gap-2">
               ${zoneBadge}
-              <span class="text-xs font-mono-tech text-amber-800 bg-amber-100 border border-amber-300 px-2 py-0.5 rounded font-bold">
-                MODO PRUEBA (DEMO)
+              <span class="text-xs font-mono-tech text-indigo-800 bg-indigo-100 border border-indigo-300 px-2 py-0.5 rounded font-bold">
+                CHECKOUT SEGURO · WOMPI
               </span>
             </div>
             <span class="text-xs font-mono-tech font-bold text-slate-500">
@@ -299,28 +306,23 @@ const LonjaModal = {
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-5">
-          <!-- Panel 1: Modo Prueba (Validación por Clave) -->
+          <!-- Panel 1: Activación por Licencia Autorizada -->
           <div class="bg-gradient-to-br from-white to-emerald-50/50 p-5 border-2 border-emerald-600/60 rounded-2xl flex flex-col justify-between shadow-sm">
             <div>
               <div class="flex items-center gap-2 mb-2">
                 <span class="w-6 h-6 rounded-full bg-[#0C2F5A] text-white text-xs font-bold flex items-center justify-center font-mono-tech">1</span>
                 <h4 class="text-xs font-mono-tech uppercase tracking-wider text-slate-900 font-black">
-                  Modo Prueba: Desbloqueo por Clave
+                  Activación por Licencia
                 </h4>
               </div>
 
               <p class="text-xs text-slate-600 mb-3 leading-relaxed">
-                Ingresa tu clave de licencia autorizada o usa la clave demo para evaluar la muestra inmediatamente:
+                Si ya adquiriste una licencia o PIN de acceso con La Lonja, ingrésalo aquí para habilitar tu descarga:
               </p>
 
               <div class="mb-3">
-                <button id="btn-quick-fill-key" type="button" class="w-full mb-2.5 py-1.5 px-3 bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 rounded-xl text-xs font-mono-tech font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-sm">
-                  <i data-lucide="key" class="w-3.5 h-3.5 text-amber-700"></i>
-                  <span>Autocompletar Clave Demo: <strong>LONJA2026</strong></span>
-                </button>
-
-                <label class="block text-[11px] font-mono-tech font-bold text-slate-700 mb-1">Clave de Licencia / PIN:</label>
-                <input type="text" id="sim-key-input" placeholder="Ej: LONJA2026" class="w-full text-sm font-mono-tech uppercase font-bold p-3 bg-white border-2 border-emerald-600/70 rounded-xl focus:outline-none focus:border-emerald-600 tracking-wider shadow-inner" />
+                <label class="block text-[11px] font-mono-tech font-bold text-slate-700 mb-1">Código de Licencia / PIN:</label>
+                <input type="text" id="sim-key-input" placeholder="Ingresa tu código de licencia" class="w-full text-sm font-mono-tech uppercase font-bold p-3 bg-white border-2 border-emerald-600/70 rounded-xl focus:outline-none focus:border-emerald-600 tracking-wider shadow-inner" />
                 
                 <p id="key-error-msg" class="text-xs text-rose-600 font-mono-tech font-bold mt-2 hidden"></p>
               </div>
@@ -329,10 +331,10 @@ const LonjaModal = {
             <div>
               <button id="btn-submit-key" class="btn-brutalist w-full bg-emerald-700 hover:bg-emerald-800 text-white font-mono-tech text-xs font-bold uppercase tracking-wider py-3.5 px-4 rounded-xl shadow-md flex items-center justify-center gap-2 transition-all">
                 <i data-lucide="unlock" class="w-4 h-4 text-emerald-200"></i>
-                <span id="btn-key-text">Validar Clave & Ver Ficha ($7.000 COP)</span>
+                <span id="btn-key-text">Validar Licencia & Ver Ficha ($7.000 COP)</span>
               </button>
               <span class="text-[10px] text-center text-slate-500 font-mono-tech block mt-2">
-                Claves aceptadas: LONJA2026 · GRANADA2026 · VILLAVO2026 · FICHA7K
+                Validación segura contra servidor · Ninguna clave se almacena en el navegador
               </span>
             </div>
           </div>
@@ -369,8 +371,9 @@ const LonjaModal = {
                 <i data-lucide="credit-card" class="w-4 h-4 text-emerald-400"></i>
                 <span id="btn-wompi-text">Pagar $7.000 COP con Wompi</span>
               </button>
+              <p id="wompi-status-msg" class="text-[11px] text-amber-700 font-mono-tech font-bold mt-2 hidden"></p>
               <span class="text-[10px] text-center text-slate-400 font-mono-tech block mt-2">
-                ⚡ En demo simula la confirmación bancaria en 1 segundo
+                🔒 Pago procesado directamente por Wompi Bancolombia
               </span>
             </div>
           </div>
@@ -402,11 +405,11 @@ const LonjaModal = {
       const totalDisplay = modalBody.querySelector('#checkout-price-display');
       const btnKeyText = modalBody.querySelector('#btn-key-text');
       const btnWompiText = modalBody.querySelector('#btn-wompi-text');
-      const btnQuickKey = modalBody.querySelector('#btn-quick-fill-key');
       const keyInput = modalBody.querySelector('#sim-key-input');
       const keyError = modalBody.querySelector('#key-error-msg');
       const btnSubmitKey = modalBody.querySelector('#btn-submit-key');
       const btnWompi = modalBody.querySelector('#btn-submit-wompi-sim');
+      const wompiStatusMsg = modalBody.querySelector('#wompi-status-msg');
       const btnClose = modalBody.querySelector('#btn-close-modal-sheet');
 
       function updatePkgUI(type) {
@@ -444,43 +447,91 @@ const LonjaModal = {
       if (cardTrio) cardTrio.addEventListener('click', () => updatePkgUI('trio'));
       if (cardFull) cardFull.addEventListener('click', () => updatePkgUI('full'));
 
-      if (btnQuickKey && keyInput) {
-        btnQuickKey.addEventListener('click', () => {
-          keyInput.value = 'LONJA2026';
-          keyInput.focus();
-        });
-      }
-
       if (btnSubmitKey && keyInput) {
-        btnSubmitKey.addEventListener('click', () => {
+        btnSubmitKey.addEventListener('click', async () => {
           const val = (keyInput.value || '').trim().toUpperCase();
-          if (val === 'LONJA2026' || val === 'GRANADA2026' || val === 'VILLAVO2026' || val === 'VILLAVICENCIO2026' || val === 'FICHA7K' || val === 'PERITO2026' || val === 'PRUEBA2026' || val.startsWith('LONJA-') || val.startsWith('FICHA-')) {
-            if (selectedPackage.type === 'single') {
-              this.renderVault(prod, val);
+          if (!val) {
+            keyError.textContent = 'Ingresa un código de licencia válido.';
+            keyError.classList.remove('hidden');
+            return;
+          }
+          if (!WOMPI_CONFIG.licenseVerifyEndpoint) {
+            keyError.textContent = 'Validación de licencias pendiente de conectar al servidor. Compra directa por WhatsApp o Wompi.';
+            keyError.classList.remove('hidden');
+            return;
+          }
+          try {
+            const resp = await fetch(WOMPI_CONFIG.licenseVerifyEndpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ code: val, productId: prod.id, packageType: selectedPackage.type })
+            });
+            const data = await resp.json();
+            if (resp.ok && data && data.valid) {
+              if (selectedPackage.type === 'single') {
+                this.renderVault(prod, val);
+              } else {
+                this.renderVault({ ...prod, isSingleOffer: false, isPackOfertas: true, isCombo: false, name: selectedPackage.name, priceDisplay: selectedPackage.priceText }, val);
+              }
             } else {
-              this.renderVault({ ...prod, isSingleOffer: false, isPackOfertas: true, isCombo: false, name: selectedPackage.name, priceDisplay: selectedPackage.priceText }, val);
+              keyError.textContent = '❌ Código de licencia no válido o expirado.';
+              keyError.classList.remove('hidden');
             }
-          } else {
-            keyError.textContent = '❌ Clave de prueba no válida. Usa la clave demo: LONJA2026';
+          } catch (_) {
+            keyError.textContent = '❌ No se pudo verificar la licencia en este momento.';
             keyError.classList.remove('hidden');
           }
         });
       }
 
       if (btnWompi) {
-        btnWompi.addEventListener('click', () => {
+        btnWompi.addEventListener('click', async () => {
+          if (!WOMPI_CONFIG.publicKey || !WOMPI_CONFIG.signatureEndpoint) {
+            if (wompiStatusMsg) {
+              wompiStatusMsg.textContent = '⚠️ Pasarela Wompi pendiente de configurar (llave pública y endpoint de firma). Usa WhatsApp mientras tanto.';
+              wompiStatusMsg.classList.remove('hidden');
+            }
+            return;
+          }
           btnWompi.disabled = true;
           btnWompi.classList.add('opacity-75');
-          if (btnWompiText) btnWompiText.textContent = 'Conectando con Wompi Bancolombia...';
-          
-          setTimeout(() => {
-            const generatedTrx = `WOMPI-TRX-${Math.floor(100000 + Math.random() * 900000)}`;
-            if (selectedPackage.type === 'single') {
-              this.renderVault(prod, generatedTrx);
-            } else {
-              this.renderVault({ ...prod, isSingleOffer: false, isPackOfertas: true, isCombo: false, name: selectedPackage.name, priceDisplay: selectedPackage.priceText }, generatedTrx);
+          if (btnWompiText) btnWompiText.textContent = 'Iniciando Wompi Bancolombia...';
+          try {
+            const sigResp = await fetch(WOMPI_CONFIG.signatureEndpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ productId: prod.id, packageType: selectedPackage.type, offerId: prod.offerId })
+            });
+            const sigData = await sigResp.json();
+            if (!sigResp.ok || !sigData.signature || !sigData.reference || !sigData.amountInCents || typeof WidgetCheckout === 'undefined') {
+              throw new Error('Wompi no disponible');
             }
-          }, 1100);
+            const checkout = new WidgetCheckout({
+              currency: sigData.currency || 'COP',
+              amountInCents: sigData.amountInCents,
+              reference: sigData.reference,
+              publicKey: WOMPI_CONFIG.publicKey,
+              signature: { integrity: sigData.signature }
+            });
+            checkout.open((result) => {
+              const tx = result && result.transaction;
+              if (tx && tx.status === 'APPROVED') {
+                if (selectedPackage.type === 'single') {
+                  this.renderVault(prod, tx.id);
+                } else {
+                  this.renderVault({ ...prod, isSingleOffer: false, isPackOfertas: true, isCombo: false, name: selectedPackage.name, priceDisplay: selectedPackage.priceText }, tx.id);
+                }
+              }
+            });
+          } catch (_) {
+            if (wompiStatusMsg) {
+              wompiStatusMsg.textContent = '❌ No se pudo iniciar Wompi. Intenta de nuevo o compra por WhatsApp.';
+              wompiStatusMsg.classList.remove('hidden');
+            }
+          } finally {
+            btnWompi.disabled = false;
+            btnWompi.classList.remove('opacity-75');
+          }
         });
       }
 
@@ -499,15 +550,15 @@ const LonjaModal = {
           <span class="text-xs font-mono-tech px-2.5 py-0.5 bg-emerald-700 text-white font-bold rounded-md uppercase">
             PASARELA DE PAGO & ACTIVACIÓN
           </span>
-          <span class="text-xs font-mono-tech text-slate-500 font-bold">
-            AMBIENTE SANDBOX / DEMO
+          <span class="text-xs font-mono-tech text-indigo-700 font-bold">
+            WOMPI BANCOLOMBIA · PRODUCCIÓN
           </span>
         </div>
         <h2 class="font-display font-black text-2xl text-slate-900 leading-tight">
           Adquisición de Licencia: ${prod.name}
         </h2>
         <p class="text-xs text-slate-600 mt-1">
-          Simula el proceso de compra de un avaluador o ingresa directamente tu clave de acceso.
+          Paga en línea con Wompi (PSE / Nequi / Bancolombia / Tarjeta) o ingresa tu licencia autorizada.
         </p>
       </div>
 
@@ -518,7 +569,7 @@ const LonjaModal = {
             <div class="flex items-center gap-2 mb-3">
               <span class="w-6 h-6 rounded-full bg-[#0C2F5A] text-white text-xs font-bold flex items-center justify-center">1</span>
               <h4 class="text-xs font-mono-tech uppercase tracking-wider text-slate-800 font-bold">
-                Simular Pago en Línea (PSE / Tarjeta / Nequi)
+                Pago en Línea con Wompi (PSE / Tarjeta / Nequi)
               </h4>
             </div>
 
@@ -538,7 +589,7 @@ const LonjaModal = {
                 </div>
               </div>
               <div>
-                <label class="block text-[11px] font-mono-tech font-bold text-slate-600 mb-1">Método de Pago Simulado:</label>
+                <label class="block text-[11px] font-mono-tech font-bold text-slate-600 mb-1">Método de Pago Preferido:</label>
                 <select id="sim-payment-method" class="w-full text-xs p-2.5 bg-white border border-slate-300 rounded-lg font-sans focus:outline-none focus:border-[#0C2F5A]">
                   <option value="bancolombia">Transferencia Bancolombia / QR (0% Comisión)</option>
                   <option value="nequi">Nequi / Daviplata Instantáneo</option>
@@ -554,9 +605,10 @@ const LonjaModal = {
             </div>
           </div>
 
-          <button id="btn-submit-sim-payment" class="btn-brutalist w-full bg-emerald-700 hover:bg-emerald-800 text-white font-mono-tech text-xs font-bold uppercase tracking-wider py-3.5 px-4 rounded-xl shadow-md flex items-center justify-center gap-2 transition-all">
-            <i data-lucide="shield-check" class="w-4 h-4 text-emerald-200"></i>
-            <span id="btn-sim-text">Aprobar Pago Simulado & Desbloquear</span>
+          <p id="cat-wompi-error" class="text-xs text-amber-700 font-mono-tech font-bold mb-2 hidden"></p>
+          <button id="btn-submit-sim-payment" class="btn-brutalist w-full bg-[#1E1B4B] hover:bg-[#2E1065] text-white font-mono-tech text-xs font-bold uppercase tracking-wider py-3.5 px-4 rounded-xl shadow-md flex items-center justify-center gap-2 transition-all">
+            <i data-lucide="credit-card" class="w-4 h-4 text-emerald-300"></i>
+            <span id="btn-sim-text">Pagar con Wompi Bancolombia</span>
           </button>
         </div>
 
@@ -571,18 +623,12 @@ const LonjaModal = {
             </div>
 
             <p class="text-xs text-slate-600 mb-4 leading-relaxed">
-              Si ya adquiriste la licencia por transferencia, WhatsApp o eres cliente de demostración, ingresa tu clave o usa la clave maestra de prueba:
+              Si ya adquiriste tu licencia por Wompi o WhatsApp, ingresa el código de activación recibido:
             </p>
 
             <div class="mb-4">
-              <label class="block text-[11px] font-mono-tech font-bold text-slate-700 mb-1">Clave de Licencia / PIN:</label>
-              <input type="text" id="sim-key-input" placeholder="Ej: LONJA2026" class="w-full text-sm font-mono-tech uppercase font-bold p-3 bg-white border-2 border-emerald-600/60 rounded-xl focus:outline-none focus:border-emerald-600 tracking-wider" />
-              <div class="mt-2 p-2 bg-amber-50 border border-amber-200 rounded-lg">
-                <p class="text-[11px] font-mono-tech text-amber-900 flex items-center gap-1.5">
-                  <i data-lucide="key" class="w-3.5 h-3.5 shrink-0 text-amber-700"></i>
-                  <span><strong>Claves de Prueba:</strong> <code class="bg-amber-100 px-1.5 py-0.5 rounded font-bold">LONJA2026</code> o <code class="bg-amber-100 px-1.5 py-0.5 rounded font-bold">GRANADA2026</code></span>
-                </p>
-              </div>
+              <label class="block text-[11px] font-mono-tech font-bold text-slate-700 mb-1">Código de Licencia / PIN:</label>
+              <input type="text" id="sim-key-input" placeholder="Ingresa tu código de licencia" class="w-full text-sm font-mono-tech uppercase font-bold p-3 bg-white border-2 border-emerald-600/60 rounded-xl focus:outline-none focus:border-emerald-600 tracking-wider" />
               <p id="key-error-msg" class="text-xs text-rose-600 font-mono-tech font-bold mt-2 hidden"></p>
             </div>
           </div>
@@ -613,26 +659,83 @@ const LonjaModal = {
       btnBack.addEventListener('click', () => this.openProduct(prod));
     }
 
+    const catWompiError = modalBody.querySelector('#cat-wompi-error');
     if (btnSubmitPayment) {
-      btnSubmitPayment.addEventListener('click', () => {
+      btnSubmitPayment.addEventListener('click', async () => {
+        if (!WOMPI_CONFIG.publicKey || !WOMPI_CONFIG.signatureEndpoint) {
+          if (catWompiError) {
+            catWompiError.textContent = '⚠️ Pasarela Wompi pendiente de configurar (llave pública y endpoint de firma).';
+            catWompiError.classList.remove('hidden');
+          }
+          return;
+        }
         btnSubmitPayment.disabled = true;
         btnSubmitPayment.classList.add('opacity-75');
-        btnSimText.textContent = 'Procesando simulación bancaria...';
-
-        setTimeout(() => {
-          const generatedKey = `LONJA-GRANADA-${Math.floor(1000 + Math.random() * 9000)}`;
-          this.renderVault(prod, generatedKey);
-        }, 1100);
+        btnSimText.textContent = 'Iniciando Wompi Bancolombia...';
+        try {
+          const sigResp = await fetch(WOMPI_CONFIG.signatureEndpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ productId: prod.id })
+          });
+          const sigData = await sigResp.json();
+          if (!sigResp.ok || !sigData.signature || !sigData.reference || !sigData.amountInCents || typeof WidgetCheckout === 'undefined') {
+            throw new Error('Wompi no disponible');
+          }
+          const checkout = new WidgetCheckout({
+            currency: sigData.currency || 'COP',
+            amountInCents: sigData.amountInCents,
+            reference: sigData.reference,
+            publicKey: WOMPI_CONFIG.publicKey,
+            signature: { integrity: sigData.signature }
+          });
+          checkout.open((result) => {
+            const tx = result && result.transaction;
+            if (tx && tx.status === 'APPROVED') {
+              this.renderVault(prod, tx.id);
+            }
+          });
+        } catch (_) {
+          if (catWompiError) {
+            catWompiError.textContent = '❌ No se pudo iniciar Wompi en este momento.';
+            catWompiError.classList.remove('hidden');
+          }
+        } finally {
+          btnSubmitPayment.disabled = false;
+          btnSubmitPayment.classList.remove('opacity-75');
+          btnSimText.textContent = 'Pagar con Wompi Bancolombia';
+        }
       });
     }
 
     if (btnSubmitKey) {
-      btnSubmitKey.addEventListener('click', () => {
+      btnSubmitKey.addEventListener('click', async () => {
         const val = (keyInput.value || '').trim().toUpperCase();
-        if (val === 'LONJA2026' || val === 'GRANADA2026' || val === 'VILLAVO2026' || val === 'VILLAVICENCIO2026' || val === 'PERITO2026' || val.startsWith('LONJA-')) {
-          this.renderVault(prod, val);
-        } else {
-          keyError.textContent = '❌ Clave no válida. Usa la clave de prueba: LONJA2026';
+        if (!val) {
+          keyError.textContent = 'Ingresa un código de licencia válido.';
+          keyError.classList.remove('hidden');
+          return;
+        }
+        if (!WOMPI_CONFIG.licenseVerifyEndpoint) {
+          keyError.textContent = 'Validación de licencias pendiente de conectar al servidor.';
+          keyError.classList.remove('hidden');
+          return;
+        }
+        try {
+          const resp = await fetch(WOMPI_CONFIG.licenseVerifyEndpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ code: val, productId: prod.id })
+          });
+          const data = await resp.json();
+          if (resp.ok && data && data.valid) {
+            this.renderVault(prod, val);
+          } else {
+            keyError.textContent = '❌ Código de licencia no válido o expirado.';
+            keyError.classList.remove('hidden');
+          }
+        } catch (_) {
+          keyError.textContent = '❌ No se pudo verificar la licencia en este momento.';
           keyError.classList.remove('hidden');
         }
       });
@@ -652,9 +755,9 @@ const LonjaModal = {
         <div class="p-6 bg-gradient-to-br from-emerald-900 via-[#0C2F5A] to-slate-900 text-white rounded-2xl mb-6 shadow-xl relative overflow-hidden">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div class="flex items-center gap-2">
-              <span class="px-3 py-1 bg-emerald-500 text-slate-950 font-mono-tech text-xs font-black uppercase rounded-lg shadow-sm flex items-center gap-1.5">
+              <span class="px-3 py-1 ${prod.isFreeSample ? 'bg-amber-400 text-slate-950' : 'bg-emerald-500 text-slate-950'} font-mono-tech text-xs font-black uppercase rounded-lg shadow-sm flex items-center gap-1.5">
                 <i data-lucide="check-circle" class="w-4 h-4"></i>
-                <span>FICHA INDIVIDUAL DESBLOQUEADA · $7.000 COP</span>
+                <span>${prod.isFreeSample ? 'EJEMPLO GRATUITO ABIERTO · MUESTRA REAL' : 'FICHA INDIVIDUAL DESBLOQUEADA · $7.000 COP'}</span>
               </span>
             </div>
             <span class="font-mono-tech text-xs text-emerald-300 font-bold">
@@ -671,7 +774,7 @@ const LonjaModal = {
 
           <div class="flex flex-wrap items-center gap-3 pt-3 border-t border-white/20 font-mono-tech text-xs">
             <span class="text-slate-300">Licencia Pericial Individual:</span>
-            <span class="bg-white/10 px-2.5 py-1 rounded-md text-emerald-300 font-bold tracking-wider">${licenseKey || 'LONJA2026'}</span>
+            <span class="bg-white/10 px-2.5 py-1 rounded-md text-emerald-300 font-bold tracking-wider">${licenseKey || 'AUTORIZADO'}</span>
             <span class="text-slate-400">• Uso legal como anexo de tu informe</span>
           </div>
         </div>
@@ -801,7 +904,7 @@ const LonjaModal = {
 
         <div class="flex flex-wrap items-center gap-3 pt-3 border-t border-white/20 font-mono-tech text-xs">
           <span class="text-slate-300">Clave de Activación:</span>
-          <span class="bg-white/10 px-2.5 py-1 rounded-md text-emerald-300 font-bold tracking-wider">${licenseKey || 'LONJA2026'}</span>
+          <span class="bg-white/10 px-2.5 py-1 rounded-md text-emerald-300 font-bold tracking-wider">${licenseKey || 'AUTORIZADO'}</span>
           <span class="text-slate-400">• Válido para informes RAA ilimitados</span>
         </div>
       </div>
@@ -1349,7 +1452,7 @@ function initDataLonjaCatalog() {
             </button>
             <button class="btn-brutalist bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold py-2.5 px-3 rounded-xl shadow-md text-center flex items-center justify-center gap-1.5 sim-quick-btn" data-id="${item.id}">
               <i data-lucide="key" class="w-3.5 h-3.5 text-emerald-200"></i>
-              <span>Simular / Clave</span>
+              <span>Pagar / Licencia</span>
             </button>
           </div>
         </div>
@@ -1831,12 +1934,13 @@ function initGeovisorPericial() {
   marketOffers.forEach(o => {
     const isRural = o.zoneType === 'rural';
     const isAvaluo = o.tipoRegistro === 'avaluo';
-    const mainColor = isRural ? '#059669' : (isAvaluo ? '#7C3AED' : '#1E40AF');
-    const pulseColor = isRural ? 'rgba(16,185,129,0.35)' : (isAvaluo ? 'rgba(124,58,237,0.35)' : 'rgba(37,99,235,0.35)');
-    const badgeEmoji = isRural ? '🟢' : (isAvaluo ? '🟣' : '🔵');
-    const badgeText = isRural ? 'RURAL' : (isAvaluo ? 'AVALÚO' : 'URBANO');
-    const badgeBg = isRural ? '#065f46' : (isAvaluo ? '#5b21b6' : '#1e3a8a');
-    const badgeColor = isRural ? '#a7f3d0' : (isAvaluo ? '#e9d5ff' : '#bfdbfe');
+    const isFreeSample = o.id === FREE_SAMPLE_OFFER_ID;
+    const mainColor = isAvaluo ? '#7C3AED' : (isRural ? '#059669' : '#1E40AF');
+    const pulseColor = isAvaluo ? 'rgba(124,58,237,0.35)' : (isRural ? 'rgba(16,185,129,0.35)' : 'rgba(37,99,235,0.35)');
+    const badgeEmoji = isAvaluo ? '🟣' : (isRural ? '🟢' : '🔵');
+    const badgeText = isAvaluo ? (isRural ? 'AVALÚO RURAL' : 'AVALÚO') : (isRural ? 'RURAL' : 'URBANO');
+    const badgeBg = isAvaluo ? '#5b21b6' : (isRural ? '#065f46' : '#1e3a8a');
+    const badgeColor = isAvaluo ? '#e9d5ff' : (isRural ? '#a7f3d0' : '#bfdbfe');
 
     const badgeHtml = `<span style="background:${badgeBg}; color:${badgeColor}; padding:2px 7px; border-radius:4px; font-weight:bold; font-size:10px;">${badgeEmoji} ${badgeText} ${o.id}</span>`;
 
@@ -1863,11 +1967,17 @@ function initGeovisorPericial() {
 
     const popupHtml = `
       <div style="font-family:'Plus Jakarta Sans',sans-serif; width:285px; color:#1e293b; padding:2px;">
-        <!-- Contenedor de Imagen con Desenfoque Fuerte y Candado Central -->
+        <!-- Contenedor de Imagen (Libre para muestra ejemplo / Protegido para las demás) -->
         <div style="position:relative; border-radius:10px; overflow:hidden; margin-bottom:10px; height:130px; background:#0f172a;">
-          <img src="${o.foto}" alt="${o.name}" style="width:100%; height:100%; object-fit:cover; filter:blur(14px) brightness(0.65); transform:scale(1.15);" onerror="this.src='lonja_banner_full.jpg'">
+          <img src="${o.foto}" alt="${o.name}" style="width:100%; height:100%; object-fit:cover; ${isFreeSample ? '' : 'filter:blur(14px) brightness(0.65); transform:scale(1.15);'}" onerror="this.src='lonja_banner_full.jpg'">
           
-          <!-- Escudo Central de Protección -->
+          ${isFreeSample ? `
+          <div style="position:absolute; bottom:8px; left:8px; right:8px; display:flex; justify-content:space-between; align-items:center;">
+            <span style="background:#059669; color:#ffffff; font-family:'JetBrains Mono',monospace; font-size:9px; font-weight:800; padding:3px 7px; border-radius:6px; box-shadow:0 2px 8px rgba(0,0,0,0.4);">
+              ✨ EJEMPLO GRATIS · SIN CENSURA
+            </span>
+          </div>
+          ` : `
           <div style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:10px; background:rgba(15,23,42,0.45); backdrop-filter:blur(2px);">
             <div style="width:34px; height:34px; background:rgba(245,158,11,0.25); border:1.5px solid #F59E0B; border-radius:50%; display:flex; align-items:center; justify-content:center; margin-bottom:4px; font-size:16px; box-shadow:0 4px 12px rgba(0,0,0,0.5);">
               🔒
@@ -1879,6 +1989,7 @@ function initGeovisorPericial() {
               Se revela sin censura al desbloquear · $7.000 COP
             </span>
           </div>
+          `}
 
           <!-- Badge ID esquina superior -->
           <div style="position:absolute; top:8px; left:8px; z-index:10;">
@@ -1907,6 +2018,20 @@ function initGeovisorPericial() {
             <span style="color:#64748b;">Rango Referencial:</span>
             <span style="font-family:'JetBrains Mono',monospace; color:#2563eb; font-weight:bold;">${o.rangoEstimado}</span>
           </div>
+          ${isFreeSample ? `
+          <div style="display:flex; justify-content:space-between; border-bottom:1px solid #f1f5f9; padding-bottom:3px; margin-bottom:3px;">
+            <span style="color:#64748b;">Dirección:</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-weight:bold; color:#0f172a; max-width:165px; text-overflow:ellipsis; overflow:hidden; white-space:nowrap;">${o.addressReal || o.direccion}</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; border-bottom:1px solid #f1f5f9; padding-bottom:3px; margin-bottom:3px; background:#d1fae5; margin:-2px -4px 3px -4px; padding:3px 4px; border-radius:4px;">
+            <span style="color:#065f46; font-weight:bold;">Valor Unitario Exacto:</span>
+            <span style="font-family:'JetBrains Mono',monospace; color:#065f46; font-weight:bold;">${o.unitValueReal}</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="color:#64748b;">Contacto / Aviso:</span>
+            <span style="font-family:'JetBrains Mono',monospace; color:#059669; font-weight:bold;">${o.phoneReal || o.telefono}</span>
+          </div>
+          ` : `
           <div style="display:flex; justify-content:space-between; border-bottom:1px solid #f1f5f9; padding-bottom:3px; margin-bottom:3px; background:#fef3c7; margin:-2px -4px 3px -4px; padding:3px 4px; border-radius:4px;">
             <span style="color:#92400e; font-weight:bold;">Valor Unitario Exacto:</span>
             <span style="font-family:'JetBrains Mono',monospace; color:#92400e; font-weight:bold; display:flex; align-items:center; gap:3px;">
@@ -1919,12 +2044,13 @@ function initGeovisorPericial() {
               🔒 31* *** **** (Verificado)
             </span>
           </div>
+          `}
         </div>
 
         <!-- Botón de Desbloqueo Inmediato y Enlace IGAC -->
         <div style="display:flex; flex-direction:column; gap:4px;">
-          <button onclick="window.desbloquearOfertaIndividual('${o.id}')" style="width:100%; background:${mainColor}; hover:opacity:0.9; color:white; text-align:center; padding:8px 10px; border-radius:8px; font-size:11px; font-weight:800; font-family:'JetBrains Mono',monospace; border:none; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px; box-shadow:0 3px 8px rgba(0,0,0,0.25);">
-            <span>🔓 Desbloquear Ficha ($7.000) o Packs</span>
+          <button onclick="window.desbloquearOfertaIndividual('${o.id}')" style="width:100%; background:${isFreeSample ? '#059669' : mainColor}; color:white; text-align:center; padding:8px 10px; border-radius:8px; font-size:11px; font-weight:800; font-family:'JetBrains Mono',monospace; border:none; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px; box-shadow:0 3px 8px rgba(0,0,0,0.25);">
+            <span>${isFreeSample ? '👁️ Ver Ficha Completa Gratis (Ejemplo)' : '🔓 Desbloquear Ficha ($7.000) o Packs'}</span>
           </button>
           <a href="https://geoportal.igac.gov.co/contenido/consulta-catastral" target="_blank" rel="noopener noreferrer" style="width:100%; background:#0f172a; color:#93c5fd; text-align:center; padding:6px 8px; border-radius:6px; font-size:10px; font-weight:bold; text-decoration:none; display:flex; align-items:center; justify-content:center; gap:4px; border:1px solid #334155;" title="Contrastar este sector en el Geoportal Oficial del IGAC">
             <span>🔗 Contrastar en Geoportal IGAC ↗</span>
@@ -2026,15 +2152,17 @@ function initGeovisorPericial() {
 
     const btnGranada = document.getElementById('btn-muni-granada');
     const btnVillavo = document.getElementById('btn-muni-villavo');
+    const btnBogota = document.getElementById('btn-muni-bogota');
     const btnTodos = document.getElementById('btn-muni-todos');
     const title = document.getElementById('geovisor-muni-title');
     const countPill = document.getElementById('geovisor-count-pill');
     const input = document.getElementById('geovisor-codigo-input');
     const capasGranada = document.getElementById('capas-granada-group');
     const capasVillavo = document.getElementById('capas-villavo-group');
+    const capasBogota = document.getElementById('capas-bogota-group');
 
     // Resetear estilos de botones a inactivo
-    [btnGranada, btnVillavo, btnTodos].forEach(b => {
+    [btnGranada, btnVillavo, btnBogota, btnTodos].forEach(b => {
       if (!b) return;
       b.className = 'px-3.5 py-2 rounded-lg text-xs font-mono-tech font-bold transition-all flex items-center justify-center gap-1.5 bg-slate-900 text-slate-400 hover:text-white hover:bg-slate-800 border border-slate-800 min-h-[42px] sm:min-h-0';
     });
@@ -2062,6 +2190,34 @@ function initGeovisorPericial() {
         capasGranada.style.opacity = '0.65';
         capasGranada.className = 'p-3.5 rounded-xl bg-slate-950/50 border border-slate-800 transition-all flex flex-col justify-between gap-3';
       }
+      if (capasBogota) {
+        capasBogota.style.display = 'flex';
+        capasBogota.style.opacity = '0.65';
+        capasBogota.className = 'p-3.5 rounded-xl bg-slate-950/50 border border-slate-800 transition-all flex flex-col justify-between gap-3';
+      }
+    } else if (muniKey === 'bogota') {
+      setActiveBtn(btnBogota);
+      map.flyTo([4.648, -74.085], 12, { duration: 1.2 });
+      setTimeout(() => map.invalidateSize(), 300);
+      showMapBanner('📍 Centrado en Bogotá D.C. · Norma Urbana POT 555 (SDP en vivo)');
+      if (title) title.innerHTML = 'Visor Catastral y Norma Urbana: Bogotá D.C.';
+      if (countPill) countPill.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span><span>Norma POT 555 en Vivo · Bogotá D.C. (11001)</span>';
+      if (input) input.placeholder = 'Ingresa código predial nacional NUPRE de Bogotá (ej: 1100101...)';
+      if (capasBogota) {
+        capasBogota.style.display = 'flex';
+        capasBogota.style.opacity = '1';
+        capasBogota.className = 'p-3.5 rounded-xl bg-slate-950/80 border border-amber-500/60 ring-1 ring-amber-500/30 transition-all flex flex-col justify-between gap-3 shadow-lg';
+      }
+      if (capasVillavo) {
+        capasVillavo.style.display = 'flex';
+        capasVillavo.style.opacity = '0.65';
+        capasVillavo.className = 'p-3.5 rounded-xl bg-slate-950/50 border border-slate-800 transition-all flex flex-col justify-between gap-3';
+      }
+      if (capasGranada) {
+        capasGranada.style.display = 'flex';
+        capasGranada.style.opacity = '0.65';
+        capasGranada.className = 'p-3.5 rounded-xl bg-slate-950/50 border border-slate-800 transition-all flex flex-col justify-between gap-3';
+      }
     } else if (muniKey === 'todos') {
       setActiveBtn(btnTodos);
       map.flyTo([3.84, -73.65], 10, { duration: 1.5 });
@@ -2079,6 +2235,11 @@ function initGeovisorPericial() {
         capasVillavo.style.display = 'flex';
         capasVillavo.style.opacity = '1';
         capasVillavo.className = 'p-3.5 rounded-xl bg-slate-950/80 border border-slate-700 transition-all flex flex-col justify-between gap-3';
+      }
+      if (capasBogota) {
+        capasBogota.style.display = 'flex';
+        capasBogota.style.opacity = '1';
+        capasBogota.className = 'p-3.5 rounded-xl bg-slate-950/80 border border-slate-700 transition-all flex flex-col justify-between gap-3';
       }
     } else {
       // Granada por defecto
@@ -2099,6 +2260,11 @@ function initGeovisorPericial() {
         capasVillavo.style.opacity = '0.65';
         capasVillavo.className = 'p-3.5 rounded-xl bg-slate-950/50 border border-slate-800 transition-all flex flex-col justify-between gap-3';
       }
+      if (capasBogota) {
+        capasBogota.style.display = 'flex';
+        capasBogota.style.opacity = '0.65';
+        capasBogota.className = 'p-3.5 rounded-xl bg-slate-950/50 border border-slate-800 transition-all flex flex-col justify-between gap-3';
+      }
     }
 
     updateVisibleMarkers();
@@ -2109,6 +2275,7 @@ function initGeovisorPericial() {
   // Enlazar listeners directos en los botones
   const btnGranadaEl = document.getElementById('btn-muni-granada');
   const btnVillavoEl = document.getElementById('btn-muni-villavo');
+  const btnBogotaEl = document.getElementById('btn-muni-bogota');
   const btnTodosEl = document.getElementById('btn-muni-todos');
 
   if (btnGranadaEl) {
@@ -2116,6 +2283,9 @@ function initGeovisorPericial() {
   }
   if (btnVillavoEl) {
     btnVillavoEl.onclick = (e) => { e.preventDefault(); window.seleccionarMunicipio('villavicencio'); };
+  }
+  if (btnBogotaEl) {
+    btnBogotaEl.onclick = (e) => { e.preventDefault(); window.seleccionarMunicipio('bogota'); };
   }
   if (btnTodosEl) {
     btnTodosEl.onclick = (e) => { e.preventDefault(); window.seleccionarMunicipio('todos'); };
@@ -2157,7 +2327,7 @@ function initGeovisorPericial() {
       offerId: offer.id,
       isSingleOffer: true,
       zoneType: offer.zoneType,
-      zoneColor: offer.zoneColor || (offer.zoneType === 'rural' ? '#059669' : (offer.tipoRegistro === 'avaluo' ? '#7C3AED' : '#1E40AF')),
+      zoneColor: offer.zoneColor || (offer.tipoRegistro === 'avaluo' ? '#7C3AED' : (offer.zoneType === 'rural' ? '#059669' : '#1E40AF')),
       muni: offer.muni || (offer.divipola === '50001' ? 'Villavicencio (Meta)' : 'Granada (Meta)'),
       name: `${offer.tipoRegistro === 'avaluo' ? 'Ficha de Avalúo Oficial' : 'Ficha Comercial'}: ${offer.id} (${offer.muni || (offer.divipola === '50001' ? 'Villavicencio' : 'Granada')})`,
       priceDisplay: "$ 7.000 COP",
@@ -2182,7 +2352,11 @@ function initGeovisorPericial() {
     };
 
     if (window.LonjaModal) {
-      window.LonjaModal.renderCheckout(virtualProd);
+      if (offer.id === FREE_SAMPLE_OFFER_ID) {
+        window.LonjaModal.renderVault({ ...virtualProd, isFreeSample: true, priceDisplay: 'GRATIS (Ejemplo)' }, 'MUESTRA-EJEMPLO-GRATIS');
+      } else {
+        window.LonjaModal.renderCheckout(virtualProd);
+      }
     } else if (typeof openProductCheckoutModal === 'function') {
       openProductCheckoutModal(virtualProd);
     } else {
@@ -2221,6 +2395,236 @@ function initGeovisorPericial() {
     '08': { nombre: 'Sector 08: Vanguardia urbana / Vía Restrepo', count: '590', tag: 'Vanguardia / Expansión', file: 'villavicencio_urbano_sec08.geojson' },
     'comp24': { nombre: 'Sector 01–02: Centro Histórico / Barzal (Complemento)', count: '5.793', tag: 'Centro Histórico / Barzal', file: 'villavicencio_urbano_complemento_2024.geojson' }
   };
+
+  // =========================================================================
+  // CAPAS EN VIVO DE BOGOTÁ D.C. (SDP POT DECRETO 555 DE 2021 + CATASTRO)
+  // =========================================================================
+  const BOGOTA_POT_URL = 'https://serviciosg.sdp.gov.co/server/rest/services/POT555/NORMA_URBAN%C3%8DSTICA_Y_OT/MapServer';
+  const BOGOTA_VALREF_MAPSERVER = 'https://serviciosgis.catastrobogota.gov.co/arcgis/rest/services/catastro/valorreferencia/MapServer';
+  const BOGOTA_VALREF_URL = BOGOTA_VALREF_MAPSERVER + '/0/query';
+  let activeBogotaPotLayer = null;
+  let activeBogotaClickEnabled = false;
+  let activeBogotaClickHighlight = null;
+
+  const BOGOTA_POT_LABELS = {
+    '2': 'Tratamiento Urbanístico (POT 555)',
+    '9': 'Áreas de Actividad (POT 555)',
+    '14': 'Rangos de Edificabilidad (POT 555)',
+    '28': 'Unidades de Planeamiento Local (UPL)',
+    '29': 'Clasificación del Suelo (POT 555)',
+    'valref': 'Valor de Referencia por Manzana (Catastro 2026)'
+  };
+
+  function updateBogotaClickBtnUI() {
+    const btn = document.getElementById('btn-capa-bogota-click');
+    const lbl = document.getElementById('label-capa-bogota-click');
+    if (mapElement) {
+      mapElement.style.cursor = activeBogotaClickEnabled ? 'crosshair' : '';
+    }
+    if (!btn || !lbl) return;
+    if (activeBogotaClickEnabled) {
+      btn.className = 'flex-1 px-3 py-2 bg-sky-600 hover:bg-sky-500 text-white rounded-xl font-bold border border-sky-400 text-[11px] flex items-center justify-center gap-1.5 transition-all ring-2 ring-sky-400/50 shadow-md';
+      lbl.textContent = '✅ Clic Normativo Activo (Haz clic en Bogotá)';
+    } else {
+      btn.className = 'flex-1 px-3 py-2 bg-sky-950/70 hover:bg-sky-900 text-sky-200 rounded-xl font-bold border border-sky-500/50 text-[11px] flex items-center justify-center gap-1.5 transition-all';
+      lbl.textContent = '🎯 Activar Clic Normativo Bogotá';
+    }
+  }
+
+  window.limpiarCapaBogotaPOT = function() {
+    if (activeBogotaPotLayer && map.hasLayer(activeBogotaPotLayer)) {
+      map.removeLayer(activeBogotaPotLayer);
+    }
+    activeBogotaPotLayer = null;
+    if (activeBogotaClickHighlight && map.hasLayer(activeBogotaClickHighlight)) {
+      map.removeLayer(activeBogotaClickHighlight);
+    }
+    activeBogotaClickHighlight = null;
+    const sel = document.getElementById('select-capa-bogota-pot');
+    if (sel) sel.value = '';
+    showMapBanner('ℹ️ Capa POT 555 de Bogotá removida');
+  };
+
+  window.cambiarCapaBogotaPOT = function(layerId) {
+    if (!layerId) {
+      window.limpiarCapaBogotaPOT();
+      return;
+    }
+    if (activeBogotaPotLayer && map.hasLayer(activeBogotaPotLayer)) {
+      map.removeLayer(activeBogotaPotLayer);
+      activeBogotaPotLayer = null;
+    }
+    if (typeof L.esri !== 'undefined' && typeof L.esri.dynamicMapLayer === 'function') {
+      if (String(layerId) === 'valref') {
+        activeBogotaPotLayer = L.esri.dynamicMapLayer({
+          url: BOGOTA_VALREF_MAPSERVER,
+          layers: [0],
+          layerDefs: { 0: "ANO >= DATE '2026-01-01'" },
+          opacity: 0.65
+        }).addTo(map);
+      } else {
+        activeBogotaPotLayer = L.esri.dynamicMapLayer({
+          url: BOGOTA_POT_URL,
+          layers: [Number(layerId)],
+          opacity: 0.55
+        }).addTo(map);
+      }
+    }
+    if (currentMuni !== 'bogota') {
+      window.seleccionarMunicipio('bogota');
+    }
+    if (!activeBogotaClickEnabled) {
+      activeBogotaClickEnabled = true;
+      updateBogotaClickBtnUI();
+    }
+    const label = BOGOTA_POT_LABELS[String(layerId)] || ('Capa POT ' + layerId);
+    showMapBanner('🗺️ ' + label + ' cargada · Haz clic en el mapa para consultar');
+  };
+
+  window.toggleConsultaClicBogota = function() {
+    activeBogotaClickEnabled = !activeBogotaClickEnabled;
+    updateBogotaClickBtnUI();
+    if (activeBogotaClickEnabled) {
+      if (currentMuni !== 'bogota') {
+        window.seleccionarMunicipio('bogota');
+      }
+      showMapBanner('🎯 Modo inspección Bogotá activo: haz clic en cualquier punto para ver Norma POT 555');
+    } else {
+      if (activeBogotaClickHighlight && map.hasLayer(activeBogotaClickHighlight)) {
+        map.removeLayer(activeBogotaClickHighlight);
+      }
+      activeBogotaClickHighlight = null;
+      showMapBanner('ℹ️ Clic normativo de Bogotá desactivado');
+    }
+  };
+
+  async function queryArcGISPoint(baseUrl, layerId, lng, lat, timeoutMs = 4500) {
+    const controller = new AbortController();
+    const tid = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const url = baseUrl + '/' + layerId + '/query?geometry=' + lng + ',' + lat + '&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&returnGeometry=true&outSR=4326&f=geojson';
+      const resp = await fetch(url, { signal: controller.signal, headers: { 'Accept': 'application/json' } });
+      clearTimeout(tid);
+      if (!resp.ok) return null;
+      const data = await resp.json();
+      if (data && data.features && data.features.length > 0) return data.features[0];
+      return null;
+    } catch (_) {
+      clearTimeout(tid);
+      return null;
+    }
+  }
+
+  async function queryBogotaValorRef(lng, lat) {
+    const controller = new AbortController();
+    const tid = setTimeout(() => controller.abort(), 3000);
+    try {
+      const url = BOGOTA_VALREF_URL + '?geometry=' + lng + ',' + lat + '&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&orderByFields=ANO%20DESC&returnGeometry=false&f=json';
+      const resp = await fetch(url, { signal: controller.signal, headers: { 'Accept': 'application/json' } });
+      clearTimeout(tid);
+      if (!resp.ok) return { ok: false };
+      const data = await resp.json();
+      if (data && data.error) return { ok: false, error: data.error.message };
+      if (data && data.features && data.features.length > 0) {
+        return { ok: true, attrs: data.features[0].attributes || {} };
+      }
+      return { ok: true, attrs: null };
+    } catch (_) {
+      clearTimeout(tid);
+      return { ok: false };
+    }
+  }
+
+  map.on('click', async function(e) {
+    if (!activeBogotaClickEnabled) return;
+    const { lat, lng } = e.latlng;
+    if (lat < 4.35 || lat > 4.95 || lng < -74.35 || lng > -73.85) {
+      showMapBanner('ℹ️ Haz clic dentro de Bogotá D.C. para consultar Norma POT 555', false);
+      return;
+    }
+
+    const loadingPopup = L.popup()
+      .setLatLng(e.latlng)
+      .setContent('<div style="font-family:JetBrains Mono,monospace;font-size:11px;padding:4px;">⏳ Consultando Norma POT 555 (SDP) y Catastro...</div>')
+      .openOn(map);
+
+    const [tratFeat, areaFeat, uplFeat, valRefRes] = await Promise.all([
+      queryArcGISPoint(BOGOTA_POT_URL, 2, lng, lat),
+      queryArcGISPoint(BOGOTA_POT_URL, 9, lng, lat),
+      queryArcGISPoint(BOGOTA_POT_URL, 28, lng, lat),
+      queryBogotaValorRef(lng, lat)
+    ]);
+
+    if (activeBogotaClickHighlight && map.hasLayer(activeBogotaClickHighlight)) {
+      map.removeLayer(activeBogotaClickHighlight);
+    }
+    const highlightFeat = tratFeat || areaFeat || uplFeat;
+    if (highlightFeat) {
+      activeBogotaClickHighlight = L.geoJSON(highlightFeat, {
+        style: { color: '#F59E0B', fillColor: '#F59E0B', fillOpacity: 0.25, weight: 2.5 }
+      }).addTo(map);
+    }
+
+    const tratProps = tratFeat ? (tratFeat.properties || {}) : {};
+    const areaProps = areaFeat ? (areaFeat.properties || {}) : {};
+    const uplProps = uplFeat ? (uplFeat.properties || {}) : {};
+
+    const nombreUPL = uplProps.NOMBRE ? (uplProps.NOMBRE + (uplProps.CODIGO_UPL ? ' (' + uplProps.CODIGO_UPL + ')' : '')) : 'No disponible';
+    const tratamiento = tratProps.NOMBRE_TRATAMIENTO || 'Sin dato / Suelo rural o protegido';
+    const subtratamiento = (tratProps['CÓDIGO_SUBTRATAMIENTO'] && tratProps['CÓDIGO_SUBTRATAMIENTO'] !== 'No Aplica') ? tratProps['CÓDIGO_SUBTRATAMIENTO'] : '';
+    const areaAct = areaProps.NOMBRE_AREA_ACTIVIDAD || 'Sin dato';
+
+    let valRefHtml = '<span style="color:#94a3b8;font-size:10px;">Servidor Catastro temporalmente no disponible</span>';
+    if (valRefRes && valRefRes.ok) {
+      if (valRefRes.attrs) {
+        const attrs = valRefRes.attrs;
+        const val = attrs.V_REF || attrs.VALOR_REFERENCIA || attrs.VALOR_REF || Object.values(attrs).find(v => typeof v === 'number' && v > 10000);
+        if (val) {
+          const anoLabel = attrs.ANO ? ' <span style="color:#64748b;font-size:10px;">(Año ' + new Date(attrs.ANO).getUTCFullYear() + ')</span>' : '';
+          valRefHtml = '<strong style="color:#059669;">$ ' + Number(val).toLocaleString('es-CO') + ' /m²</strong>' + anoLabel;
+        } else {
+          valRefHtml = '<span style="color:#64748b;">Sin registro en esta manzana</span>';
+        }
+      } else {
+        valRefHtml = '<span style="color:#64748b;">Sin registro en esta manzana</span>';
+      }
+    }
+
+    const popupHtml = `
+      <div style="font-family:'Plus Jakarta Sans',sans-serif;width:290px;color:#1e293b;padding:2px;">
+        <div style="background:#0C2F5A;color:white;padding:8px 10px;border-radius:8px;margin-bottom:8px;">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:9px;text-transform:uppercase;color:#fcd34d;display:block;">NORMA URBANA EN VIVO · SDP POT 555</span>
+          <strong style="font-size:13px;display:block;margin-top:2px;">UPL: ${nombreUPL}</strong>
+        </div>
+        <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px;font-size:11px;line-height:1.45;margin-bottom:8px;">
+          <div style="margin-bottom:5px;border-bottom:1px solid #e2e8f0;padding-bottom:4px;">
+            <span style="color:#64748b;display:block;font-size:10px;">Tratamiento Urbanístico:</span>
+            <strong style="color:#0f172a;">${tratamiento}</strong>${subtratamiento ? ' <span style="color:#475569;font-size:10px;">(' + subtratamiento + ')</span>' : ''}
+          </div>
+          <div style="margin-bottom:5px;border-bottom:1px solid #e2e8f0;padding-bottom:4px;">
+            <span style="color:#64748b;display:block;font-size:10px;">Área de Actividad:</span>
+            <strong style="color:#1e3a8a;">${areaAct}</strong>
+          </div>
+          <div>
+            <span style="color:#64748b;display:block;font-size:10px;">Valor Referencia Manzana (Catastro):</span>
+            ${valRefHtml}
+          </div>
+        </div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#64748b;margin-bottom:8px;">
+          Coords: ${lat.toFixed(5)}, ${lng.toFixed(5)}
+        </div>
+        <div style="display:flex;gap:6px;">
+          <a href="https://wa.me/573123661758?text=${encodeURIComponent('Hola Lonja, requiero avalúo comercial en Bogotá D.C. (UPL ' + nombreUPL + ', ' + lat.toFixed(5) + ',' + lng.toFixed(5) + ')')}" target="_blank" style="flex:1;background:#059669;color:white;text-align:center;padding:7px 8px;border-radius:6px;font-size:11px;font-weight:bold;text-decoration:none;">
+            Cotizar Avalúo
+          </a>
+          <a href="https://mapas.bogota.gov.co/?l=36699&e=${(lng-0.01).toFixed(4)},${(lat-0.01).toFixed(4)},${(lng+0.01).toFixed(4)},${(lat+0.01).toFixed(4)},4686" target="_blank" rel="noopener noreferrer" style="flex:1;background:#0f172a;color:#93c5fd;text-align:center;padding:7px 8px;border-radius:6px;font-size:11px;font-weight:bold;text-decoration:none;">
+            Mapas Bogotá ↗
+          </a>
+        </div>
+      </div>
+    `;
+    loadingPopup.setContent(popupHtml);
+  });
 
   window.limpiarCapaVillavo = function() {
     if (activeVillavoSectorLayer && map.hasLayer(activeVillavoSectorLayer)) {

@@ -20,3 +20,9 @@ nuevas iamgenes/
 "nuevas fichas villavicencio"/
 nuevas fichas villavicencio/
 index.backup.html
+
+# Secrets & server config (never commit)
+.env
+.env.*
+config/
+api/wompi-config.php
