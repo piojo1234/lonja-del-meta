@@ -679,6 +679,7 @@ const LonjaModal = {
       lucide.createIcons();
       const btnBackCat = modalBody.querySelector('#btn-back-to-catalog');
       if (btnBackCat) btnBackCat.addEventListener('click', () => this.close());
+      this.open();
       return;
     }
 
