@@ -19,8 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
 const FREE_SAMPLE_OFFER_ID = '50001-OF0066_26';
 const WOMPI_CONFIG = {
   publicKey: 'pub_prod_B0Tbc53yILHVnQdXQXZYXedAFiT1P384', // Llave pública Wompi (NUNCA poner prv_ ni integrity secret aquí)
-  signatureEndpoint: '/api/wompi-signature.php', // Endpoint backend que calcula monto oficial y firma SHA-256
-  licenseVerifyEndpoint: '' // Endpoint backend para validar licencias emitidas
+  signatureEndpoint: '/api/wompi-signature.php' // Endpoint backend que calcula monto oficial y firma SHA-256
 };
 
 const LonjaModal = {
@@ -138,7 +137,7 @@ const LonjaModal = {
             <div class="flex flex-col gap-2">
               <button id="btn-open-checkout-sim" class="btn-brutalist w-full bg-emerald-600 hover:bg-emerald-700 text-white py-3.5 px-4 font-bold text-xs sm:text-sm text-center flex items-center justify-center gap-2 rounded-xl shadow-lg transition-all">
                 <i data-lucide="key" class="w-4 h-4 text-emerald-200"></i>
-                <span>Pagar con Wompi o Activar Licencia</span>
+                <span>Pagar en Línea con Wompi</span>
               </button>
               <a href="https://wa.me/573123661758?text=${encodeURIComponent(whatsappText)}" target="_blank" rel="noopener" class="btn-brutalist w-full bg-[#0C2F5A] hover:bg-[#1E3A8A] text-white py-2.5 px-4 font-bold text-xs text-center flex items-center justify-center gap-2 rounded-xl shadow-md">
                 <i data-lucide="message-circle" class="w-4 h-4 text-emerald-300"></i>
@@ -235,7 +234,7 @@ const LonjaModal = {
             <div class="flex items-center gap-2">
               ${zoneBadge}
               <span class="text-xs font-mono-tech text-indigo-800 bg-indigo-100 border border-indigo-300 px-2 py-0.5 rounded font-bold">
-                CHECKOUT SEGURO · WOMPI
+                PAGO SEGURO · WOMPI
               </span>
             </div>
             <span class="text-xs font-mono-tech font-bold text-slate-500">
@@ -305,53 +304,18 @@ const LonjaModal = {
           </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-5">
-          <!-- Panel 1: Activación por Licencia Autorizada -->
-          <div class="bg-gradient-to-br from-white to-emerald-50/50 p-5 border-2 border-emerald-600/60 rounded-2xl flex flex-col justify-between shadow-sm">
-            <div>
-              <div class="flex items-center gap-2 mb-2">
-                <span class="w-6 h-6 rounded-full bg-[#0C2F5A] text-white text-xs font-bold flex items-center justify-center font-mono-tech">1</span>
-                <h4 class="text-xs font-mono-tech uppercase tracking-wider text-slate-900 font-black">
-                  Activación por Licencia
-                </h4>
-              </div>
-
-              <p class="text-xs text-slate-600 mb-3 leading-relaxed">
-                Si ya adquiriste una licencia o PIN de acceso con La Lonja, ingrésalo aquí para habilitar tu descarga:
-              </p>
-
-              <div class="mb-3">
-                <label class="block text-[11px] font-mono-tech font-bold text-slate-700 mb-1">Código de Licencia / PIN:</label>
-                <input type="text" id="sim-key-input" placeholder="Ingresa tu código de licencia" class="w-full text-sm font-mono-tech uppercase font-bold p-3 bg-white border-2 border-emerald-600/70 rounded-xl focus:outline-none focus:border-emerald-600 tracking-wider shadow-inner" />
-                
-                <p id="key-error-msg" class="text-xs text-rose-600 font-mono-tech font-bold mt-2 hidden"></p>
-              </div>
-            </div>
-
-            <div>
-              <button id="btn-submit-key" class="btn-brutalist w-full bg-emerald-700 hover:bg-emerald-800 text-white font-mono-tech text-xs font-bold uppercase tracking-wider py-3.5 px-4 rounded-xl shadow-md flex items-center justify-center gap-2 transition-all">
-                <i data-lucide="unlock" class="w-4 h-4 text-emerald-200"></i>
-                <span id="btn-key-text">Validar Licencia & Ver Ficha ($7.000 COP)</span>
-              </button>
-              <span class="text-[10px] text-center text-slate-500 font-mono-tech block mt-2">
-                Validación segura contra servidor · Ninguna clave se almacena en el navegador
-              </span>
-            </div>
-          </div>
-
-          <!-- Panel 2: Pasarela Oficial Wompi (Bancolombia) -->
+        <div class="mb-5">
           <div class="bg-slate-50 p-5 border border-slate-200 rounded-2xl flex flex-col justify-between">
             <div>
-              <div class="flex items-center gap-2 mb-2">
-                <span class="w-6 h-6 rounded-full bg-[#6366F1] text-white text-xs font-bold flex items-center justify-center font-mono-tech">2</span>
+              <div class="flex items-center justify-between gap-2 mb-2">
                 <h4 class="text-xs font-mono-tech uppercase tracking-wider text-slate-900 font-bold flex items-center gap-1.5">
-                  <span>Pasarela Wompi</span>
-                  <span class="text-[10px] bg-indigo-100 text-indigo-800 px-1.5 py-0.5 rounded font-bold">Producción</span>
+                  <span>Pasarela Oficial Wompi</span>
+                  <span class="text-[10px] bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded font-bold">Pago Seguro</span>
                 </h4>
               </div>
 
               <p class="text-xs text-slate-600 mb-3 leading-relaxed">
-                En producción, este botón abre directamente la pasarela oficial <strong>Wompi (Bancolombia)</strong> con el monto exacto del paquete seleccionado.
+                Este botón abre directamente la pasarela oficial <strong>Wompi (Bancolombia)</strong> con el monto exacto del paquete seleccionado. Al aprobarse el pago, se libera tu descarga aquí y también la recibes en tu correo.
               </p>
 
               <div class="p-3 bg-white border border-slate-200 rounded-xl mb-4 space-y-2">
@@ -372,8 +336,8 @@ const LonjaModal = {
                 <span id="btn-wompi-text">Pagar $7.000 COP con Wompi</span>
               </button>
               <p id="wompi-status-msg" class="text-[11px] text-amber-700 font-mono-tech font-bold mt-2 hidden"></p>
-              <span class="text-[10px] text-center text-slate-400 font-mono-tech block mt-2">
-                🔒 Pago procesado directamente por Wompi Bancolombia
+              <span class="text-[10px] text-center text-slate-500 font-mono-tech block mt-2">
+                🔒 Pago procesado por Wompi Bancolombia · Envío automático al correo
               </span>
             </div>
           </div>
@@ -403,11 +367,7 @@ const LonjaModal = {
       const cardTrio = modalBody.querySelector('#pkg-card-trio');
       const cardFull = modalBody.querySelector('#pkg-card-full');
       const totalDisplay = modalBody.querySelector('#checkout-price-display');
-      const btnKeyText = modalBody.querySelector('#btn-key-text');
       const btnWompiText = modalBody.querySelector('#btn-wompi-text');
-      const keyInput = modalBody.querySelector('#sim-key-input');
-      const keyError = modalBody.querySelector('#key-error-msg');
-      const btnSubmitKey = modalBody.querySelector('#btn-submit-key');
       const btnWompi = modalBody.querySelector('#btn-submit-wompi-sim');
       const wompiStatusMsg = modalBody.querySelector('#wompi-status-msg');
       const btnClose = modalBody.querySelector('#btn-close-modal-sheet');
@@ -431,14 +391,12 @@ const LonjaModal = {
           cardTrio.classList.remove('border-slate-200', 'bg-white');
           cardTrio.classList.add('border-amber-500', 'bg-amber-50/50');
           if (totalDisplay) totalDisplay.textContent = '$ 18.000 COP';
-          if (btnKeyText) btnKeyText.textContent = 'Validar Clave & Ver Pack Trío ($18.000 COP)';
           if (btnWompiText) btnWompiText.textContent = 'Pagar $18.000 COP con Wompi (Pack 3)';
         } else if (type === 'full') {
           selectedPackage = { type: 'full', name: `Pack Completo Zona ${prod.muni || 'Meta'} + KMZ`, priceVal: 35000, priceText: '$ 35.000 COP' };
           cardFull.classList.remove('border-slate-200', 'bg-white');
           cardFull.classList.add('border-indigo-600', 'bg-indigo-50/50');
           if (totalDisplay) totalDisplay.textContent = '$ 35.000 COP';
-          if (btnKeyText) btnKeyText.textContent = 'Validar Clave & Ver Pack Completo ($35.000 COP)';
           if (btnWompiText) btnWompiText.textContent = 'Pagar $35.000 COP con Wompi (Pack Completo)';
         }
       }
@@ -447,42 +405,7 @@ const LonjaModal = {
       if (cardTrio) cardTrio.addEventListener('click', () => updatePkgUI('trio'));
       if (cardFull) cardFull.addEventListener('click', () => updatePkgUI('full'));
 
-      if (btnSubmitKey && keyInput) {
-        btnSubmitKey.addEventListener('click', async () => {
-          const val = (keyInput.value || '').trim().toUpperCase();
-          if (!val) {
-            keyError.textContent = 'Ingresa un código de licencia válido.';
-            keyError.classList.remove('hidden');
-            return;
-          }
-          if (!WOMPI_CONFIG.licenseVerifyEndpoint) {
-            keyError.textContent = 'Validación de licencias pendiente de conectar al servidor. Compra directa por WhatsApp o Wompi.';
-            keyError.classList.remove('hidden');
-            return;
-          }
-          try {
-            const resp = await fetch(WOMPI_CONFIG.licenseVerifyEndpoint, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ code: val, productId: prod.id, packageType: selectedPackage.type })
-            });
-            const data = await resp.json();
-            if (resp.ok && data && data.valid) {
-              if (selectedPackage.type === 'single') {
-                this.renderVault(prod, val);
-              } else {
-                this.renderVault({ ...prod, isSingleOffer: false, isPackOfertas: true, isCombo: false, name: selectedPackage.name, priceDisplay: selectedPackage.priceText }, val);
-              }
-            } else {
-              keyError.textContent = '❌ Código de licencia no válido o expirado.';
-              keyError.classList.remove('hidden');
-            }
-          } catch (_) {
-            keyError.textContent = '❌ No se pudo verificar la licencia en este momento.';
-            keyError.classList.remove('hidden');
-          }
-        });
-      }
+
 
       if (btnWompi) {
         btnWompi.addEventListener('click', async () => {
@@ -500,7 +423,7 @@ const LonjaModal = {
             const sigResp = await fetch(WOMPI_CONFIG.signatureEndpoint, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ productId: prod.id, packageType: selectedPackage.type, offerId: prod.offerId })
+              body: JSON.stringify({ productId: prod.id, packageType: selectedPackage.type, offerId: prod.offerId, pdf: prod.pdf || '', kmz: prod.kmz || '' })
             });
             const sigData = await sigResp.json();
             if (!sigResp.ok || !sigData.signature || !sigData.reference || !sigData.amountInCents || typeof WidgetCheckout === 'undefined') {
@@ -548,60 +471,30 @@ const LonjaModal = {
       <div class="border-b border-slate-200 pb-4 mb-6">
         <div class="flex items-center justify-between gap-2 mb-2">
           <span class="text-xs font-mono-tech px-2.5 py-0.5 bg-emerald-700 text-white font-bold rounded-md uppercase">
-            PASARELA DE PAGO & ACTIVACIÓN
+            PAGO SEGURO EN LÍNEA
           </span>
           <span class="text-xs font-mono-tech text-indigo-700 font-bold">
-            WOMPI BANCOLOMBIA · PRODUCCIÓN
+            PASARELA OFICIAL WOMPI
           </span>
         </div>
         <h2 class="font-display font-black text-2xl text-slate-900 leading-tight">
-          Adquisición de Licencia: ${prod.name}
+          ${prod.name}
         </h2>
         <p class="text-xs text-slate-600 mt-1">
-          Paga en línea con Wompi (PSE / Nequi / Bancolombia / Tarjeta) o ingresa tu licencia autorizada.
+          Paga en línea con Wompi (PSE, Nequi, Bancolombia o Tarjeta). Al aprobarse el pago, descargas aquí mismo y también recibes los enlaces en tu correo.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
-        <!-- Panel 1: Simulación de Pago -->
+      <div class="mb-6">
         <div class="bg-slate-50 p-5 border border-slate-200 rounded-2xl flex flex-col justify-between">
           <div>
-            <div class="flex items-center gap-2 mb-3">
-              <span class="w-6 h-6 rounded-full bg-[#0C2F5A] text-white text-xs font-bold flex items-center justify-center">1</span>
-              <h4 class="text-xs font-mono-tech uppercase tracking-wider text-slate-800 font-bold">
-                Pago en Línea con Wompi (PSE / Tarjeta / Nequi)
-              </h4>
-            </div>
-
-            <div class="space-y-3 mb-4">
-              <div>
-                <label class="block text-[11px] font-mono-tech font-bold text-slate-600 mb-1">Nombre del Avaluador / Firma:</label>
-                <input type="text" id="sim-buyer-name" value="Ing. Avaluador Colegiado RAA" class="w-full text-xs p-2.5 bg-white border border-slate-300 rounded-lg font-sans focus:outline-none focus:border-[#0C2F5A]" />
-              </div>
-              <div class="grid grid-cols-2 gap-2">
-                <div>
-                  <label class="block text-[11px] font-mono-tech font-bold text-slate-600 mb-1">Cédula o NIT:</label>
-                  <input type="text" id="sim-buyer-doc" value="86.082.941" class="w-full text-xs p-2.5 bg-white border border-slate-300 rounded-lg font-sans focus:outline-none focus:border-[#0C2F5A]" />
-                </div>
-                <div>
-                  <label class="block text-[11px] font-mono-tech font-bold text-slate-600 mb-1">Registro RAA:</label>
-                  <input type="text" id="sim-buyer-raa" value="AVAL-COL-2026" class="w-full text-xs p-2.5 bg-white border border-slate-300 rounded-lg font-sans focus:outline-none focus:border-[#0C2F5A]" />
-                </div>
-              </div>
-              <div>
-                <label class="block text-[11px] font-mono-tech font-bold text-slate-600 mb-1">Método de Pago Preferido:</label>
-                <select id="sim-payment-method" class="w-full text-xs p-2.5 bg-white border border-slate-300 rounded-lg font-sans focus:outline-none focus:border-[#0C2F5A]">
-                  <option value="bancolombia">Transferencia Bancolombia / QR (0% Comisión)</option>
-                  <option value="nequi">Nequi / Daviplata Instantáneo</option>
-                  <option value="pse">PSE - Débito Bancario en Línea</option>
-                  <option value="tarjeta">Tarjeta de Crédito Visa / Mastercard</option>
-                </select>
-              </div>
-            </div>
-
             <div class="p-3 bg-emerald-50 rounded-xl border border-emerald-200 mb-4 flex items-center justify-between">
               <span class="text-xs font-mono-tech text-emerald-900 font-semibold">Total a Cancelar:</span>
               <span class="font-display font-extrabold text-lg text-emerald-800">${prod.priceDisplay}</span>
+            </div>
+            <div class="flex items-center justify-between text-[11px] text-slate-500 mb-4 px-1">
+              <span>Medios de Pago Wompi:</span>
+              <span class="font-mono-tech font-bold text-slate-700">Nequi · Bancolombia · PSE · Tarjetas</span>
             </div>
           </div>
 
@@ -610,38 +503,9 @@ const LonjaModal = {
             <i data-lucide="credit-card" class="w-4 h-4 text-emerald-300"></i>
             <span id="btn-sim-text">Pagar con Wompi Bancolombia</span>
           </button>
-        </div>
-
-        <!-- Panel 2: Acceso Directo por Clave -->
-        <div class="bg-slate-50 p-5 border border-slate-200 rounded-2xl flex flex-col justify-between">
-          <div>
-            <div class="flex items-center gap-2 mb-3">
-              <span class="w-6 h-6 rounded-full bg-[#2C4A3E] text-white text-xs font-bold flex items-center justify-center">2</span>
-              <h4 class="text-xs font-mono-tech uppercase tracking-wider text-slate-800 font-bold">
-                Desbloquear con Clave de Licencia
-              </h4>
-            </div>
-
-            <p class="text-xs text-slate-600 mb-4 leading-relaxed">
-              Si ya adquiriste tu licencia por Wompi o WhatsApp, ingresa el código de activación recibido:
-            </p>
-
-            <div class="mb-4">
-              <label class="block text-[11px] font-mono-tech font-bold text-slate-700 mb-1">Código de Licencia / PIN:</label>
-              <input type="text" id="sim-key-input" placeholder="Ingresa tu código de licencia" class="w-full text-sm font-mono-tech uppercase font-bold p-3 bg-white border-2 border-emerald-600/60 rounded-xl focus:outline-none focus:border-emerald-600 tracking-wider" />
-              <p id="key-error-msg" class="text-xs text-rose-600 font-mono-tech font-bold mt-2 hidden"></p>
-            </div>
-          </div>
-
-          <div>
-            <button id="btn-submit-key" class="btn-brutalist w-full bg-[#0C2F5A] hover:bg-[#1E3A8A] text-white font-mono-tech text-xs font-bold uppercase tracking-wider py-3.5 px-4 rounded-xl shadow-md flex items-center justify-center gap-2 transition-all">
-              <i data-lucide="unlock" class="w-4 h-4 text-emerald-300"></i>
-              <span>Validar Clave & Abrir Archivos</span>
-            </button>
-            <button id="btn-back-to-details" class="w-full text-slate-500 hover:text-slate-800 font-mono-tech text-[11px] font-bold py-2 mt-2 text-center">
-              ← Volver a la Ficha del Producto
-            </button>
-          </div>
+          <button id="btn-back-to-details" class="w-full text-slate-500 hover:text-slate-800 font-mono-tech text-[11px] font-bold py-2 mt-2 text-center">
+            ← Volver a la Ficha del Producto
+          </button>
         </div>
       </div>
     `;
@@ -650,9 +514,7 @@ const LonjaModal = {
 
     const btnSubmitPayment = modalBody.querySelector('#btn-submit-sim-payment');
     const btnSimText = modalBody.querySelector('#btn-sim-text');
-    const btnSubmitKey = modalBody.querySelector('#btn-submit-key');
-    const keyInput = modalBody.querySelector('#sim-key-input');
-    const keyError = modalBody.querySelector('#key-error-msg');
+
     const btnBack = modalBody.querySelector('#btn-back-to-details');
 
     if (btnBack) {
@@ -708,38 +570,7 @@ const LonjaModal = {
       });
     }
 
-    if (btnSubmitKey) {
-      btnSubmitKey.addEventListener('click', async () => {
-        const val = (keyInput.value || '').trim().toUpperCase();
-        if (!val) {
-          keyError.textContent = 'Ingresa un código de licencia válido.';
-          keyError.classList.remove('hidden');
-          return;
-        }
-        if (!WOMPI_CONFIG.licenseVerifyEndpoint) {
-          keyError.textContent = 'Validación de licencias pendiente de conectar al servidor.';
-          keyError.classList.remove('hidden');
-          return;
-        }
-        try {
-          const resp = await fetch(WOMPI_CONFIG.licenseVerifyEndpoint, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ code: val, productId: prod.id })
-          });
-          const data = await resp.json();
-          if (resp.ok && data && data.valid) {
-            this.renderVault(prod, val);
-          } else {
-            keyError.textContent = '❌ Código de licencia no válido o expirado.';
-            keyError.classList.remove('hidden');
-          }
-        } catch (_) {
-          keyError.textContent = '❌ No se pudo verificar la licencia en este momento.';
-          keyError.classList.remove('hidden');
-        }
-      });
-    }
+
 
     this.open();
   },
@@ -1452,7 +1283,7 @@ function initDataLonjaCatalog() {
             </button>
             <button class="btn-brutalist bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold py-2.5 px-3 rounded-xl shadow-md text-center flex items-center justify-center gap-1.5 sim-quick-btn" data-id="${item.id}">
               <i data-lucide="key" class="w-3.5 h-3.5 text-emerald-200"></i>
-              <span>Pagar / Licencia</span>
+              <span>Pagar con Wompi</span>
             </button>
           </div>
         </div>

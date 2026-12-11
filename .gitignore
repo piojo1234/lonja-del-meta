@@ -26,3 +26,4 @@ index.backup.html
 .env.*
 config/
 api/wompi-config.php
+data/
