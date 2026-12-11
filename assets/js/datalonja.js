@@ -18,7 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
    ========================================================================== */
 const FREE_SAMPLE_OFFER_ID = '50001-OF0066_26';
 const WOMPI_CONFIG = {
-  publicKey: 'pub_test_ZoIVyJ5n6Z5AinZuGsYGE3nTaMoCavSE', // Llave pública Wompi (NUNCA poner prv_ ni integrity secret aquí)
+  publicKey: 'pub_prod_IHRQmtpfeqUjNiOjvHP5Va1D8NxCjTVY', // Llave pública Wompi (NUNCA poner prv_ ni integrity secret aquí)
   signatureEndpoint: '/api/wompi-signature.php' // Endpoint backend que calcula monto oficial y firma SHA-256
 };
 
