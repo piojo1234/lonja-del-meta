@@ -803,7 +803,7 @@ const LonjaModal = {
                 <i data-lucide="file-text" class="w-3.5 h-3.5 text-emerald-600"></i>
                 <span>PDF</span>
               </a>
-              <a href="assets/downloads/Ofertas_Mercado_Villavicencio_Puntos.kmz" download="50001-U01_Puntos.kmz" class="p-2 text-slate-700 hover:text-blue-700 bg-slate-50 hover:bg-blue-50 border border-slate-200 rounded-lg text-xs font-mono-tech font-bold flex items-center gap-1" title="KMZ Google Earth">
+              <a href="assets/downloads/Ficha_Comercial_Villavicencio_O1.kmz" download="50001-U01_Punto.kmz" class="p-2 text-slate-700 hover:text-blue-700 bg-slate-50 hover:bg-blue-50 border border-slate-200 rounded-lg text-xs font-mono-tech font-bold flex items-center gap-1" title="KMZ Google Earth">
                 <i data-lucide="map-pin" class="w-3.5 h-3.5 text-blue-600"></i>
                 <span>KMZ</span>
               </a>
@@ -823,7 +823,7 @@ const LonjaModal = {
                 <i data-lucide="file-text" class="w-3.5 h-3.5 text-emerald-600"></i>
                 <span>PDF</span>
               </a>
-              <a href="assets/downloads/Ofertas_Mercado_Villavicencio_Puntos.kmz" download="50001-U02_Puntos.kmz" class="p-2 text-slate-700 hover:text-blue-700 bg-slate-50 hover:bg-blue-50 border border-slate-200 rounded-lg text-xs font-mono-tech font-bold flex items-center gap-1" title="KMZ Google Earth">
+              <a href="assets/downloads/Ficha_Comercial_Villavicencio_O2.kmz" download="50001-U02_Punto.kmz" class="p-2 text-slate-700 hover:text-blue-700 bg-slate-50 hover:bg-blue-50 border border-slate-200 rounded-lg text-xs font-mono-tech font-bold flex items-center gap-1" title="KMZ Google Earth">
                 <i data-lucide="map-pin" class="w-3.5 h-3.5 text-blue-600"></i>
                 <span>KMZ</span>
               </a>
@@ -843,7 +843,7 @@ const LonjaModal = {
                 <i data-lucide="file-text" class="w-3.5 h-3.5 text-emerald-600"></i>
                 <span>PDF</span>
               </a>
-              <a href="assets/downloads/Ofertas_Mercado_Villavicencio_Puntos.kmz" download="50001-U03_Puntos.kmz" class="p-2 text-slate-700 hover:text-blue-700 bg-slate-50 hover:bg-blue-50 border border-slate-200 rounded-lg text-xs font-mono-tech font-bold flex items-center gap-1" title="KMZ Google Earth">
+              <a href="assets/downloads/Ficha_Comercial_Villavicencio_O3.kmz" download="50001-U03_Punto.kmz" class="p-2 text-slate-700 hover:text-blue-700 bg-slate-50 hover:bg-blue-50 border border-slate-200 rounded-lg text-xs font-mono-tech font-bold flex items-center gap-1" title="KMZ Google Earth">
                 <i data-lucide="map-pin" class="w-3.5 h-3.5 text-blue-600"></i>
                 <span>KMZ</span>
               </a>
@@ -1696,7 +1696,7 @@ function initGeovisorPericial() {
       tipo: "Casa urbana Residencial (Comuna 4)",
       foto: "assets/img/muestra_villavo_o1.jpg",
       pdf: "assets/downloads/Ficha_Comercial_Villavicencio_O1.pdf",
-      kmz: "assets/downloads/Ofertas_Mercado_Villavicencio_Puntos.kmz",
+      kmz: "assets/downloads/Ficha_Comercial_Villavicencio_O1.kmz",
       individualPrice: "$ 7.000 COP"
     },
     {
@@ -1721,7 +1721,7 @@ function initGeovisorPericial() {
       tipo: "Casa urbana 3 pisos Residencial / Renta",
       foto: "assets/img/muestra_villavo_o2.jpg",
       pdf: "assets/downloads/Ficha_Comercial_Villavicencio_O2.pdf",
-      kmz: "assets/downloads/Ofertas_Mercado_Villavicencio_Puntos.kmz",
+      kmz: "assets/downloads/Ficha_Comercial_Villavicencio_O2.kmz",
       individualPrice: "$ 7.000 COP"
     },
     {
@@ -1746,7 +1746,7 @@ function initGeovisorPericial() {
       tipo: "Casa urbana 1 piso Residencial",
       foto: "assets/img/muestra_villavo_o3.jpg",
       pdf: "assets/downloads/Ficha_Comercial_Villavicencio_O3.pdf",
-      kmz: "assets/downloads/DATA_LONJA_OFERTAS_Y_AVALUOS_2026_VILLAVICENCIO.kmz",
+      kmz: "assets/downloads/Ficha_Comercial_Villavicencio_O3.kmz",
       individualPrice: "$ 7.000 COP"
     }
   ];
